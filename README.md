@@ -22,6 +22,13 @@ Each folder has its own README with the list of files.
 It takes the Jeju curtailment project as its starting point and extends it to Da Nang and Vietnam.
 Which data and resources to use, what to build and who does what are still open. We would like to decide them together at our first meeting.
 
+## Another topic idea (draft)
+
+*Listening to the Forest: AI Acoustic Monitoring for Hydropower Siting in Da Nang*
+
+It adapts the Jeju dolphin project to Da Nang: sound recorders and AI in the forest, to help decide where small hydropower can be built.
+The draft is in [danang-forest-acoustics](danang-forest-acoustics/). It is a suggestion for discussion, not a decision.
+
 ## Download
 
 To get everything at once, click **Code → Download ZIP** at the top of this page.
