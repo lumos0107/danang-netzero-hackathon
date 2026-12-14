@@ -76,13 +76,18 @@ for f in feats:
         ax.add_patch(MplPoly(np.array(pl.exterior.coords), closed=True, facecolor=cmap(r.tree_cover_pct / 100),
                              edgecolor="#555" if not r.candidate else "#c0392b", linewidth=0.3 if not r.candidate else 1.8,
                              zorder=2 if r.candidate else 1))
+OFF = {"Trà Tập": (-0.13, -0.05), "Nam Trà My": (0.14, -0.03), "Phước Trà": (0.16, 0.03), "Phước Hiệp": (-0.17, 0.0),
+       "Avương": (-0.05, 0.07), "Đông Giang": (0.14, 0.02), "Trà Đốc": (0.15, 0.0), "Phước Thành": (-0.15, -0.03),
+       "Trà Leng": (0.14, 0.0), "Hiệp Đức": (0.1, 0.07), "Nam Giang": (-0.12, 0.05)}
 for r in cand.itertuples():
-    ax.annotate(f"{r.adm2_name}\n{r.n_projects} proj., {r.tree_cover_pct:.0f}% forest", (r.lon, r.lat), ha="center", va="center",
-                fontsize=6.5, color="#111", zorder=5, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#c0392b", lw=0.6, alpha=0.85))
+    dx, dy = OFF.get(r.adm2_name, (0, 0))
+    ax.annotate(f"{r.adm2_name}: {r.n_projects} proj., {r.tree_cover_pct:.0f}% tree cover", (r.lon, r.lat), xytext=(r.lon + dx, r.lat + dy),
+                ha="center", va="center", fontsize=6.5, color="#111", zorder=5, arrowprops=dict(arrowstyle="-", color="#c0392b", lw=0.7),
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#c0392b", lw=0.6, alpha=0.92))
 ax.autoscale_view(); ax.set_aspect(1 / np.cos(np.radians(15.6)))
 sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, 100)); cb = fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.02)
 cb.set_label("Tree cover, % of commune area (ESA WorldCover 2021)")
-ax.set_title("Small-hydropower candidates sit in Da Nang's most forested communes\n"
+ax.set_title("Small-hydropower candidates sit in Da Nang's heavily forested mountain communes\n"
              "Red outline: 11 communes named for the 13 candidate projects (211 MW) in plan 417/KH-UBND", fontsize=11)
 ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")
 ax.text(0.01, 0.01, "Commune boundaries are not project footprints: the plan gives no dam coordinates.\n"

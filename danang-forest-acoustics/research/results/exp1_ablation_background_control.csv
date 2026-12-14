@@ -1,0 +1,4 @@
+Method,F1 with control,F1 without control,"False alarms on same-recording background, with control",without control
+Basic CNN (from scratch),0.629 ± 0.053,0.606 ± 0.017,33%,54%
+ResNet18 (from scratch),0.915 ± 0.025,0.738 ± 0.011,0%,53%
+ResNet18 (ImageNet transfer),0.947,0.796 ± 0.036,0%,40%

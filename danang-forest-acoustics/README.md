@@ -22,3 +22,7 @@ This is a draft for discussion. The last section of the PDF has questions for th
 | [1_Proposal_Draft.pdf](1_Proposal_Draft.pdf) | Proposal draft (6 pages): problem in Da Nang, solution, related research, net-zero impact, questions for the team |
 | [2_Listening_Before_Building_Plan_EN.pdf](2_Listening_Before_Building_Plan_EN.pdf) | Project plan "Listening Before Building", English (9 pages): core idea, Jeju and Da Nang cases, global application, AI experiment plan, app structure, living lab, roles and next steps |
 | [2_Listening_Before_Building_Plan_KR.pdf](2_Listening_Before_Building_Plan_KR.pdf) | The same project plan in Korean (6 pages) |
+
+## Research results
+
+First experiments and map analysis are in [`research/`](research/) (branch `research/forest-acoustics`).

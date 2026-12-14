@@ -1,0 +1,25 @@
+{
+ "model": "resnet18_imagenet",
+ "n_recordings": 60,
+ "n_species_total": 61,
+ "n_species_modelled": 36,
+ "richness_true_mean": 15.716666666666667,
+ "richness_pred_mean": 16.516666666666666,
+ "model_vs_true": {
+  "pearson_r": 0.3295249608940823,
+  "r2": 0.10858669985224646,
+  "spearman": 0.3205423932294161,
+  "p": 0.01252670387143278
+ },
+ "activity_vs_true": {
+  "pearson_r": 0.10998450878607997,
+  "r2": 0.012096592172915303,
+  "spearman": 0.1619676780915898,
+  "p": 0.21631459711948514
+ },
+ "species_detection": {
+  "macro_f1": 0.6057250739423153,
+  "micro_precision": 0.6478304742684158,
+  "micro_recall": 0.7561837455830389
+ }
+}
