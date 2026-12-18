@@ -2,6 +2,10 @@
 
 Only the two small hydropower tables are stored here. Download everything else from the original source.
 
+**Team copy (all audio and map files in one archive):** https://drive.google.com/file/d/1gnW-LJTYS_L52iYpbnY6RO35CAMU7dOo/view?usp=sharing
+
+The archive is for team use in this project. The Dong Nai bird recordings are for non-commercial research only, and every dataset must be credited to its original source below.
+
 | Data | Used for | Source | Licence |
 |---|---|---|---|
 | `hydropower_candidates.csv`, `hydropower_candidate_communes.csv` | Map analysis | Transcribed from Da Nang plan 417/KH-UBND (18 Aug 2026), annex II, p. 15: https://cttdt.danangportal.gov.vn/documents/37638/164901/417.KH.UBND.18.08.2026.signed.signed.pdf#page=15 | Public government document |
