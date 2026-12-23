@@ -225,6 +225,16 @@ to the 13 candidates by commune (`results/commune_cumulative_hydro.csv`, `figure
 - Trà Tập: 4 operating (61 MW), 1 under construction (30 MW), 6 candidates (117 MW). Nam Trà My: 2 operating (48 MW), 4 candidates (91 MW).
 - Operating plants give a capacity factor of about 41% (943.7 GWh from 262.8 MW), which supports the 40% used in the plan's emission estimate.
 
-Not checked against the original decision text. The rows of the operating table add up to 262.8 MW; its printed total is 261.2 MW.
+Protected areas at commune level (`data/protected_area_communes.csv`, sources: nbca.gov.vn; old-to-new commune names from the 2025 merger):
+Ngoc Linh Nature Reserve lies in Trà Linh, Trà Tập, Nam Trà My and Trà Leng. These four communes hold 6 of the 13 candidates
+(117 of 211 MW), 6 operating small plants (109 MW) and 3 under construction (77 MW). The Saola conservation area lies in
+Avương, Đông Giang and Sông Kôn (1 candidate, 2 operating, 1 under construction). Song Thanh is drawn only as its published
+coordinate range. Hatching marks whole communes, not reserve boundaries.
+
+Verification of the VKU table: the original Decision 773/QD-UBND (28 Feb 2026) could not be opened from our environment.
+Cross-checks: all 7 under-construction and 15 of 22 operating small plants appear with the same status in Da Nang's May 2026
+dam-safety inspection list (Tuoi Tre, which gives a city total of 44 plants, 1,784 MW, 6,149 GWh; the VKU tables add up to
+41 projects, about 1,762 MW, 6,071 GWh). Open points: the operating rows add up to 262.8 MW against a printed total of
+261.2 MW, and Global Energy Monitor lists Dak Di 1 as 30 MW against 28 MW in the table.
 
 ![Cumulative small hydropower by commune](figures/map_cumulative_hydro.png)

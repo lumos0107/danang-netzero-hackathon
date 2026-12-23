@@ -45,6 +45,21 @@ for f in feats:
     g = shape(f["geometry"]); r = pc[f["properties"]["adm2_pcode"]]
     for pl in ([g] if g.geom_type == "Polygon" else list(g.geoms)):
         ax.add_patch(MplPoly(np.array(pl.exterior.coords), closed=True, facecolor=cmap(r.tree_cover_pct / 100), edgecolor="#666", linewidth=0.3))
+# protected areas at commune level: the reserve lies inside these communes; it does not fill them
+pa = pd.read_csv(os.path.join(a.out, "data/protected_area_communes.csv")); PA_COL = {"Ngoc Linh Nature Reserve": "#6a1b9a", "Saola Species and Habitat Conservation Area": "#00838f"}
+name_pc = dict(zip(c.adm2_name, c.adm2_pcode)); pa["adm2_pcode"] = pa.current_commune.map(name_pc)
+for f in feats:
+    for r in pa[pa.adm2_pcode == f["properties"]["adm2_pcode"]].itertuples():
+        g = shape(f["geometry"])
+        for pl in ([g] if g.geom_type == "Polygon" else list(g.geoms)):
+            ax.add_patch(MplPoly(np.array(pl.exterior.coords), closed=True, facecolor="none", edgecolor=PA_COL[r.protected_area], linewidth=1.6, hatch="///", alpha=0.75, zorder=3))
+# Song Thanh: no commune list in the sources we could open, so only the published coordinate range is drawn
+from matplotlib.patches import Rectangle
+ax.add_patch(Rectangle((107 + 21 / 60, 15 + 13 / 60), 29 / 60, 28 / 60, fill=False, edgecolor="#ad1457", linewidth=1.4, linestyle="--", zorder=3))
+ax.text(107 + 21 / 60 + 0.01, 15 + 41 / 60 + 0.012, "Song Thanh (published coordinate range)", fontsize=6.5, color="#ad1457", zorder=6)
+for a_, g_ in pa.groupby("protected_area"):
+    sub = out[out.adm2_name.isin(set(g_.current_commune))]
+    print(f"{a_}: communes {sorted(set(g_.current_commune))}; operating {int(sub.n_operating.sum())} listings / under construction {int(sub.n_under_construction.sum())} / candidates {int(sub.n_candidate.sum())} (projects spanning two communes are listed twice)")
 COL = {"operating": "#1f4e9c", "under_construction": "#e08a00", "candidate": "#c0392b"}
 for r in out.itertuples():
     k = 0
@@ -64,11 +79,13 @@ ax.autoscale_view(); ax.set_aspect(1 / np.cos(np.radians(15.6)))
 cb = fig.colorbar(plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, 100)), ax=ax, shrink=0.6, pad=0.02)
 cb.set_label("Tree cover, % of commune area (ESA WorldCover 2021)")
 ax.legend(handles=[Line2D([], [], marker="o", ls="", color=COL[s], markersize=8, label=l) for s, l in
-                   [("operating", "Operating (22 plants)"), ("under_construction", "Under construction (7)"), ("candidate", "Candidate under review (13)")]],
+                   [("operating", "Operating (22 plants)"), ("under_construction", "Under construction (7)"), ("candidate", "Candidate under review (13)")]] +
+                  [Line2D([], [], marker="s", ls="", markerfacecolor="none", markeredgecolor=v, markersize=8, label="Communes containing " + k.split(" Nature")[0].split(" Species")[0] + " reserve") for k, v in PA_COL.items()],
           title="Small hydropower, by commune\n(circle size = MW, number = projects)", loc="upper left", fontsize=7, title_fontsize=7, frameon=True)
-ax.set_title("New small-hydropower candidates are planned where plants are already operating or being built", fontsize=11)
+ax.set_title("New small-hydropower candidates are planned where plants already operate, in communes that hold nature reserves", fontsize=10)
 ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")
 fig.text(0.5, 0.012, "Circles sit at commune centres, not at dam sites. A project spanning two communes is counted in both.\n"
         "Sources: operating and under construction from Da Nang Decision 773/QD-UBND (2026), compiled by the VKU team;\n"
-        "candidates from plan 417/KH-UBND; HDX COD-AB boundaries; © ESA WorldCover project 2021", fontsize=6.5, color="#333", va="bottom", ha="center")
-fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(os.path.join(a.out, "figures/map_cumulative_hydro.png"))
+        "candidates from plan 417/KH-UBND; reserve communes from nbca.gov.vn; Song Thanh range from the BirdLife sourcebook;\n"
+        "HDX COD-AB boundaries; © ESA WorldCover project 2021. Hatching marks whole communes, not reserve boundaries.", fontsize=6.5, color="#333", va="bottom", ha="center")
+fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(os.path.join(a.out, "figures/map_cumulative_hydro.png"))
