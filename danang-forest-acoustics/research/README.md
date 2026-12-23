@@ -214,3 +214,17 @@ python 07_summarize.py --res <work>/res --out ..
 ```
 
 Everything ran on a 4-core CPU without a GPU in about 1.5 hours.
+
+## Update (23 Dec): cumulative pressure
+
+The VKU team compiled Da Nang's existing small-hydropower plants from Decision 773/QD-UBND (2026), appendix XIV
+(`data/hydropower_existing_small.csv`: 22 operating, 7 under construction). `scripts/09_cumulative_map.py` joins them
+to the 13 candidates by commune (`results/commune_cumulative_hydro.csv`, `figures/map_cumulative_hydro.png`).
+
+- 8 of the 11 candidate communes already have a small plant operating or under construction.
+- Trà Tập: 4 operating (61 MW), 1 under construction (30 MW), 6 candidates (117 MW). Nam Trà My: 2 operating (48 MW), 4 candidates (91 MW).
+- Operating plants give a capacity factor of about 41% (943.7 GWh from 262.8 MW), which supports the 40% used in the plan's emission estimate.
+
+Not checked against the original decision text. The rows of the operating table add up to 262.8 MW; its printed total is 261.2 MW.
+
+![Cumulative small hydropower by commune](figures/map_cumulative_hydro.png)
