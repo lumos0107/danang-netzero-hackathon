@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { ReportStatusBadge, useCode } from "@/components/domain";
+import { MapView } from "@/components/map/MapView";
 import { Button, Card, cx, ErrorBox, inputClass, KV, Loading, Notice, PageHeader, SampleBadge } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError, api, postJson, useApi } from "@/lib/api";
@@ -35,7 +36,9 @@ function Reports() {
   const { data: me } = useMe();
   const { data, error, reload } = useApi<Report[]>("/api/reports?region=da-nang", { refreshMs: 10_000 });
   const [filter, setFilter] = useState<Filter>("all");
-  const [identity, setIdentity] = useState<Record<string, { name: string; contact: string }>>({});
+  const [identity, setIdentity] = useState<
+    Record<string, { name: string; contact: string; point: [number, number] | null }>
+  >({});
   const [reason, setReason] = useState("");
   const [rejecting, setRejecting] = useState(false);
   const [reply, setReply] = useState("");
@@ -79,7 +82,11 @@ function Reports() {
     r &&
     run("identity", async () => {
       const full = await api<Report>(`/api/reports/${r.code}/review`);
-      if (full.reporter) setIdentity((m) => ({ ...m, [r.code]: full.reporter! }));
+      const { lon, lat } = full.exact ?? { lon: null, lat: null };
+      if (full.reporter) {
+        const point: [number, number] | null = lon !== null && lat !== null ? [lon, lat] : null;
+        setIdentity((m) => ({ ...m, [r.code]: { ...full.reporter!, point } }));
+      }
     });
 
   return (
@@ -211,7 +218,32 @@ function Reports() {
               {identity[r.code] ? (
                 <>
                   <KV label={t("reporter.name")} value={identity[r.code].name || "—"} />
-                  <KV label={t("reporter.contact")} value={identity[r.code].contact || "—"} last />
+                  <KV label={t("reporter.contact")} value={identity[r.code].contact || "—"} />
+                  <KV
+                    label={t("reporter.point")}
+                    value={identity[r.code].point?.map((x) => x.toFixed(5)).reverse().join(", ") ?? "—"}
+                    last
+                  />
+                  {identity[r.code].point ? (
+                    <div className="relative mt-3 h-44 overflow-hidden rounded-tile border border-line">
+                      <MapView
+                        className="absolute inset-0"
+                        center={identity[r.code].point!}
+                        zoom={14}
+                        pins={[
+                          {
+                            id: r.code,
+                            lon: identity[r.code].point![0],
+                            lat: identity[r.code].point![1],
+                            kind: "report",
+                            title: `${r.code} · ${t("reporter.point")}`,
+                          },
+                        ]}
+                      />
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-caption text-ink-3">{t("reporter.noPoint")}</p>
+                  )}
                   <p className="mt-2 text-caption text-ink-3">{t("reporter.logged")}</p>
                 </>
               ) : (

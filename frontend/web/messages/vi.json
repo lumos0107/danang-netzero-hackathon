@@ -32,6 +32,8 @@
     "project_out_of_scope": "Tổ chức của bạn không có vai trò trong dự án này, hoặc vai trò đã kết thúc.",
     "choose_a_project": "Hãy chọn một dự án ở thanh chọn phía trên.",
     "event_not_found": "Không có sự kiện này.",
+    "location_outside_region": "Vị trí đã ghim nằm ngoài bản đồ của vùng. Hãy dời ghim rồi gửi lại.",
+    "location_incomplete": "Vị trí ghim chưa đủ thông tin. Hãy bỏ ghim rồi ghim lại.",
     "report_not_found": "Không có báo cáo nào mang mã này. Hãy kiểm tra lại mã.",
     "project_not_found": "Không có dự án này.",
     "document_not_found": "Không có tài liệu này.",
@@ -681,7 +683,20 @@
       "answer": "Bạn nhận câu trả lời",
       "answerHint": "Kết quả cũng được ghi vào nhật ký công khai."
     },
-    "exactPoint": "Chỉ người kiểm duyệt thấy địa điểm bạn mô tả. Công chúng chỉ thấy dự án, không thấy bạn.",
+    "exactPoint": "Chỉ người kiểm duyệt thấy địa điểm bạn mô tả hoặc ghim. Công chúng chỉ thấy dự án, không thấy bạn.",
+    "pin": {
+      "title": "Ghim vị trí trên bản đồ",
+      "subtitle": "Không bắt buộc. Dùng vị trí của bạn, hoặc chạm vào bản đồ rồi kéo ghim tới nơi xảy ra.",
+      "useMine": "Dùng vị trí của tôi",
+      "remove": "Bỏ ghim",
+      "pinLabel": "Vị trí đã ghim, kéo để chỉnh",
+      "set": "Đã ghim tại {lat}, {lon}",
+      "accuracy": "sai số khoảng {m} m",
+      "hint": "Chưa ghim. Nếu không muốn ghim, phần mô tả nơi xảy ra là đủ.",
+      "denied": "Quyền truy cập vị trí đang tắt hoặc bị chặn. Hãy chạm vào bản đồ để ghim.",
+      "unavailable": "Không tìm được vị trí của bạn. Hãy chạm vào bản đồ để ghim.",
+      "outside": "Điểm này nằm ngoài bản đồ của vùng. Hãy chạm vào nơi xảy ra trên bản đồ."
+    },
     "danger": "Nếu đang nguy hiểm, hãy rời đi trước rồi gọi 112.",
     "done": {
       "title": "Cảm ơn bạn. Báo cáo đã được gửi.",
@@ -1313,10 +1328,12 @@
       "title": "Người phản ánh",
       "private": "Người phản ánh muốn giữ kín. Chỉ người kiểm duyệt mới xem được thông tin liên hệ.",
       "hidden": "Thông tin liên hệ được ẩn với chủ đầu tư và công chúng.",
-      "show": "Xem thông tin liên hệ",
+      "show": "Xem liên hệ và vị trí được ghim",
+      "point": "Vị trí được ghim",
+      "noPoint": "Người dân không ghim vị trí.",
       "name": "Tên",
       "contact": "Liên hệ",
-      "logged": "Việc mở thông tin liên hệ được ghi vào nhật ký kiểm tra."
+      "logged": "Việc mở thông tin liên hệ và vị trí được ghim được ghi vào nhật ký kiểm tra."
     },
     "decide": {
       "title": "Quyết định",

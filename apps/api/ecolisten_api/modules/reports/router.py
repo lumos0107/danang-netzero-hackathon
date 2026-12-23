@@ -2,6 +2,8 @@
 
 Rules: a developer can reply but never close a report; only a moderator closes; the resident can
 reopen. The reporter's name and contact are returned to moderators only, and each view is logged.
+A resident may pin the exact point on a map: it is stored to 5 decimals (about 1 m), must lie on the
+region's map, and is shown to moderators only; public views place the report at its project.
 """
 
 from datetime import UTC, date, datetime, timedelta
@@ -11,6 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from ...config import region_config
 from ...core import audit
 from ...db import get_db
 from ...models import Person, Project, Report, ReportMessage, aware
@@ -20,6 +23,7 @@ router = APIRouter(prefix="/api/reports", tags=["reports"])
 CATEGORIES = {"noise", "water", "power_line", "forest", "landslide", "other"}
 staff = require_role("moderator", "administrator")
 moderator = require_role("moderator")
+REACH_DEG = 2.0  # same reach as the base map around the region centre
 
 
 def report_out(db: Session, r: Report, reviewer: bool = False) -> dict:
@@ -91,13 +95,27 @@ class ReportIn(BaseModel):
     text: str = Field(min_length=3, max_length=4000)
     language: str = "vi"
     place: str = Field(max_length=120)
-    lon: float | None = None
-    lat: float | None = None
+    lon: float | None = Field(default=None, ge=-180, le=180)
+    lat: float | None = Field(default=None, ge=-90, le=90)
     happened_at: datetime | None = None
     reporter_name: str | None = Field(default=None, max_length=80)
     reporter_contact: str | None = Field(default=None, max_length=80)
     keep_private: bool = True
     attachment: str | None = Field(default=None, max_length=120)
+
+
+def pinned_point(body: ReportIn) -> tuple[float | None, float | None]:
+    if body.lon is None and body.lat is None:
+        return None, None
+    if body.lon is None or body.lat is None:
+        raise HTTPException(422, "location_incomplete")
+    try:
+        cx, cy = region_config(body.region)["center"]
+    except KeyError as e:
+        raise HTTPException(404, "region_not_found") from e
+    if abs(body.lon - cx) > REACH_DEG or abs(body.lat - cy) > REACH_DEG:
+        raise HTTPException(422, "location_outside_region")
+    return round(body.lon, 5), round(body.lat, 5)
 
 
 @router.post("", status_code=201)
@@ -106,6 +124,7 @@ def create(body: ReportIn, db: Session = Depends(get_db)):
         raise HTTPException(422, "invalid_category")
     if body.project_id and not db.get(Project, body.project_id):
         raise HTTPException(404, "project_not_found")
+    lon, lat = pinned_point(body)
     n = db.scalar(select(func.count()).select_from(Report)) or 0
     code = f"EL-{30 + n:03d}"
     while db.get(Report, code):
@@ -120,8 +139,8 @@ def create(body: ReportIn, db: Session = Depends(get_db)):
         text=body.text,
         language=body.language,
         place=body.place,
-        lon=body.lon,
-        lat=body.lat,
+        lon=lon,
+        lat=lat,
         happened_at=body.happened_at or datetime.now(UTC),
         reporter_name=body.reporter_name,
         reporter_contact=body.reporter_contact,

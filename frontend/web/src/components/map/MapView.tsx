@@ -1,7 +1,7 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
+import type { GeoJSONSource, MapMouseEvent, Map as MlMap, Marker } from "maplibre-gl";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type { Commune } from "@/lib/types";
@@ -45,6 +45,15 @@ type Props = {
   interactive?: boolean;
   /** which base map loaded: Vietmap (key set), OpenFreeMap (no key) or the offline fallback */
   onBaseMap?: (provider: BaseMap) => void;
+  /** one pin the reader places: tap the map to set it, drag it to adjust; `focus` changes fly to it */
+  picker?: Picker;
+};
+
+export type Picker = {
+  value: [number, number] | null;
+  onChange: (lonLat: [number, number]) => void;
+  label: string;
+  focus?: number;
 };
 
 export type BaseMap = "vietmap" | "openfreemap" | "offline";
@@ -187,6 +196,7 @@ export function MapView({
   fit,
   interactive = true,
   onBaseMap,
+  picker,
 }: Props) {
   const t = useTranslations("map");
   const box = useRef<HTMLDivElement>(null);
@@ -196,6 +206,11 @@ export function MapView({
   const [ready, setReady] = useState(false);
   const [fallback, setFallback] = useState(false);
   const [failed, setFailed] = useState(false);
+  const pick = useRef(picker);
+  const pickMarker = useRef<Marker | null>(null);
+  useEffect(() => {
+    pick.current = picker;
+  });
 
   // create the map once
   useEffect(() => {
@@ -289,6 +304,8 @@ export function MapView({
     return () => {
       disposed = true;
       markers.current.forEach((mk) => mk.remove());
+      pickMarker.current?.remove();
+      pickMarker.current = null;
       map.current?.remove();
       map.current = null;
     };
@@ -326,6 +343,51 @@ export function MapView({
         .addTo(m);
     });
   }, [ready, pins]);
+
+  // picker: a tap places the pin; the pin itself is dragged to adjust
+  const picking = !!picker;
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m || !picking) return;
+    m.getCanvas().style.cursor = "crosshair";
+    const onClick = (e: MapMouseEvent) => pick.current?.onChange([e.lngLat.lng, e.lngLat.lat]);
+    m.on("click", onClick);
+    return () => {
+      m.off("click", onClick);
+    };
+  }, [ready, picking]);
+
+  const [pickLon, pickLat] = picker?.value ?? [];
+  useEffect(() => {
+    const m = map.current;
+    const lib = ml.current;
+    if (!ready || !m || !lib) return;
+    if (pickLon === undefined || pickLat === undefined) {
+      pickMarker.current?.remove();
+      pickMarker.current = null;
+      return;
+    }
+    if (!pickMarker.current) {
+      const mk = new lib.Marker({ draggable: true, color: "#D2574A" });
+      mk.getElement().setAttribute("aria-label", pick.current?.label ?? "");
+      mk.getElement().title = pick.current?.label ?? "";
+      mk.on("dragend", () => {
+        const ll = mk.getLngLat();
+        pick.current?.onChange([ll.lng, ll.lat]);
+      });
+      pickMarker.current = mk.setLngLat([pickLon, pickLat]).addTo(m);
+    } else {
+      pickMarker.current.setLngLat([pickLon, pickLat]);
+    }
+  }, [ready, pickLon, pickLat]);
+
+  const focus = picker?.focus ?? 0;
+  useEffect(() => {
+    const m = map.current;
+    const at = pick.current?.value;
+    if (!ready || !m || !focus || !at) return;
+    m.easeTo({ center: at, zoom: Math.max(m.getZoom(), 15), duration: 600 });
+  }, [ready, focus]);
 
   // frame the pins once per set of positions, so a re-render never undoes the reader's own panning
   const fitKey = fit ? pins.map((p) => `${p.lon.toFixed(4)},${p.lat.toFixed(4)}`).join(";") : "";

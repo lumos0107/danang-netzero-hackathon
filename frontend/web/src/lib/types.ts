@@ -156,6 +156,8 @@ export type Report = {
   messages: ReportMessage[];
   timeline: { action: string; at: string; data: Record<string, unknown> }[];
   reporter?: { name: string; contact: string };
+  /** the point the resident pinned: moderators only, opened with the contact details */
+  exact?: { lon: number | null; lat: number | null };
 };
 
 export type ProjectDetail = Project & {

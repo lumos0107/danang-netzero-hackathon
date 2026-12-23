@@ -32,6 +32,8 @@
     "project_out_of_scope": "Your organisation has no role in this project, or its role has ended.",
     "choose_a_project": "Choose one project in the switcher above.",
     "event_not_found": "This event does not exist.",
+    "location_outside_region": "The pinned place is outside this region's map. Move the pin and send again.",
+    "location_incomplete": "The pinned place is incomplete. Remove the pin and place it again.",
     "report_not_found": "No report has this code. Check the code and try again.",
     "project_not_found": "This project does not exist.",
     "document_not_found": "This document does not exist.",
@@ -681,7 +683,20 @@
       "answer": "You get an answer",
       "answerHint": "The result is also added to the public log."
     },
-    "exactPoint": "Only reviewers see the place you describe. The public sees the project, not you.",
+    "exactPoint": "Only reviewers see the place you describe or pin. The public sees the project, not you.",
+    "pin": {
+      "title": "Pin the place on the map",
+      "subtitle": "Optional. Use your location, or tap the map and drag the pin to where it happened.",
+      "useMine": "Use my location",
+      "remove": "Remove the pin",
+      "pinLabel": "Pinned place, drag to adjust",
+      "set": "Pinned at {lat}, {lon}",
+      "accuracy": "accurate to about {m} m",
+      "hint": "No pin yet. If you prefer not to pin, the place you typed is enough.",
+      "denied": "Location access is off or blocked. Tap the map instead.",
+      "unavailable": "Your location could not be found. Tap the map instead.",
+      "outside": "That point is outside this region's map. Tap the map where it happened."
+    },
     "danger": "In immediate danger, move away first and call 112.",
     "done": {
       "title": "Thank you. Your report was sent.",
@@ -1313,10 +1328,12 @@
       "title": "Reporter",
       "private": "The reporter asked to stay private. Contact details are hidden from everyone but moderators.",
       "hidden": "Contact details are hidden from the developer and the public.",
-      "show": "Show contact details",
+      "show": "Show contact details and pinned place",
+      "point": "Pinned place",
+      "noPoint": "The resident did not pin a place.",
       "name": "Name",
       "contact": "Contact",
-      "logged": "Opening contact details is written to the audit log."
+      "logged": "Opening contact details and the pinned place is written to the audit log."
     },
     "decide": {
       "title": "Decision",

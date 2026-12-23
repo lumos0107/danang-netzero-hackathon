@@ -15,11 +15,13 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, Suspense, useState } from "react";
+import { PinPicker, type Point } from "@/components/map/PinPicker";
 import { ResidentPage } from "@/components/shell/ResidentShell";
 import { Button, ButtonLink, Card, cx, ErrorBox, Field, inputClass, Notice, PageHeader } from "@/components/ui";
 import { ApiError, postJson, useApi } from "@/lib/api";
 import { rememberReport } from "@/lib/myReports";
-import type { Project, Report } from "@/lib/types";
+import type { Project, Region, Report } from "@/lib/types";
+import { useWide } from "@/lib/useWide";
 
 const CATEGORIES = [
   { key: "noise", icon: AudioLines },
@@ -43,9 +45,12 @@ function ReportForm() {
   const locale = useLocale();
   const search = useSearchParams();
   const { data: projects } = useApi<Project[]>("/api/projects");
+  const { data: regions } = useApi<Region[]>("/api/regions");
+  const wide = useWide();
   const [category, setCategory] = useState(search.get("category") ?? "noise");
   const [projectId, setProjectId] = useState(search.get("project") ?? "");
   const [place, setPlace] = useState("");
+  const [pin, setPin] = useState<Point | null>(null);
   const [when, setWhen] = useState("");
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
@@ -57,6 +62,13 @@ function ReportForm() {
   const [err, setErr] = useState<string>();
   const [done, setDone] = useState<Report | null>(null);
   const project = projects?.find((p) => p.id === projectId);
+  const regionCode = project?.region ?? "da-nang";
+  const region = regions?.find((r) => r.code === regionCode);
+  const chooseProject = (id: string) => {
+    const next = projects?.find((p) => p.id === id);
+    if ((next?.region ?? "da-nang") !== regionCode) setPin(null); // a pin only makes sense on its own region's map
+    setProjectId(id);
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -64,13 +76,15 @@ function ReportForm() {
     setErr(undefined);
     try {
       const r = await postJson<Report>("/api/reports", {
-        region: project?.region ?? "da-nang",
+        region: regionCode,
         project_id: projectId || null,
         category,
         title: title || t(`categories.${category}`),
         text,
         language: locale,
         place: place || project?.name || "—",
+        lon: pin ? Number(pin.lon.toFixed(5)) : null,
+        lat: pin ? Number(pin.lat.toFixed(5)) : null,
         happened_at: when ? new Date(when).toISOString() : null,
         reporter_name: name || null,
         reporter_contact: contact || null,
@@ -112,7 +126,14 @@ function ReportForm() {
   }
 
   const steps = [t("steps.what"), t("steps.where"), t("steps.evidence"), t("steps.send")];
-  const filled = [true, !!(place || projectId), !!text, false];
+  const filled = [true, !!(place || projectId || pin), !!text, false];
+  const pinBlock = region ? (
+    <>
+      <h2 className="text-body font-semibold">{t("pin.title")}</h2>
+      <p className="mt-0.5 mb-3 text-caption text-ink-3">{t("pin.subtitle")}</p>
+      <PinPicker key={region.code} value={pin} onChange={setPin} center={region.center} zoom={region.zoom} project={project} />
+    </>
+  ) : null;
   return (
     <ResidentPage>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
@@ -160,7 +181,7 @@ function ReportForm() {
           </fieldset>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <Field label={t("project")}>
-              <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className={inputClass}>
+              <select value={projectId} onChange={(e) => chooseProject(e.target.value)} className={inputClass}>
                 <option value="">{t("noProject")}</option>
                 {(projects ?? []).map((p) => (
                   <option key={p.id} value={p.id}>
@@ -179,6 +200,7 @@ function ReportForm() {
               <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("shortTitleHint")} className={inputClass} maxLength={120} />
             </Field>
           </div>
+          {!wide && pinBlock ? <div className="mt-5 rounded-tile bg-page p-4">{pinBlock}</div> : null}
           <div className="mt-4">
             <Field label={t("what")}>
               <textarea
@@ -247,6 +269,7 @@ function ReportForm() {
           </div>
         </form>
         <div className="flex flex-col gap-5">
+          {wide && pinBlock ? <Card>{pinBlock}</Card> : null}
           <Card title={t("next.title")}>
             <ol className="flex flex-col gap-4">
               {(["code", "person", "answer"] as const).map((k, i) => (
