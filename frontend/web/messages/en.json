@@ -262,7 +262,7 @@
     "lifeCycle": "Event life cycle",
     "stepOf": "Step {n} of 7: {name}",
     "statusFalse": "Closed as a false alarm after step 4 (kept for training)",
-    "statusClosed": "Step 7 of 7: closed, log locked",
+    "statusClosed": "Step 7 of 7: Closed, log locked",
     "view": "View",
     "graphView": "Process graph",
     "listView": "Steps ({n})",

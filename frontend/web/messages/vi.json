@@ -262,7 +262,7 @@
     "lifeCycle": "Vòng đời sự kiện",
     "stepOf": "Bước {n}/7: {name}",
     "statusFalse": "Đã đóng vì báo nhầm sau bước 4 (vẫn lưu để huấn luyện)",
-    "statusClosed": "Bước 7/7: đã đóng, khóa nhật ký",
+    "statusClosed": "Bước 7/7: Đóng, khóa nhật ký",
     "view": "Cách xem",
     "graphView": "Sơ đồ quy trình",
     "listView": "Các bước ({n})",

@@ -44,11 +44,17 @@ def event_out(db: Session, ev: Event, with_history: bool = False) -> dict:
         "linked_reports": list(db.scalars(select(Report.code).where(Report.linked_event == ev.code))),
     }
     if with_history:
+
+        def name(actor: str) -> str | None:
+            person = db.get(Person, actor)
+            return person.name if person else None
+
         out["history"] = [
             {
                 "seq": a.seq,
                 "at": a.at.isoformat(),
                 "actor": a.actor,
+                "actor_name": name(a.actor),
                 "action": a.action,
                 "data": a.data,
                 "hash": a.hash,

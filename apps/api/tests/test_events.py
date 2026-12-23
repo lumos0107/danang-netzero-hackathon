@@ -64,3 +64,11 @@ def test_tampering_breaks_the_hash_chain(client, db):
     row.data = {"edited": True}
     db.commit()
     assert audit.verify(db) == row.seq
+
+
+def test_history_names_the_person_not_the_persona_id(client):
+    ev = new_event(client)
+    done = act(as_(client, "ha-le"), ev["code"], "confirm").json()
+    entry = [h for h in done["history"] if h["action"] == "event.confirm"][-1]
+    assert entry["actor"] == "ha-le" and entry["actor_name"] == "Ha Le"
+    assert done["history"][0]["actor_name"] is None  # system steps have no person

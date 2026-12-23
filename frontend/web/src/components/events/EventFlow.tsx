@@ -61,7 +61,7 @@ function useStepDetails(ev: EventOut) {
     `${label(ev.label)} · ${scoreText}`,
     t("detail.windows", { n: ev.windows }),
     reviewed
-      ? `${reviewed.actor} · ${fmt.time(reviewed.at)}`
+      ? `${reviewed.actor_name ?? reviewed.actor} · ${fmt.time(reviewed.at)}`
       : ev.status === "open" && ev.step === 4
         ? t("detail.waiting", { who: role(ev.next_actor ?? "moderator") })
         : t("detail.person"),
@@ -320,7 +320,7 @@ export function StepList({ ev }: { ev: EventOut }) {
       case "event.field_result":
         return t(`fieldResult.${String(d.result)}`);
       default:
-        return d.reason ? String(d.reason) : h.actor === "system" ? t("list.system") : h.actor;
+        return d.reason ? String(d.reason) : h.actor === "system" ? t("list.system") : "";
     }
   };
   const states = stepStates(ev);
@@ -333,8 +333,7 @@ export function StepList({ ev }: { ev: EventOut }) {
           <span className="min-w-0">
             <span className="block text-small font-semibold text-ink">{action(h.action)}</span>
             <span className="block truncate text-caption text-ink-3">
-              {describe(h)}
-              {h.actor !== "system" ? ` · ${h.actor}` : ""}
+              {[describe(h), h.actor !== "system" ? (h.actor_name ?? h.actor) : ""].filter(Boolean).join(" · ")}
             </span>
           </span>
           <Badge tone={h.action === "event.false_alarm" ? "red" : "green"}>{t("list.done")}</Badge>

@@ -93,6 +93,8 @@ export type HistoryItem = {
   seq: number;
   at: string;
   actor: string;
+  /** the person's name; null for system steps */
+  actor_name?: string | null;
   action: string;
   data: Record<string, unknown>;
   hash: string;
