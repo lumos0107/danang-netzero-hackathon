@@ -31,6 +31,18 @@ def spec_image(w):
     return F.interpolate(t, size=(IMG, IMG), mode="bilinear", align_corners=False)[0, 0].numpy()
 
 
+def gibbon_image(x, sr):
+    """12-second clip -> 8 kHz -> one 128x128 spectrogram image (0-4 kHz), as used in Experiment 3."""
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    g = gcd(sr, 8000); x = resample_poly(x, 8000 // g, sr // g).astype(np.float32)[: 12 * 8000]
+    x = np.pad(x, (0, 12 * 8000 - len(x)))
+    _, _, S = spectrogram(x, fs=8000, nperseg=512, noverlap=512 - 188, mode="psd")
+    S = 10 * np.log10(S + 1e-12); S = np.clip(S, S.max() - 80, S.max()); S = (S - S.min()) / (S.max() - S.min() + 1e-9)
+    t = torch.from_numpy(S[::-1].copy())[None, None].float()
+    return F.interpolate(t, size=(IMG, IMG), mode="bilinear", align_corners=False)[0, 0].numpy()
+
+
 def impulsiveness_db(w):
     """Energy-threshold baseline feature: loudest 50 ms frame relative to the median frame, in dB."""
     f = int(0.05 * SR); e = np.array([np.mean(w[i:i + f] ** 2) for i in range(0, len(w) - f + 1, f // 2)]) + 1e-12
@@ -76,9 +88,11 @@ def make_model(name, weights_path=None):
     raise ValueError(name)
 
 
-def train_predict(name, Xtr, ytr, Xva, yva, Xte_list, seed, weights_path=None, epochs=20, lr=1e-3, bs=32, log=None):
+def train_predict(name, Xtr, ytr, Xva, yva, Xte_list, seed, weights_path=None, epochs=20, lr=1e-3, bs=32, log=None,
+                  return_model=False):
     """Train with class-weighted BCE, keep the epoch with the best validation F1, pick the threshold on
-    validation, and return (threshold, [test probabilities for each array in Xte_list])."""
+    validation, and return (threshold, [test probabilities for each array in Xte_list]).
+    With return_model=True the trained model is returned as a third value."""
     torch.manual_seed(seed); np.random.seed(seed)
     model = make_model(name, weights_path)
     opt = torch.optim.AdamW(model.parameters(), lr=lr if name == "basic_cnn" else 3e-4, weight_decay=1e-4)
@@ -106,7 +120,8 @@ def train_predict(name, Xtr, ytr, Xva, yva, Xte_list, seed, weights_path=None, e
         if log:
             log(f"    ep{ep + 1:02d} val_f1={f1:.3f} th={th:.2f}")
     model.load_state_dict(best[1])
-    return best[2], [predict(model, torch.from_numpy(X)[:, None]) for X in Xte_list]
+    out = [predict(model, torch.from_numpy(X)[:, None]) for X in Xte_list]
+    return (best[2], out, model) if return_model else (best[2], out)
 
 
 @torch.no_grad()
