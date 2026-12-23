@@ -1494,5 +1494,196 @@
     "no": "No",
     "none": "No entry matches.",
     "privacy": "Personal details are never copied to the public log."
+  },
+  "landing": {
+    "eyebrow": "Da Nang · Jeju · phase 0 demo",
+    "nav": {
+      "features": "Features",
+      "process": "Process",
+      "compare": "Before and after",
+      "roadmap": "Roadmap",
+      "data": "Data"
+    },
+    "hero": {
+      "title": "Listen to the forest <hl>before building</hl>, and keep listening after.",
+      "lead": "EcoListen links residents, developers and rangers around energy projects in forests. A public map shows every plant and commune, recorders flag gunshots and gibbon calls, and a person confirms every alert before anyone acts on it.",
+      "map": "Open the map",
+      "report": "Report an issue",
+      "signIn": "Sign in: companies and staff",
+      "card": {
+        "badge": "Illustration · simulated data",
+        "title": "Loud sound near A Vương 5",
+        "meta": "Recorder B-02 · 12 s kept for review",
+        "note": "Nothing reaches the rangers until a moderator has listened and confirmed."
+      }
+    },
+    "features": {
+      "title": "What EcoListen does",
+      "items": {
+        "map": {
+          "title": "A public map of plants and forests",
+          "text": "Every plant and candidate site with its stage, tree cover by commune and reserves. Each pin says how exact its location is."
+        },
+        "report": {
+          "title": "Safe reporting, no account",
+          "text": "Residents describe what they saw or heard and pin the place. They follow it with a code; only moderators see who they are."
+        },
+        "listen": {
+          "title": "Recorders that listen",
+          "text": "Recorders flag gunshots and gibbon calls in Da Nang and dolphins near wind-farm piling in Jeju. Until the models arrive, the demo uses a loudness threshold and says so."
+        },
+        "confirm": {
+          "title": "A person confirms every alert",
+          "text": "Seven steps from sound to a locked log. The moderator plays the clip, a ranger checks the place, and each step is written to a hash-chained log."
+        },
+        "decide": {
+          "title": "Decision support, not AI decisions",
+          "text": "Each candidate site gets avoid first, survey more or may proceed, with a public formula, the range when weights change and the data still missing. The officer decides."
+        },
+        "protect": {
+          "title": "Rare species stay hidden",
+          "text": "Confirmed species appear only on a 10 km grid, 72 hours later. Recorder locations are never public, so a conservation map cannot become a poaching map."
+        }
+      }
+    },
+    "process": {
+      "title": "How EcoListen is built, before and after launch",
+      "lead": "Before launch, the team turns public data into a map, models and a site ranking. After launch, recorders go into the forest and every sound goes through people.",
+      "before": {
+        "title": "Before the product",
+        "status": "Done · measured",
+        "source": "Measured on the team's data and public test sets, 23–24 December 2026. Nothing has been tested in the forest yet.",
+        "items": {
+          "data": {
+            "title": "Gather the data",
+            "text": "Plan 417 candidates, plants in operation and under construction, tree cover and commune boundaries, joined by commune code.",
+            "metric": "13 candidates · 211 MW · median tree cover 92% in their communes"
+          },
+          "models": {
+            "title": "Train and measure the models",
+            "text": "ResNet18 on spectrograms for gunshots and gibbon calls. Counting bird species from sound reaches only R² 0.11, so EcoListen never shows a biodiversity score.",
+            "metric": "Gunshot F1 0.947 · gibbon F1 0.906 (52 clips) · F1 0.590 at 4× forest noise"
+          },
+          "rank": {
+            "title": "Rank the candidate sites",
+            "text": "Tree cover, reserves and hydropower already in the commune, tried over 20,000 weight sets. The ranking says where to place recorders first.",
+            "metric": "7 avoid first · 6 survey more · 0 may proceed without a sound survey"
+          },
+          "demo": {
+            "title": "Build the demo",
+            "text": "Three sites in Vietnamese, English and Korean. A phone plays a sound, a laptop records it, and the event runs through the seven steps live.",
+            "metric": "One laptop, Docker Compose · loudness threshold F1 0.43 until the models arrive"
+          }
+        }
+      },
+      "after": {
+        "title": "After the product",
+        "status": "Planned · pilot",
+        "source": "Pilot plan from the architecture document. It starts when a partner allows recorders to be installed.",
+        "items": {
+          "place": {
+            "title": "Place the recorders",
+            "text": "About 20 recorders, first in the communes ranked avoid first. Their exact locations are never public; a stolen station cannot read other data."
+          },
+          "listen": {
+            "title": "Listen and filter",
+            "text": "The station runs a model with a high threshold, nearby windows merge into one event, and the server listens again with a second model."
+          },
+          "confirm": {
+            "title": "Confirm and check on site",
+            "text": "The moderator plays the clip and decides. A ranger visits the place; right or wrong, the result returns as training data."
+          },
+          "plan": {
+            "title": "Plan and publish",
+            "text": "Confirmed sounds update each site's recommendation. After a full recording cycle, with breeding and flood-season calendars, officers can answer when to build."
+          }
+        }
+      }
+    },
+    "compare": {
+      "title": "An energy project, today and with EcoListen",
+      "lead": "The same four stages of a project. What changes is who can see what, and when.",
+      "today": "Today",
+      "with": "With EcoListen",
+      "stages": {
+        "plan": {
+          "name": "Planning",
+          "before": "Candidate sites are listed by commune. Nobody sees what other companies have already built there.",
+          "after": "One public map shows every plant and candidate with tree cover, reserves and what is already there."
+        },
+        "survey": {
+          "name": "Survey and appraisal",
+          "before": "No sound is recorded in the candidate communes. Appraisal relies on documents, not on what lives there.",
+          "after": "Recorders listen at the most sensitive sites for at least one season. No site may proceed without that survey."
+        },
+        "build": {
+          "name": "Construction",
+          "before": "Residents who hear blasting at night have nowhere safe to report it, and may depend on the company for work.",
+          "after": "Residents report without an account and pin the place; the company must answer by a deadline. In Jeju, piling pauses when dolphins are heard."
+        },
+        "operate": {
+          "name": "Operation",
+          "before": "Gunshots are found late, if at all. Rare species locations are either unknown or leak to poachers.",
+          "after": "Recorders keep listening, a person confirms each alert, a ranger checks the place, and the result is logged for everyone to audit."
+        }
+      }
+    },
+    "roadmap": {
+      "title": "Roadmap",
+      "lead": "Each phase adds parts only when a clear sign appears, not before.",
+      "now": "Now",
+      "next": "Next when",
+      "phases": {
+        "p0": {
+          "name": "0 · Demo",
+          "scope": "25–29 December 2026: one laptop, the data already available, the judges as users.",
+          "sign": "A partner allows recorders to be installed."
+        },
+        "p1": {
+          "name": "1 · Pilot",
+          "scope": "Trà Tập and Nam Trà My: about 20 recorders and 1,000 people online at once.",
+          "sign": "API CPU above 60%, or a backlog longer than 5 minutes."
+        },
+        "p2": {
+          "name": "2 · Two regions",
+          "scope": "Da Nang and Jeju: 1 million accounts and several hundred recorders, data kept in each country.",
+          "sign": "A major media event, or another country joins."
+        },
+        "p3": {
+          "name": "3 · Traffic surge",
+          "scope": "1 million people at once: the public map is served as static files from a CDN.",
+          "sign": "Load-tested with k6 before relying on it."
+        }
+      }
+    },
+    "status": {
+      "title": "What runs today, and what is still design",
+      "runs": "Runs in the demo",
+      "design": "Still design",
+      "runsItems": {
+        "a": "Map of 42 plants and candidates, with how exact each location is",
+        "b": "Seven-step event flow from the laptop microphone, with playback",
+        "c": "Reports with a pinned place, followed by code",
+        "d": "Site ranking with its range and missing data"
+      },
+      "designItems": {
+        "a": "Recorders in the forest and their power and network",
+        "b": "The ONNX models (the files are not delivered yet)",
+        "c": "Real sign-in, scaling and the Vietmap base map",
+        "d": "When to build: needs one recording cycle and expert calendars"
+      }
+    },
+    "data": {
+      "title": "Data, licences and standards",
+      "lead": "Invented companies, people and incidents are labelled sample data; alerts that did not come from forest audio are labelled simulated.",
+      "sources": "Sources",
+      "standards": "Standards"
+    },
+    "run": {
+      "title": "Run it on one laptop",
+      "lead": "Docker runs inside WSL. The map works without a Vietmap key and falls back to an offline map without internet.",
+      "comment": "# first run: load the sample data"
+    },
+    "footer": "EcoListen · a team project for energy projects in forests · demo with sample data"
   }
 }
