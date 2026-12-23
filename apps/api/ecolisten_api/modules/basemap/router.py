@@ -2,7 +2,9 @@
 
 /api/basemap/style.json fetches the Vietmap style with the key, then rewrites every Vietmap URL in it
 to /api/basemap/proxy?u=<url without key>. The proxy re-adds the key and only talks to Vietmap hosts.
-Without a key the style is an offline fallback (land colour only); the web draws its own layers on top.
+Without a key (or when Vietmap fails) the style is the open-source OpenFreeMap style (OpenStreetMap data,
+no key); its tiles load straight from tiles.openfreemap.org. When that cannot be reached either, the style
+is an offline fallback (land colour only) and the web draws its own layers on top.
 """
 
 import json
@@ -74,15 +76,28 @@ async def fetch(url: str) -> tuple[bytes, str]:
     return item
 
 
+async def open_or_offline_style(s) -> JSONResponse:
+    """OpenFreeMap style while there is no Vietmap key; the offline fallback when it cannot be reached."""
+    if s.open_basemap_style_url:
+        try:
+            body, _ = await fetch(s.open_basemap_style_url)
+            st = json.loads(body)
+            st["metadata"] = {**(st.get("metadata") or {}), "ecolisten:provider": "openfreemap"}
+            return JSONResponse(st)
+        except (httpx.HTTPError, HTTPException, ValueError):
+            pass
+    return JSONResponse(FALLBACK_STYLE | {"metadata": {"ecolisten:fallback": True}})
+
+
 @router.get("/style.json")
 async def style(request: Request):
     s = get_settings()
     if not s.vietmap_api_key:
-        return JSONResponse(FALLBACK_STYLE | {"metadata": {"ecolisten:fallback": True}})
+        return await open_or_offline_style(s)
     try:
         body, _ = await fetch(s.vietmap_style_url.replace("{key}", s.vietmap_api_key))
     except (httpx.HTTPError, HTTPException):
-        return JSONResponse(FALLBACK_STYLE | {"metadata": {"ecolisten:fallback": True}})
+        return await open_or_offline_style(s)
     text = scrub(rewrite(body.decode("utf-8"), ""), s.vietmap_api_key)
     return JSONResponse(json.loads(text))
 

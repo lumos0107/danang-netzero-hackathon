@@ -13,8 +13,8 @@ About 6 minutes on one laptop. Labels in brackets are the Vietnamese buttons whe
 4. Sign in as **Ha Le**. Open `/vi/admin/live` and allow the microphone.
 5. Test the phone once: play the clip about 1 m from the laptop. Check that it makes an event.
 6. Then run the reset again.
-7. Without a Vietmap key the map is the offline fallback and says so. That is expected.
-8. With a key, the base map needs internet; everything else runs offline.
+7. Without a Vietmap key the base map is OpenStreetMap (OpenFreeMap). It needs internet.
+8. With no internet the map switches to the offline fallback and says so. Everything else still runs offline.
 
 ## Flow
 

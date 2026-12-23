@@ -122,6 +122,37 @@ def test_basemap_never_leaks_the_key(client, monkeypatch):
     assert client.get("/api/basemap/proxy", params={"u": "https://evil.example/x"}).status_code == 400
 
 
+def test_basemap_without_key_uses_the_open_map_then_offline(client, monkeypatch):
+    import httpx
+
+    from ecolisten_api.config import Settings
+    from ecolisten_api.modules.basemap import router as bm
+
+    settings = Settings(vietmap_api_key="")
+    monkeypatch.setattr(bm, "get_settings", lambda: settings)
+    open_style = (
+        '{"version":8,"sources":{"openmaptiles":{"type":"vector",'
+        '"url":"https://tiles.openfreemap.org/planet"}},"layers":[]}'
+    )
+    asked = []
+
+    async def online(url):
+        asked.append(url)
+        return open_style.encode(), "application/json"
+
+    monkeypatch.setattr(bm, "fetch", online)
+    out = client.get("/api/basemap/style.json").json()
+    assert asked == [settings.open_basemap_style_url] and "openfreemap.org" in asked[0]
+    assert out["metadata"]["ecolisten:provider"] == "openfreemap"
+    assert "ecolisten:fallback" not in out["metadata"]
+
+    async def offline(url):
+        raise httpx.ConnectError("no network")
+
+    monkeypatch.setattr(bm, "fetch", offline)
+    assert client.get("/api/basemap/style.json").json()["metadata"]["ecolisten:fallback"] is True
+
+
 def test_public_project_names_the_current_owner_only(client):
     p = client.get("/api/projects/a-vuong-5").json()
     assert p["owner"] == {"name": "Sample Energy Co.", "is_sample": True}

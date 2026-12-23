@@ -37,14 +37,20 @@ type Props = {
   zoom: number;
   pins?: Pin[];
   communes?: Commune[];
-  /** colour communes by tree cover (always on without the Vietmap base map) */
+  /** colour communes by tree cover (always on with the offline fallback) */
   showCommunes?: boolean | "sensitivity";
   zones?: Zone[];
   className?: string;
   fit?: boolean;
   interactive?: boolean;
-  onFallback?: (fallback: boolean) => void;
+  /** which base map loaded: Vietmap (key set), OpenFreeMap (no key) or the offline fallback */
+  onBaseMap?: (provider: BaseMap) => void;
 };
+
+export type BaseMap = "vietmap" | "openfreemap" | "offline";
+/** OpenStreetMap tiles stop about 2 degrees from the map centre, so the view stays on the region on land
+ * and never pans out to the offshore islands, whose OSM labels differ from Vietnamese maps. */
+const OPEN_MAP_REACH = 2;
 
 const ZONE_COLOR = { red: "#D2574A", green: "#24704C", amber: "#D08A3C" };
 
@@ -180,7 +186,7 @@ export function MapView({
   className,
   fit,
   interactive = true,
-  onFallback,
+  onBaseMap,
 }: Props) {
   const t = useTranslations("map");
   const box = useRef<HTMLDivElement>(null);
@@ -210,16 +216,26 @@ export function MapView({
       }
       if (disposed || !box.current) return;
       style = absolutise(style, origin);
-      const isFallback = !!(style as { metadata?: Record<string, unknown> }).metadata?.["ecolisten:fallback"];
+      const meta = (style as { metadata?: Record<string, unknown> }).metadata ?? {};
+      const isFallback = !!meta["ecolisten:fallback"];
+      const provider: BaseMap = isFallback ? "offline" : meta["ecolisten:provider"] === "openfreemap" ? "openfreemap" : "vietmap";
       setFallback(isFallback);
-      onFallback?.(isFallback);
+      onBaseMap?.(provider);
+      const open = provider === "openfreemap";
       const m = new lib.Map({
         container: box.current,
         style: style as never,
         center,
         zoom,
         interactive,
-        attributionControl: { compact: true },
+        // OpenStreetMap data (ODbL) needs its attribution in view, not behind a button
+        attributionControl: { compact: !open },
+        maxBounds: open
+          ? [
+              [center[0] - OPEN_MAP_REACH, center[1] - OPEN_MAP_REACH],
+              [center[0] + OPEN_MAP_REACH, center[1] + OPEN_MAP_REACH],
+            ]
+          : undefined,
         // the style uses same-origin /api/basemap/proxy URLs; workers need them absolute
         transformRequest: (url) => ({ url: url.startsWith("/") ? origin + url : url }),
       });

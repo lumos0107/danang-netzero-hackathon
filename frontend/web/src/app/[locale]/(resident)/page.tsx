@@ -4,7 +4,7 @@ import { MessageSquareWarning, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { KindDot, KindIcon, PrecisionBadge, StageBadge, useCode } from "@/components/domain";
-import { MapView, type Pin, type Zone } from "@/components/map/MapView";
+import { type BaseMap, MapView, type Pin, type Zone } from "@/components/map/MapView";
 import { Badge, ButtonLink, cx, ErrorBox, KV, Loading } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { useApi } from "@/lib/api";
@@ -19,6 +19,7 @@ export default function ResidentMapPage() {
   const kind = useCode("kind");
   const fmt = useFmt();
   const [region, setRegion] = useState("da-nang");
+  const [baseMap, setBaseMap] = useState<BaseMap>("vietmap");
   const { data: regions } = useApi<Region[]>("/api/regions");
   const { data, error, reload } = useApi<MapData>(`/api/map?region=${region}`);
   const [q, setQ] = useState("");
@@ -182,10 +183,11 @@ export default function ResidentMapPage() {
             pins={pins}
             zones={zones}
             communes={data?.communes}
+            onBaseMap={setBaseMap}
           />
         ) : null}
         {sel ? <ProjectCard p={sel} onClose={() => setSelected(null)} communes={communeName} /> : null}
-        <Legend pending={data?.pending_publication ?? 0} />
+        <Legend pending={data?.pending_publication ?? 0} baseMap={baseMap} />
       </section>
     </div>
   );
@@ -280,7 +282,7 @@ function ProjectCard({
   );
 }
 
-function Legend({ pending }: { pending: number }) {
+function Legend({ pending, baseMap }: { pending: number; baseMap: BaseMap }) {
   const t = useTranslations("residentMap.legend");
   const kind = useCode("kind");
   return (
@@ -299,7 +301,7 @@ function Legend({ pending }: { pending: number }) {
       </ul>
       <p className="mt-2 text-caption text-ink-3">{t("precision")}</p>
       <p className="mt-1 text-caption text-ink-3">{t("animals", { pending })}</p>
-      <p className="mt-1 text-caption text-ink-3">{t("basemap")}</p>
+      <p className="mt-1 text-caption text-ink-3">{t(`basemap.${baseMap}`)}</p>
     </div>
   );
 }

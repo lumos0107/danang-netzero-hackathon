@@ -14,7 +14,8 @@ are labelled **Sample data**; detections that did not come from real forest audi
 Docker runs inside WSL; Node runs on Windows.
 
 ```bash
-# 1. optional: the Vietmap base map. Without a key the map draws an offline fallback.
+# 1. optional: the Vietmap base map. Without a key the map uses OpenStreetMap (OpenFreeMap,
+#    no key); without internet it draws an offline fallback.
 cp .env.example .env            # then put your key in VIETMAP_API_KEY; never commit .env
 
 # 2. database + API + web (production build)
@@ -85,4 +86,6 @@ BACKLOG.md         phase-0 tasks and their status
 - The detector output is never a biodiversity score; a person confirms every alert.
 - Public coordinates of protected-species detections are rounded to 0.1°; recorder locations
   are never public.
-- The Vietmap key stays in `.env` and is added by the API proxy only.
+- The Vietmap key stays in `.env` and is added by the API proxy only. Until it is set, the base map is
+  OpenStreetMap through OpenFreeMap (ODbL, attribution shown on the map), kept within about 2° of the
+  region so the view never pans out to offshore islands labelled differently from Vietnamese maps.

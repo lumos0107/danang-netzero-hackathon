@@ -31,6 +31,7 @@ Checks run inside Docker (WSL): `wsl docker compose run --rm api pytest -q`, and
 | P0-19 | Moderator queue by region sorted by deadline; case page | `src/app/[locale]/admin/` | Pending events and reports, earliest deadline first | P0-05, P0-17 | doing |
 | P0-20 | Public generalisation: species detections on 0.1° grid, 72 h delay, recorder hidden | `modules/sites/public.py` | pytest: coordinates = round(x, 1); no recorder id; unconfirmed never public | P0-05, P0-11 | done |
 | P0-21 | Demo hardening: reset script, offline run, demo script, text review | `scripts/`, `docs/DEMO_SCRIPT.md` | Clean start + full script with Wi-Fi off | all | doing |
+| P0-23 | Open-source base map (OpenFreeMap, OpenStreetMap data) while there is no Vietmap key | `modules/basemap/router.py`, `config.py`, `src/components/map/MapView.tsx` | pytest: no key → OpenFreeMap style; unreachable → offline fallback; map shows OSM attribution and stays within 2° of the region | P0-10 | done |
 | P0-22 | A company replies only on reports of projects it takes part in now | `modules/reports/router.py`, `modules/identity/service.py` | pytest: contractor on another project → 403 and status unchanged; owner and contractor on their own project → 200 | P0-18 | done |
 
 ## Status notes (24 Dec 2026)
@@ -45,7 +46,7 @@ Open items:
 - **P0-00:** screens were built from the Figma file through the REST API, because the Figma MCP was not authenticated. `DESIGN.md` and `SCREEN_MAP.md` are not written yet.
 - **P0-07:** passed with Chrome's fake microphone. A 12-s file with two bangs gave AL events at step 4, and quiet chunks gave none. Still to do: a real phone about 1 m from the laptop.
 - **P0-09:** all 42 Da Nang plants have a precision label and a source: site 4, approximate 1, estimated 4, commune 34. The 43rd row is the Jeju sample site. Most are commune centres: the plant sites are not published.
-- **P0-10:** there is no Vietmap key on this laptop. Only the offline fallback and the key-leak test were checked.
+- **P0-10:** there is no Vietmap key on this laptop. Only the offline fallback and the key-leak test were checked. Until a key is set, the base map is OpenStreetMap (P0-23).
 - **P0-19:** the queue sorts by urgency, then oldest first. It has no explicit deadline field yet.
 - **P0-21:** done so far: the README and `docs/DEMO_SCRIPT.md`. Still to do: a run with Wi-Fi off, and the text review.
 

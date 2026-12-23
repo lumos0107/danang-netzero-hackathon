@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     models_dir: Path = Field(default_factory=lambda: default_dir("models"))
     vietmap_api_key: str = ""
     vietmap_style_url: str = "https://maps.vietmap.vn/maps/styles/tm/style.json?apikey={key}"
+    # open-source base map used until a Vietmap key is set (OpenFreeMap, OpenStreetMap data, no key)
+    open_basemap_style_url: str = "https://tiles.openfreemap.org/styles/positron"
     default_region: str = "da-nang"
 
 

@@ -88,7 +88,7 @@
     }
   },
   "map": {
-    "fallback": "Offline map: no Vietmap key, so communes are drawn as circles (green = more tree cover, red ring = protected area).",
+    "fallback": "Offline map: the base map could not load, so communes are drawn as circles (green = more tree cover, red ring = protected area).",
     "failed": "The map could not load."
   },
   "regionName": {
@@ -533,7 +533,11 @@
       "species": "Animal area (0.1° cell)",
       "precision": "Solid ring: pinned at the plant. Dashed ring: approximate, estimated or commune centre.",
       "animals": "Animal locations are shown within about 10 km (0.1° grid), 72 hours after a person confirms them. {pending} waiting.",
-      "basemap": "Base map: Vietmap. Recorder locations are never shown."
+      "basemap": {
+        "vietmap": "Base map: Vietmap. Recorder locations are never shown.",
+        "openfreemap": "Base map: OpenStreetMap. Recorder locations are never shown.",
+        "offline": "Offline map. Recorder locations are never shown."
+      }
     }
   },
   "projects": {

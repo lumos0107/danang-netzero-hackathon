@@ -88,7 +88,7 @@
     }
   },
   "map": {
-    "fallback": "Bản đồ ngoại tuyến: chưa có khóa Vietmap nên các xã được vẽ thành vòng tròn (xanh đậm = nhiều rừng, viền đỏ = có khu bảo tồn).",
+    "fallback": "Bản đồ ngoại tuyến: không tải được bản đồ nền nên các xã được vẽ thành vòng tròn (xanh đậm = nhiều rừng, viền đỏ = có khu bảo tồn).",
     "failed": "Không tải được bản đồ."
   },
   "regionName": {
@@ -533,7 +533,11 @@
       "species": "Khu vực có động vật (ô 0,1°)",
       "precision": "Viền liền: ghim đúng nhà máy. Viền đứt: vị trí gần đúng, ước tính hoặc tâm xã.",
       "animals": "Vị trí động vật chỉ hiện trong ô khoảng 10 km (lưới 0,1°), 72 giờ sau khi có người xác nhận. {pending} đang chờ.",
-      "basemap": "Bản đồ nền: Vietmap. Không bao giờ hiển thị vị trí máy thu."
+      "basemap": {
+        "vietmap": "Bản đồ nền: Vietmap. Không bao giờ hiển thị vị trí máy thu.",
+        "openfreemap": "Bản đồ nền: OpenStreetMap. Không bao giờ hiển thị vị trí máy thu.",
+        "offline": "Bản đồ ngoại tuyến. Không bao giờ hiển thị vị trí máy thu."
+      }
     }
   },
   "projects": {
