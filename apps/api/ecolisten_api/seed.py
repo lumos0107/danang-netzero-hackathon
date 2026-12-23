@@ -103,6 +103,7 @@ def seed_reference(db: Session) -> dict[str, str]:
             Region(code="jeju", name="Jeju", is_sample=True),
         ]
     )
+    db.flush()  # regions before communes and projects (foreign keys)
     reserves = {}
     for r in read("protected_area_communes.csv"):
         reserves.setdefault(norm(r["current_commune"]), r["protected_area"])
