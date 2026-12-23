@@ -4,16 +4,26 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def default_dir(name: str, start: Path | None = None) -> Path:
+    """Folder `name` at the repo root in a checkout, else /srv/<name> (mounted there in the image)."""
+    here = start if start is not None else Path(__file__).resolve()
+    for parent in here.parents:
+        if (parent / name).is_dir():
+            return parent / name
+    return Path("/srv") / name
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=None, extra="ignore")
 
     database_url: str = "sqlite+pysqlite:///:memory:"
-    config_dir: Path = Path(__file__).resolve().parents[3] / "configs"
-    data_dir: Path = Path(__file__).resolve().parents[3] / "data"
-    models_dir: Path = Path(__file__).resolve().parents[3] / "models"
+    config_dir: Path = Field(default_factory=lambda: default_dir("configs"))
+    data_dir: Path = Field(default_factory=lambda: default_dir("data"))
+    models_dir: Path = Field(default_factory=lambda: default_dir("models"))
     vietmap_api_key: str = ""
     vietmap_style_url: str = "https://maps.vietmap.vn/maps/styles/tm/style.json?apikey={key}"
     default_region: str = "da-nang"
