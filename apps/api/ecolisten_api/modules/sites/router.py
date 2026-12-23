@@ -143,14 +143,25 @@ def project_public(pid: str, db: Session = Depends(get_db)):
         for c in (db.get(Commune, pc.commune) for pc in p.communes)
         if c
     ]
-    out["documents"] = [
-        document_out(d)
-        for d in db.scalars(
-            select(Document)
-            .where(Document.project_id == pid, Document.visibility == "public")
-            .order_by(Document.updated.desc())
+    # a candidate also shows the regional plan that lists it (plan 417 in Da Nang), first
+    plans = (
+        db.scalars(
+            select(Document).where(
+                Document.project_id.is_(None),
+                Document.region == p.region,
+                Document.kind == "plan",
+                Document.visibility == "public",
+            )
         )
-    ]
+        if p.stage == "candidate"
+        else []
+    )
+    own = db.scalars(
+        select(Document)
+        .where(Document.project_id == pid, Document.visibility == "public")
+        .order_by(Document.updated.desc())
+    )
+    out["documents"] = [document_out(d) for d in [*plans, *own]]
     # what was heard this week: confirmed or under review, never exact points
     week = datetime.now(UTC) - timedelta(days=7)
     heard = []

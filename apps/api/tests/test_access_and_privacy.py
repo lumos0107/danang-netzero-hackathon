@@ -140,3 +140,11 @@ def test_developer_replies_only_on_reports_of_projects_in_scope(client):
     assert reply.status_code == 200
     as_(client, "minh-tran")
     assert client.post("/api/reports/EL-028/messages", json={"text": "Answer to follow"}).status_code == 200
+
+
+def test_candidate_page_links_the_plan_that_lists_it(client):
+    docs = client.get("/api/projects/song-tranh-1a").json()["documents"]
+    assert [d["id"] for d in docs if d["kind"] == "plan"] == ["plan-417"]
+    assert docs[0]["url"].startswith("https://cttdt.danangportal.gov.vn/") and not docs[0]["is_sample"]
+    # a plant under construction is not a plan 417 candidate
+    assert "plan-417" not in {d["id"] for d in client.get("/api/projects/a-vuong-5").json()["documents"]}
