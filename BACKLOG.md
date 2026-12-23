@@ -31,6 +31,7 @@ API checks so far ran in a local Python 3.11 venv (`apps/api/.venv`), not yet in
 | P0-19 | Moderator queue by region sorted by deadline; case page | `src/app/[locale]/admin/` | Pending events and reports, earliest deadline first | P0-05, P0-17 | todo |
 | P0-20 | Public generalisation: species detections on 0.1° grid, 72 h delay, recorder hidden | `modules/sites/public.py` | pytest: coordinates = round(x, 1); no recorder id; unconfirmed never public | P0-05, P0-11 | done |
 | P0-21 | Demo hardening: reset script, offline run, demo script, text review | `scripts/`, `docs/DEMO_SCRIPT.md` | Clean start + full script with Wi-Fi off | all | todo |
+| P0-22 | A company replies only on reports of projects it takes part in now | `modules/reports/router.py`, `modules/identity/service.py` | pytest: contractor on another project → 403 and status unchanged; owner and contractor on their own project → 200 | P0-18 | done |
 
 ## Cut order if time runs out
 1. P0-18 → keep submit + status only.

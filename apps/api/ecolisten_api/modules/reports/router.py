@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from ...core import audit
 from ...db import get_db
 from ...models import Person, Project, Report, ReportMessage, aware
-from ..identity.service import current_person, require_role
+from ..identity.service import current_person, require_role, sees_project
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
 CATEGORIES = {"noise", "water", "power_line", "forest", "landslide", "other"}
@@ -177,6 +177,9 @@ def message(
     elif person.role == "moderator":
         kind, org = "moderator", None
     elif person.site == "corp":
+        # a company answers only for projects it takes part in now
+        if not sees_project(db, person, r.project_id):
+            raise HTTPException(403, "project_out_of_scope")
         kind, org = "developer", _owner_name(db, r)
         if r.status in ("accepted", "new", "reopened"):
             r.status = "being_fixed"

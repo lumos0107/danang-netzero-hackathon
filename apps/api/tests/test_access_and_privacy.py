@@ -127,3 +127,16 @@ def test_public_project_names_the_current_owner_only(client):
     assert p["owner"] == {"name": "Sample Energy Co.", "is_sample": True}
     # Sample Energy Co. left Trà Linh 3 in 2025: it is no longer named as the owner
     assert client.get("/api/projects/tra-linh-3").json()["owner"] is None
+
+
+def test_developer_replies_only_on_reports_of_projects_in_scope(client):
+    # sample-build works only on a-vuong-5; EL-024 belongs to nuoc-buou
+    as_(client, "lan-nguyen")
+    assert client.post("/api/reports/EL-024/messages", json={"text": "We fixed it"}).status_code == 403
+    as_(client, None)
+    assert client.get("/api/reports/EL-024").json()["status"] == "reopened"
+    as_(client, "lan-nguyen")
+    reply = client.post("/api/reports/EL-025/messages", json={"text": "Work stops at 17:00"})
+    assert reply.status_code == 200
+    as_(client, "minh-tran")
+    assert client.post("/api/reports/EL-028/messages", json={"text": "Answer to follow"}).status_code == 200

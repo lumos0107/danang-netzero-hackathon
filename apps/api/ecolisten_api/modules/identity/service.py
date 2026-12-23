@@ -72,6 +72,17 @@ def visible_projects(db: Session, person: Person, org_id: str, today: date | Non
     return list(db.scalars(select(Project).where(Project.id.in_(pids)).order_by(Project.name)))
 
 
+def sees_project(db: Session, person: Person, project_id: str | None, today: date | None = None) -> bool:
+    """True when one of the person's organisations gives them this project now."""
+    if project_id is None:
+        return False
+    return any(
+        p.id == project_id
+        for org, _ in person_orgs(db, person, today)
+        for p in visible_projects(db, person, org.id, today)
+    )
+
+
 def check_project(db: Session, person: Person, org_id: str, project_id: str) -> Project:
     for p in visible_projects(db, person, org_id):
         if p.id == project_id:
