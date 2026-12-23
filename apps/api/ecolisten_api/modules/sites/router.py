@@ -1,6 +1,6 @@
 """Public (resident) endpoints. No sign-in. Nothing here returns exact recorder or species points."""
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
@@ -8,7 +8,19 @@ from sqlalchemy.orm import Session
 
 from ...config import region_config
 from ...db import get_db
-from ...models import AuditEntry, Commune, Document, Event, Project, Region, Report, Station, aware
+from ...models import (
+    AuditEntry,
+    Commune,
+    Document,
+    Event,
+    Organisation,
+    Participation,
+    Project,
+    Region,
+    Report,
+    Station,
+    aware,
+)
 from . import public
 
 router = APIRouter(prefix="/api", tags=["public"])
@@ -115,6 +127,17 @@ def project_public(pid: str, db: Session = Depends(get_db)):
         raise HTTPException(404, "project_not_found")
     out = project_brief(db, p)
     out["work_hours"], out["quiet_hours"], out["progress_pct"] = p.work_hours, p.quiet_hours, p.progress_pct
+    # the developer named in public is the current owner only; an organisation that left is not named
+    today = date.today()
+    part = db.scalars(
+        select(Participation).where(
+            Participation.project_id == pid,
+            Participation.role == "owner",
+            (Participation.end.is_(None)) | (Participation.end >= today),
+        )
+    ).first()
+    org = db.get(Organisation, part.org_id) if part else None
+    out["owner"] = {"name": org.name, "is_sample": org.is_sample} if org else None
     out["communes_detail"] = [
         {"pcode": c.pcode, "name": c.name, "tree_cover_pct": c.tree_cover_pct, "reserve": c.reserve}
         for c in (db.get(Commune, pc.commune) for pc in p.communes)

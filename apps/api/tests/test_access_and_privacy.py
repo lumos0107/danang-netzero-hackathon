@@ -120,3 +120,10 @@ def test_basemap_never_leaks_the_key(client, monkeypatch):
     assert out.status_code == 200 and "TEST-SECRET-KEY-123" not in out.text
     assert "/api/basemap/proxy?u=" in out.text
     assert client.get("/api/basemap/proxy", params={"u": "https://evil.example/x"}).status_code == 400
+
+
+def test_public_project_names_the_current_owner_only(client):
+    p = client.get("/api/projects/a-vuong-5").json()
+    assert p["owner"] == {"name": "Sample Energy Co.", "is_sample": True}
+    # Sample Energy Co. left Trà Linh 3 in 2025: it is no longer named as the owner
+    assert client.get("/api/projects/tra-linh-3").json()["owner"] is None
