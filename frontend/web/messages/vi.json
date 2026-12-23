@@ -406,6 +406,21 @@
       "ranger": "Kiểm lâm"
     }
   },
+  "clip": {
+    "title": "Âm thanh ghi được",
+    "play": "Nghe {s} giây",
+    "pause": "Tạm dừng",
+    "position": "Vị trí trong đoạn âm thanh",
+    "spectrogram": "Phổ âm: thời gian chạy từ trái sang phải, cao độ từ 0 Hz ở dưới lên {khz} kHz ở trên",
+    "khz": "{khz} kHz",
+    "synthetic": "Âm thanh mô phỏng: được tổng hợp cho bản demo, không phải bản ghi ngoài thực địa.",
+    "microphone": "Thu bằng micro của laptop. Chỉ giữ những giây vượt ngưỡng; âm thanh nhỏ hơn không được lưu.",
+    "recorder": "Thu bằng máy thu {station}. Chỉ giữ những giây vượt ngưỡng.",
+    "who": "Chỉ người kiểm duyệt và kiểm lâm được nghe. Bản ghi không bao giờ xuất hiện trên trang công khai.",
+    "none": "Sự kiện này không có âm thanh được lưu.",
+    "denied": "Chỉ người kiểm duyệt và kiểm lâm được nghe bản ghi. Hãy đăng nhập bằng một trong hai vai trò này để nghe.",
+    "failed": "Không tải được bản ghi."
+  },
   "detector": {
     "simulated": "Mẫu mô phỏng: các giá trị này thuộc dữ liệu demo. Không có âm thanh rừng thật.",
     "noModelTitle": "Chưa có mô hình AI.",
@@ -448,7 +463,7 @@
     "spectrogram": "Phổ âm trực tiếp của micro",
     "level": "Mức đỉnh",
     "sample": "Phòng ồn? Tạo sự kiện mẫu",
-    "sampleHint": "Mẫu là một tiếng tách tổng hợp, đi qua bước 1–3 như âm thanh thật. Mẫu được gắn nhãn “Mô phỏng”.",
+    "sampleHint": "Mẫu là một tiếng nổ tổng hợp dài 3 giây, đi qua bước 1–3 như âm thanh thật và nghe lại được. Mẫu được gắn nhãn “Mô phỏng”.",
     "heardNow": "Vừa nghe thấy",
     "loudSound": "Tiếng động lớn đột ngột",
     "nothing": "Dưới ngưỡng",

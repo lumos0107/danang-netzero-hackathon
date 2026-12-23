@@ -125,6 +125,8 @@ export type EventOut = {
   is_demo: boolean;
   public_after: string | null;
   linked_reports: string[];
+  /** Sound kept for review (staff only); synthetic = made for a sample event, not recorded. */
+  clip: { seconds: number; synthetic: boolean } | null;
   urgency?: string;
   history?: HistoryItem[];
   chain_ok?: boolean;

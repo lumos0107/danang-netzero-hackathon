@@ -2,7 +2,8 @@
 
 The browser sends ~1-second 16-bit PCM WAV chunks. Each chunk is scored by the ONNX gunshot model
 when its file is present, otherwise by the loudness threshold. Detections within merge_gap_s of an
-open event from the same station extend that event (step 3: merge nearby windows).
+open event from the same station extend that event (step 3: merge nearby windows). The flagged
+windows are kept for the reviewer to hear (events.clips); quiet chunks are never stored.
 """
 
 import io
@@ -20,7 +21,7 @@ from ...config import region_config
 from ...db import get_db
 from ...models import Event, Station, aware
 from ..detectors import loudness, onnx_detector
-from ..events import service
+from ..events import clips, service
 from ..events.router import event_out
 
 router = APIRouter(prefix="/api", tags=["ingest"])
@@ -120,6 +121,7 @@ async def ingest_audio(
     last = db.scalars(q).first()
     if last and start - aware(last.end) <= gap:
         ev = service.extend(db, last, end, score)
+        clips.extend(db, ev, w)
         out["merged"] = True
     else:
         ev = service.create_detected(
@@ -137,6 +139,7 @@ async def ingest_audio(
             end=end,
             source="microphone",
         )
+        clips.keep(db, ev, w)
     db.commit()
     out["event"] = event_out(db, ev)
     return out

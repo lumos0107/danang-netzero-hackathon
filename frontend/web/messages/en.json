@@ -406,6 +406,21 @@
       "ranger": "Ranger"
     }
   },
+  "clip": {
+    "title": "Recorded sound",
+    "play": "Play {s} s",
+    "pause": "Pause",
+    "position": "Position in the clip",
+    "spectrogram": "Spectrogram: time runs left to right, pitch from 0 Hz at the bottom to {khz} kHz at the top",
+    "khz": "{khz} kHz",
+    "synthetic": "Simulated sound: synthesised for the demo, not a field recording.",
+    "microphone": "Recorded by the laptop microphone. Only the seconds above the threshold are kept; quieter sound is not stored.",
+    "recorder": "Recorded by recorder {station}. Only the seconds above the threshold are kept.",
+    "who": "Only moderators and rangers can listen. Recordings never appear on public pages.",
+    "none": "No sound was kept for this event.",
+    "denied": "Only moderators and rangers can listen to recordings. Sign in as one of them to play this clip.",
+    "failed": "The recording could not be loaded."
+  },
   "detector": {
     "simulated": "Simulated sample: these values are part of the demo data. No forest audio was recorded.",
     "noModelTitle": "No AI model yet.",
@@ -448,7 +463,7 @@
     "spectrogram": "Live spectrogram of the microphone",
     "level": "Peak level",
     "sample": "Noisy hall? Create a sample event",
-    "sampleHint": "The sample is a synthetic click that goes through steps 1–3 like a real sound. It is labelled “Simulated”.",
+    "sampleHint": "The sample is a synthetic 3-second bang that goes through steps 1–3 like a real sound, and you can play it back. It is labelled “Simulated”.",
     "heardNow": "Heard now",
     "loudSound": "Loud sudden sound",
     "nothing": "Below the threshold",

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useCode } from "@/components/domain";
+import { ClipPlayer } from "@/components/events/Clip";
 import { DetectorNotice } from "@/components/events/Detector";
 import { GraphLegend, ReviewActions, STEP_KEYS, StepGraph, StepList } from "@/components/events/EventFlow";
 import {
@@ -25,6 +26,7 @@ import type { EventOut, Project } from "@/lib/types";
 export default function EventPage() {
   const { code } = useParams<{ code: string }>();
   const t = useTranslations("event");
+  const tc = useTranslations("clip");
   const label = useCode("label");
   const { data: ev, error, mutate } = useApi<EventOut>(`/api/events/${code}`, { refreshMs: 4000 });
   const { data: projects } = useApi<Project[]>("/api/projects");
@@ -91,6 +93,9 @@ export default function EventPage() {
                 <StepList ev={ev} />
               </div>
             )}
+          </Card>
+          <Card title={tc("title")}>
+            <ClipPlayer ev={ev} />
           </Card>
           {view === "graph" ? (
             <Card title={t("soFar")}>

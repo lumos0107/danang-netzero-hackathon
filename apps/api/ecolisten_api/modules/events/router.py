@@ -1,18 +1,18 @@
 from datetime import UTC, datetime, timedelta
 
-import numpy as np
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ...core import audit
 from ...db import get_db
-from ...models import Event, Person, Report, Station
-from ..identity.service import require_person
-from . import service
+from ...models import Event, EventClip, Person, Report, Station
+from ..identity.service import require_person, require_role
+from . import clips, service
 
 router = APIRouter(prefix="/api/events", tags=["events"])
+listener = require_role(*clips.LISTENERS)
 
 
 def event_out(db: Session, ev: Event, with_history: bool = False) -> dict:
@@ -42,6 +42,7 @@ def event_out(db: Session, ev: Event, with_history: bool = False) -> dict:
         "is_demo": ev.is_demo,
         "public_after": ev.public_after.isoformat() if ev.public_after else None,
         "linked_reports": list(db.scalars(select(Report.code).where(Report.linked_event == ev.code))),
+        "clip": clips.meta(db, ev),
     }
     if with_history:
 
@@ -89,6 +90,15 @@ def read_event(code: str, db: Session = Depends(get_db)):
     return event_out(db, get_event(db, code), with_history=True)
 
 
+@router.get("/{code}/clip")
+def read_clip(code: str, _: Person = Depends(listener), db: Session = Depends(get_db)):
+    """The kept sound as 16 kHz WAV, for the reviewer only (never cached, never public)."""
+    clip = db.get(EventClip, get_event(db, code).id)
+    if not clip:
+        raise HTTPException(404, "clip_not_found")
+    return Response(clip.wav, media_type="audio/wav", headers={"Cache-Control": "private, no-store"})
+
+
 class SampleIn(BaseModel):
     region: str = "da-nang"
     station_id: str = "MIC-LAPTOP"
@@ -99,10 +109,9 @@ def sample_event(body: SampleIn, db: Session = Depends(get_db)):
     """Fallback for a noisy hall: a synthetic loud sound goes through steps 1-3 like a real one."""
     from ..detectors.loudness import analyse
 
-    rng = np.random.default_rng()
-    w = rng.normal(0, 0.003, 16000)
-    w[8000:8400] += np.hanning(400) * 0.6
-    res = analyse(w, 16000, 0, -100)
+    seconds = 3
+    w = clips.synthesise("loud_sound", seconds, seed=None)
+    res = analyse(w, clips.SR, 0, -100)
     st = db.get(Station, body.station_id)
     if not st:
         raise HTTPException(404, "station_not_found")
@@ -118,10 +127,11 @@ def sample_event(body: SampleIn, db: Session = Depends(get_db)):
         confidence=None,
         noise_db=res.noise_db,
         peak_dbfs=res.peak_dbfs,
-        start=now - timedelta(seconds=1),
+        start=now - timedelta(seconds=seconds),
         end=now,
         source="sample",
     )
+    clips.keep(db, ev, w, synthetic=True)
     db.commit()
     return event_out(db, ev, with_history=True)
 

@@ -32,6 +32,7 @@ Checks run inside Docker (WSL): `wsl docker compose run --rm api pytest -q`, and
 | P0-20 | Public generalisation: species detections on 0.1° grid, 72 h delay, recorder hidden | `modules/sites/public.py` | pytest: coordinates = round(x, 1); no recorder id; unconfirmed never public | P0-05, P0-11 | done |
 | P0-21 | Demo hardening: reset script, offline run, demo script, text review | `scripts/`, `docs/DEMO_SCRIPT.md` | Clean start + full script with Wi-Fi off | all | doing |
 | P0-23 | Open-source base map (OpenFreeMap, OpenStreetMap data) while there is no Vietmap key | `modules/basemap/router.py`, `config.py`, `src/components/map/MapView.tsx` | pytest: no key → OpenFreeMap style; unreachable → offline fallback; map shows OSM attribution and stays within 2° of the region | P0-10 | done |
+| P0-24 | Listen to an event's sound at review: only the flagged windows are kept; spectrogram player; moderators and rangers only | `modules/events/clips.py`, `src/components/events/Clip.tsx` | pytest: flagged chunk kept and served as WAV to moderator/ranger, 401 signed out, 403 other roles; quiet chunk not stored; merged windows extend the clip up to 30 s; sample and seed clips flagged synthetic. vitest: WAV decode, spectrogram rows | P0-05, P0-07 | done |
 | P0-22 | A company replies only on reports of projects it takes part in now | `modules/reports/router.py`, `modules/identity/service.py` | pytest: contractor on another project → 403 and status unchanged; owner and contractor on their own project → 200 | P0-18 | done |
 
 ## Status notes (24 Dec 2026)

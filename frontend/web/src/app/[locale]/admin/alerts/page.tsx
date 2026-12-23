@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useCode } from "@/components/domain";
+import { ClipPlayer } from "@/components/events/Clip";
 import { DetectorNotice, MeasureBars } from "@/components/events/Detector";
 import { ReviewActions } from "@/components/events/EventFlow";
 import {
@@ -135,7 +136,10 @@ function AlertDetail({ code, pname, onChange }: { code: string; pname: (id: stri
           </>
         }
       >
-        <MeasureBars ev={ev} />
+        <ClipPlayer ev={ev} />
+        <div className="mt-5">
+          <MeasureBars ev={ev} />
+        </div>
         <div className="mt-4">
           <DetectorNotice detector={ev.detector} />
         </div>

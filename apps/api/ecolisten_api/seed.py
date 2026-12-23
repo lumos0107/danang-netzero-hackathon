@@ -36,6 +36,7 @@ from .models import (
     ReportMessage,
     Station,
 )
+from .modules.events import clips
 from .modules.events import service as events
 
 PLAN_417 = "https://cttdt.danangportal.gov.vn/documents/37638/164901/417.KH.UBND.18.08.2026.signed.signed.pdf#page=15"
@@ -390,10 +391,10 @@ def seed_sample(db: Session) -> None:
         )
     db.flush()
 
-    # --- simulated detections ---
+    # --- simulated detections, each with a synthesised 12 s sound (flagged synthetic) ---
     def sim(station, pid, label, minutes_ago, score, region="da-nang"):
         t = now - timedelta(minutes=minutes_ago)
-        return events.create_detected(
+        ev = events.create_detected(
             db,
             region=region,
             station_id=station,
@@ -408,6 +409,8 @@ def seed_sample(db: Session) -> None:
             end=t + timedelta(seconds=12),
             source="sample",
         )
+        clips.keep(db, ev, clips.synthesise(label, 12, seed=minutes_ago), synthetic=True)
+        return ev
 
     mod = db.get(Person, "ha-le")
     ranger = db.get(Person, "tuan-ho")

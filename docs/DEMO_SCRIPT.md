@@ -25,7 +25,7 @@ About 6 minutes on one laptop. Labels in brackets are the Vietnamese buttons whe
 | 3 | `/vi/report` | Show the 4 steps; do not submit | Reporting takes about 2 minutes and needs no account. A resident can stay anonymous. |
 | 4 | Sign in as Minh Tran → `/vi/corp` | Open Sensitivity → Compare → Decision | The ranges come from a formula with provisional weights. It is **not AI and not a biodiversity score**. A person decides and gives a reason. |
 | 5 | Sign in as Ha Le → `/vi/admin/live` | Press **Start listening** [Bắt đầu nghe]. Play the clip on the phone | The laptop sends 1-second chunks. The loudness detector answers in under a second. A new AL event appears in "Events from this session". |
-| 6 | Same page | Press **See the 7 steps** [Xem 7 bước] | Steps 1–3 ran automatically. The event waits at step 4: nothing is sent until a person looks. |
+| 6 | Same page | Press **See the 7 steps** [Xem 7 bước], then **Play** [Nghe] under **Recorded sound** [Âm thanh ghi được] | Steps 1–3 ran automatically. The event waits at step 4: nothing is sent until a person listens. Only the seconds above the threshold were kept, and only moderators and rangers can play them. |
 | 7 | Event page | **Confirm the alert** [Xác nhận cảnh báo], then **Send the alert** [Gửi cảnh báo] | The alert goes to rangers and the developer. The public sees it after 72 h, on a 0.1° grid. |
 | 8 | Sign in as Tuan Ho (ranger), back to the event | **Found on site** [Đã thấy tại hiện trường] | An unclear result would send the event back to step 4. |
 | 9 | Sign in as Ha Le, back to the event | **Close and lock the log** [Đóng và khóa nhật ký] | 100 % done. Every step has a name, a time and a hash. The chain shows that nobody changed an entry. |
@@ -34,7 +34,7 @@ About 6 minutes on one laptop. Labels in brackets are the Vietnamese buttons whe
 ## If something fails
 
 - **Hall too noisy or the mic is blocked:** press **Noisy hall? Create a sample event**
-  [Phòng ồn? Tạo sự kiện mẫu]. It makes a synthetic click that goes through steps 1–3. It is labelled
+  [Phòng ồn? Tạo sự kiện mẫu]. It makes a synthetic 3-second bang that goes through steps 1–3 and can be played back. It is labelled
   Simulated. Then continue from row 6.
 - **Event does not appear:** check that the peak level moves when you clap. The detector needs a sharp sound
   about 15 dB above the room noise and louder than −38 dBFS.

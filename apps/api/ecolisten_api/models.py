@@ -3,7 +3,19 @@
 import uuid
 from datetime import UTC, date, datetime
 
-from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text, Uuid
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    Uuid,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -201,6 +213,21 @@ class Event(Base):
     source: Mapped[str] = mapped_column(String(16))  # microphone, sample
     is_demo: Mapped[bool] = mapped_column(Boolean, default=True)
     public_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class EventClip(Base):
+    """Sound a person listens to at step 4: only the windows above the threshold, 16 kHz mono WAV.
+
+    `synthetic` marks sound made by the seed or the sample button (not a recording). Served only to
+    moderators and rangers; never public, never in git.
+    """
+
+    __tablename__ = "event_clips"
+    event_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("events.id"), primary_key=True)
+    wav: Mapped[bytes] = mapped_column(LargeBinary)
+    seconds: Mapped[float] = mapped_column(Float)
+    synthetic: Mapped[bool] = mapped_column(Boolean)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 

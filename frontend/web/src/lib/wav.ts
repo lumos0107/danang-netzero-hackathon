@@ -33,3 +33,29 @@ export function peakDbfs(samples: Float32Array): number {
   for (let i = 0; i < samples.length; i++) p = Math.max(p, Math.abs(samples[i]));
   return p > 0 ? 20 * Math.log10(p) : -100;
 }
+
+/** Read a mono 16-bit PCM WAV (what the API serves) into float samples. Throws "not_wav" otherwise. */
+export function decodeWav(buf: ArrayBuffer): { samples: Float32Array; sampleRate: number } {
+  const v = new DataView(buf);
+  const id = (o: number) => String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
+  if (buf.byteLength < 12 || id(0) !== "RIFF" || id(8) !== "WAVE") throw new Error("not_wav");
+  let sampleRate = 0;
+  let o = 12;
+  while (o + 8 <= buf.byteLength) {
+    const size = v.getUint32(o + 4, true);
+    if (id(o) === "fmt ") {
+      if (v.getUint16(o + 8, true) !== 1 || v.getUint16(o + 10, true) !== 1 || v.getUint16(o + 22, true) !== 16) {
+        throw new Error("not_wav");
+      }
+      sampleRate = v.getUint32(o + 12, true);
+    } else if (id(o) === "data") {
+      if (!sampleRate) throw new Error("not_wav");
+      const n = Math.floor(Math.min(size, buf.byteLength - o - 8) / 2);
+      const samples = new Float32Array(n);
+      for (let i = 0; i < n; i++) samples[i] = v.getInt16(o + 8 + i * 2, true) / 0x8000;
+      return { samples, sampleRate };
+    }
+    o += 8 + size + (size % 2); // chunks are padded to an even length
+  }
+  throw new Error("not_wav");
+}
