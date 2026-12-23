@@ -6,15 +6,7 @@ import { type ReactNode, Suspense, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LangSwitch, Logo } from "../domain";
 import { buttonClass, cx, SampleBadge } from "../ui";
-
-const NAV = [
-  { href: "/", key: "map" },
-  { href: "/projects", key: "projects" },
-  { href: "/report", key: "report" },
-  { href: "/my-reports", key: "myReports" },
-  { href: "/documents", key: "documents" },
-  { href: "/public-log", key: "publicLog" },
-] as const;
+import { RESIDENT_NAV as NAV } from "./residentNav";
 
 export function ResidentShell({ children }: { children: ReactNode }) {
   const t = useTranslations("nav.resident");
@@ -45,13 +37,17 @@ export function ResidentShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-3">
-            <SampleBadge className="hidden sm:inline-flex" />
+            <span className="hidden sm:contents">
+              <SampleBadge />
+            </span>
             <Suspense>
               <LangSwitch />
             </Suspense>
-            <Link href="/signin" className={cx(buttonClass("secondary"), "hidden sm:inline-flex")}>
-              {tc("signIn")}
-            </Link>
+            <span className="hidden sm:contents">
+              <Link href="/signin" className={buttonClass("secondary")}>
+                {tc("signIn")}
+              </Link>
+            </span>
             <button
               className="inline-flex size-10 items-center justify-center rounded-control border border-line lg:hidden"
               aria-label={tc("menu")}

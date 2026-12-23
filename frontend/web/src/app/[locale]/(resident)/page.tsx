@@ -94,7 +94,7 @@ export default function ResidentMapPage() {
     });
 
   return (
-    <div className="grid flex-1 lg:grid-cols-[400px_1fr]">
+    <div className="grid flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
       <aside className="flex flex-col gap-4 border-r border-line bg-surface p-6 lg:max-h-[calc(100vh-72px)] lg:overflow-y-auto">
         <div>
           <h1 className="text-h1 font-bold">{t("title")}</h1>
@@ -286,7 +286,7 @@ function Legend({ pending, baseMap }: { pending: number; baseMap: BaseMap }) {
   const t = useTranslations("residentMap.legend");
   const kind = useCode("kind");
   return (
-    <div className="absolute bottom-4 left-4 z-10 max-w-[560px] rounded-card border border-line bg-surface/95 px-4 py-3 shadow-card">
+    <div className="absolute right-4 bottom-4 left-4 z-10 max-w-[560px] rounded-card sm:right-auto border border-line bg-surface/95 px-4 py-3 shadow-card">
       <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-2">
         {["hydropower", "wind", "solar", "report"].map((k) => (
           <li key={k} className="flex items-center gap-1.5">
@@ -302,6 +302,7 @@ function Legend({ pending, baseMap }: { pending: number; baseMap: BaseMap }) {
       <p className="mt-2 text-caption text-ink-3">{t("precision")}</p>
       <p className="mt-1 text-caption text-ink-3">{t("animals", { pending })}</p>
       <p className="mt-1 text-caption text-ink-3">{t(`basemap.${baseMap}`)}</p>
+      <p className="mt-1 text-caption text-ink-3">{t("sources")}</p>
     </div>
   );
 }

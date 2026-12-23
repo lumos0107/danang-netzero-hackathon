@@ -59,11 +59,9 @@
   "nav": {
     "resident": {
       "map": "지도",
-      "projects": "사업",
       "report": "문제 신고",
-      "myReports": "내 신고",
-      "documents": "문서",
-      "publicLog": "공개 기록"
+      "check": "신고 확인",
+      "documents": "문서"
     },
     "corp": {
       "portfolio": "포트폴리오",
@@ -550,6 +548,7 @@
       "species": "동물 출현 구역 (0.1° 격자)",
       "precision": "실선 테두리: 발전소 위치. 점선 테두리: 대략·추정 위치 또는 행정구역 중심.",
       "animals": "동물 위치는 사람이 확인하고 72시간 뒤 약 10km(0.1° 격자) 범위로만 표시합니다. 대기 {pending}건.",
+      "sources": "발전소: 다낭 계획 417/KH-UBND(후보), 팀 연구 데이터(기존 발전소), OpenStreetMap·Global Energy Monitor(위치). 사업주와 제주는 예시 데이터입니다.",
       "basemap": {
         "vietmap": "배경지도: Vietmap. 녹음기 위치는 표시하지 않습니다.",
         "openfreemap": "배경지도: OpenStreetMap. 녹음기 위치는 표시하지 않습니다.",
@@ -557,22 +556,9 @@
       }
     }
   },
-  "projects": {
-    "title": "사업",
-    "subtitle": "지역의 모든 에너지 사업과 단계, 위치 정확도를 보여 줍니다.",
-    "search": "사업 검색",
-    "stage": "단계",
-    "allStages": "모든 단계",
-    "project": "사업",
-    "region": "지역",
-    "capacity": "설비용량",
-    "location": "위치",
-    "reports": "진행 중 신고",
-    "source": "출처: 다낭 계획 417/KH-UBND(후보), 팀 연구 데이터(기존 발전소), OpenStreetMap·Global Energy Monitor(위치). 사업주와 제주는 예시 데이터입니다."
-  },
   "project": {
     "breadcrumb": "경로",
-    "projects": "사업",
+    "map": "지도",
     "reserveBadge": "행정구역 내 보호구역",
     "developer": "사업자",
     "sampleOwner": "예시 회사",
@@ -681,7 +667,7 @@
       "person": "사람이 확인합니다",
       "personHint": "검토자가 모든 신고를 읽습니다. 기계가 결정하지 않습니다.",
       "answer": "답변을 받습니다",
-      "answerHint": "결과는 공개 기록에도 남습니다."
+      "answerHint": "‘신고 확인’에서 번호를 입력해 확인하세요."
     },
     "exactPoint": "설명하거나 표시한 장소는 검토자만 봅니다. 공개되는 것은 사업이지 신고자가 아닙니다.",
     "pin": {
@@ -701,17 +687,19 @@
     "done": {
       "title": "감사합니다. 신고가 접수되었습니다.",
       "code": "신고 번호:",
-      "keep": "이 번호를 보관하세요. 이 브라우저의 ‘내 신고’에도 저장됩니다.",
+      "keep": "이 번호를 보관하세요. 계정이 없으므로 신고를 다시 찾는 유일한 방법입니다.",
       "follow": "내 신고 확인"
     }
   },
-  "myReports": {
-    "title": "내 신고",
-    "subtitle": "접수부터 최종 답변까지 확인하세요.",
+  "checkReport": {
+    "title": "신고 확인",
+    "subtitle": "신고할 때 받은 번호를 입력하세요. 계정이 필요 없고 신고 목록도 저장하지 않습니다.",
     "new": "새 신고",
-    "enterCode": "신고 번호 입력",
+    "codeLabel": "신고 번호",
+    "codeHint": "EL-026 같은 형식이며 신고를 보내면 표시됩니다.",
+    "badCode": "신고 번호는 EL-026 같은 형식입니다. 확인 후 다시 시도하세요.",
+    "samples": "시험해 볼 예시 신고:",
     "find": "찾기",
-    "none": "아직 신고가 없습니다.",
     "timeline": {
       "received": "신고 접수됨",
       "receivedHint": "번호를 받았습니다",
@@ -785,30 +773,6 @@
     "sample": "예시 데이터",
     "real": "실제",
     "sampleNote": "사업 문서는 예시 데이터이며 실제 파일이 없습니다. 계획 417은 실제 공개 문서입니다."
-  },
-  "publicLog": {
-    "title": "공개 기록",
-    "subtitle": "확인된 경보, 결정, 종결된 신고를 모두 기록합니다. 수정하거나 삭제할 수 없습니다.",
-    "csv": "CSV 다운로드",
-    "stats": {
-      "closed": "종결된 신고",
-      "closedHint": "검토자가 종결",
-      "alerts": "발송된 경보",
-      "alertsHint": "모두 사람이 확인",
-      "falseAlarms": "오경보",
-      "falseHint": "종결 후 학습용 보관",
-      "decisions": "승인 요청된 결정",
-      "decisionsHint": "사업자 서명"
-    },
-    "time": "시간",
-    "what": "내용",
-    "object": "대상",
-    "decidedBy": "결정 주체",
-    "result": "결과",
-    "hash": "해시",
-    "hidden": "비공개",
-    "chainNote": "각 기록에는 이전 기록의 SHA-256 해시가 있어 하나라도 바뀌면 체인이 깨집니다. 녹음기 번호와 신고자는 표시하지 않습니다.",
-    "sampleNote": "기록은 데모 데이터와 이 데모에서의 작업에서 나옵니다."
   },
   "signin": {
     "title": "어디로 갈까요?",

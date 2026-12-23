@@ -59,11 +59,9 @@
   "nav": {
     "resident": {
       "map": "Bản đồ",
-      "projects": "Dự án",
       "report": "Báo sự cố",
-      "myReports": "Báo cáo của tôi",
-      "documents": "Tài liệu",
-      "publicLog": "Nhật ký công khai"
+      "check": "Kiểm tra báo cáo",
+      "documents": "Tài liệu"
     },
     "corp": {
       "portfolio": "Danh mục dự án",
@@ -550,6 +548,7 @@
       "species": "Khu vực có động vật (ô 0,1°)",
       "precision": "Viền liền: ghim đúng nhà máy. Viền đứt: vị trí gần đúng, ước tính hoặc tâm xã.",
       "animals": "Vị trí động vật chỉ hiện trong ô khoảng 10 km (lưới 0,1°), 72 giờ sau khi có người xác nhận. {pending} đang chờ.",
+      "sources": "Nhà máy: Kế hoạch 417/KH-UBND của Đà Nẵng (dự án tiềm năng), dữ liệu nghiên cứu của nhóm (nhà máy hiện có), OpenStreetMap và Global Energy Monitor (vị trí). Chủ đầu tư và Jeju là dữ liệu mẫu.",
       "basemap": {
         "vietmap": "Bản đồ nền: Vietmap. Không bao giờ hiển thị vị trí máy thu.",
         "openfreemap": "Bản đồ nền: OpenStreetMap. Không bao giờ hiển thị vị trí máy thu.",
@@ -557,22 +556,9 @@
       }
     }
   },
-  "projects": {
-    "title": "Dự án",
-    "subtitle": "Mọi dự án năng lượng đã biết trong vùng, kèm giai đoạn và độ chính xác của vị trí.",
-    "search": "Tìm dự án",
-    "stage": "Giai đoạn",
-    "allStages": "Mọi giai đoạn",
-    "project": "Dự án",
-    "region": "Vùng",
-    "capacity": "Công suất",
-    "location": "Vị trí",
-    "reports": "Phản ánh đang mở",
-    "source": "Nguồn: Kế hoạch 417/KH-UBND của Đà Nẵng (dự án tiềm năng), dữ liệu nghiên cứu của nhóm (nhà máy hiện có), OpenStreetMap và Global Energy Monitor (vị trí). Chủ đầu tư và Jeju là dữ liệu mẫu."
-  },
   "project": {
     "breadcrumb": "Đường dẫn",
-    "projects": "Dự án",
+    "map": "Bản đồ",
     "reserveBadge": "Có khu bảo tồn trong xã",
     "developer": "Chủ đầu tư",
     "sampleOwner": "công ty mẫu",
@@ -681,7 +667,7 @@
       "person": "Có người kiểm tra",
       "personHint": "Người kiểm duyệt đọc mọi báo cáo. Không có gì do máy quyết định.",
       "answer": "Bạn nhận câu trả lời",
-      "answerHint": "Kết quả cũng được ghi vào nhật ký công khai."
+      "answerHint": "Nhập mã của bạn ở mục “Kiểm tra báo cáo” để đọc."
     },
     "exactPoint": "Chỉ người kiểm duyệt thấy địa điểm bạn mô tả hoặc ghim. Công chúng chỉ thấy dự án, không thấy bạn.",
     "pin": {
@@ -701,17 +687,19 @@
     "done": {
       "title": "Cảm ơn bạn. Báo cáo đã được gửi.",
       "code": "Mã báo cáo của bạn:",
-      "keep": "Hãy giữ mã này. Trình duyệt này cũng lưu mã trong mục “Báo cáo của tôi”.",
+      "keep": "Hãy giữ mã này. Vì không có tài khoản, đây là cách duy nhất để tìm lại báo cáo của bạn.",
       "follow": "Theo dõi báo cáo"
     }
   },
-  "myReports": {
-    "title": "Báo cáo của tôi",
-    "subtitle": "Theo dõi từng báo cáo từ lúc gửi đến khi có kết quả.",
+  "checkReport": {
+    "title": "Kiểm tra báo cáo",
+    "subtitle": "Nhập mã bạn nhận được khi gửi báo cáo. Không cần tài khoản và không lưu danh sách báo cáo nào.",
     "new": "Báo cáo mới",
-    "enterCode": "Nhập mã báo cáo",
+    "codeLabel": "Mã báo cáo",
+    "codeHint": "Mã có dạng EL-026, hiện ra sau khi bạn gửi báo cáo.",
+    "badCode": "Mã báo cáo có dạng EL-026. Hãy kiểm tra rồi thử lại.",
+    "samples": "Báo cáo mẫu để thử:",
     "find": "Tìm",
-    "none": "Chưa có báo cáo.",
     "timeline": {
       "received": "Đã nhận báo cáo",
       "receivedHint": "Bạn đã nhận mã",
@@ -785,30 +773,6 @@
     "sample": "Dữ liệu mẫu",
     "real": "Thật",
     "sampleNote": "Tài liệu dự án là dữ liệu mẫu, không có tệp thật. Kế hoạch 417 là tài liệu công khai thật."
-  },
-  "publicLog": {
-    "title": "Nhật ký công khai",
-    "subtitle": "Mọi cảnh báo đã xác nhận, quyết định và báo cáo đã đóng. Không ai sửa hoặc xóa được.",
-    "csv": "Tải CSV",
-    "stats": {
-      "closed": "Báo cáo đã đóng",
-      "closedHint": "Do người kiểm duyệt đóng",
-      "alerts": "Cảnh báo đã gửi",
-      "alertsHint": "Mỗi cảnh báo đều có người xác nhận",
-      "falseAlarms": "Báo nhầm",
-      "falseHint": "Đã đóng và lưu để huấn luyện",
-      "decisions": "Quyết định gửi duyệt",
-      "decisionsHint": "Do chủ đầu tư ký"
-    },
-    "time": "Thời gian",
-    "what": "Việc gì đã xảy ra",
-    "object": "Liên quan",
-    "decidedBy": "Người quyết định",
-    "result": "Kết quả",
-    "hash": "Mã băm",
-    "hidden": "ẩn",
-    "chainNote": "Mỗi mục chứa mã băm SHA-256 của mục trước, nên sửa một mục sẽ làm đứt chuỗi. Mã máy thu và người phản ánh không bao giờ hiển thị.",
-    "sampleNote": "Các mục đến từ dữ liệu demo và các thao tác trong bản demo này."
   },
   "signin": {
     "title": "Bạn muốn vào đâu?",

@@ -59,11 +59,9 @@
   "nav": {
     "resident": {
       "map": "Map",
-      "projects": "Projects",
       "report": "Report an issue",
-      "myReports": "My reports",
-      "documents": "Documents",
-      "publicLog": "Public log"
+      "check": "Check a report",
+      "documents": "Documents"
     },
     "corp": {
       "portfolio": "Portfolio",
@@ -550,6 +548,7 @@
       "species": "Animal area (0.1° cell)",
       "precision": "Solid ring: pinned at the plant. Dashed ring: approximate, estimated or commune centre.",
       "animals": "Animal locations are shown within about 10 km (0.1° grid), 72 hours after a person confirms them. {pending} waiting.",
+      "sources": "Plants: Da Nang plan 417/KH-UBND (candidates), team research data (existing plants), OpenStreetMap and Global Energy Monitor (locations). Owners and Jeju are sample data.",
       "basemap": {
         "vietmap": "Base map: Vietmap. Recorder locations are never shown.",
         "openfreemap": "Base map: OpenStreetMap. Recorder locations are never shown.",
@@ -557,22 +556,9 @@
       }
     }
   },
-  "projects": {
-    "title": "Projects",
-    "subtitle": "Every energy project we know of in the region, with its stage and how exact its location is.",
-    "search": "Search a project",
-    "stage": "Stage",
-    "allStages": "All stages",
-    "project": "Project",
-    "region": "Region",
-    "capacity": "Capacity",
-    "location": "Location",
-    "reports": "Open reports",
-    "source": "Sources: Da Nang plan 417/KH-UBND (candidates), team research data (existing plants), OpenStreetMap and Global Energy Monitor (locations). Owners and Jeju are sample data."
-  },
   "project": {
     "breadcrumb": "Breadcrumb",
-    "projects": "Projects",
+    "map": "Map",
     "reserveBadge": "Protected area in the commune",
     "developer": "Developer",
     "sampleOwner": "sample company",
@@ -681,7 +667,7 @@
       "person": "A person checks it",
       "personHint": "A moderator reads every report. Nothing is decided by a machine.",
       "answer": "You get an answer",
-      "answerHint": "The result is also added to the public log."
+      "answerHint": "Enter your code under “Check a report” to read it."
     },
     "exactPoint": "Only reviewers see the place you describe or pin. The public sees the project, not you.",
     "pin": {
@@ -701,17 +687,19 @@
     "done": {
       "title": "Thank you. Your report was sent.",
       "code": "Your report code:",
-      "keep": "Keep this code. This browser also remembers it under “My reports”.",
+      "keep": "Keep this code. There is no account, so it is the only way to find your report again.",
       "follow": "Follow my report"
     }
   },
-  "myReports": {
-    "title": "My reports",
-    "subtitle": "Follow each report from sending to the final answer.",
+  "checkReport": {
+    "title": "Check a report",
+    "subtitle": "Enter the code you got when you sent the report. No account is needed, and no list of reports is kept.",
     "new": "New report",
-    "enterCode": "Enter a report code",
+    "codeLabel": "Report code",
+    "codeHint": "It looks like EL-026 and is shown after you send a report.",
+    "badCode": "A report code looks like EL-026. Check it and try again.",
+    "samples": "Sample reports to try:",
     "find": "Find",
-    "none": "No report yet.",
     "timeline": {
       "received": "Report received",
       "receivedHint": "You got a code",
@@ -785,30 +773,6 @@
     "sample": "Sample data",
     "real": "Real",
     "sampleNote": "Project documents are sample data with no file behind them. Plan 417 is the real public document."
-  },
-  "publicLog": {
-    "title": "Public log",
-    "subtitle": "Every confirmed alert, decision and closed report. Entries cannot be edited or deleted.",
-    "csv": "Download CSV",
-    "stats": {
-      "closed": "Reports closed",
-      "closedHint": "Closed by a moderator",
-      "alerts": "Alerts sent",
-      "alertsHint": "Each one confirmed by a person",
-      "falseAlarms": "False alarms",
-      "falseHint": "Closed and kept for training",
-      "decisions": "Decisions sent for approval",
-      "decisionsHint": "Signed by a developer"
-    },
-    "time": "Time",
-    "what": "What happened",
-    "object": "About",
-    "decidedBy": "Decided by",
-    "result": "Result",
-    "hash": "Hash",
-    "hidden": "hidden",
-    "chainNote": "Each entry carries a SHA-256 hash of the previous one, so a changed entry breaks the chain. Recorder IDs and reporters are never shown.",
-    "sampleNote": "Entries come from the demo data and from actions in this demo."
   },
   "signin": {
     "title": "Choose where to go",

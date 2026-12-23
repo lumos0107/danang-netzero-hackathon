@@ -4,7 +4,7 @@ Next.js 16 app with three sites, each in Vietnamese, English and Korean:
 
 | Site | Route | Who |
 |---|---|---|
-| Residents | `/{locale}` (map), `/projects`, `/report`, `/my-reports`, `/documents`, `/public-log` | anyone, no account |
+| Residents | `/{locale}` (map), `/projects/[id]` (from a map pin), `/report`, `/check-report`, `/documents` | anyone, no account; a report is found only by its code |
 | Developer | `/{locale}/corp/{org}/{region}/{project}/…` | sample company personas |
 | Moderator | `/{locale}/admin/…` (incl. `/admin/live`, the microphone demo) | moderator, ranger, admin personas |
 

@@ -39,8 +39,8 @@ export default function ProjectPage() {
   return (
     <ResidentPage>
       <nav aria-label={t("breadcrumb")} className="mb-2 text-small text-ink-3">
-        <Link href="/projects" className="hover:underline">
-          {t("projects")}
+        <Link href="/" className="hover:underline">
+          {t("map")}
         </Link>{" "}
         / {p.name}
       </nav>
@@ -153,10 +153,10 @@ export default function ProjectPage() {
               <ul className="divide-y divide-line">
                 {p.reports.map((r) => (
                   <li key={r.code} className="flex items-center justify-between gap-3 py-2.5">
-                    <Link href={`/my-reports?code=${r.code}`} className="min-w-0 hover:underline">
+                    <span className="min-w-0">
                       <span className="block text-caption text-ink-3">{r.code}</span>
                       <span className="block truncate text-small font-semibold">{r.title}</span>
-                    </Link>
+                    </span>
                     <ReportStatusBadge status={r.status} />
                   </li>
                 ))}

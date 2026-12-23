@@ -19,7 +19,6 @@ import { PinPicker, type Point } from "@/components/map/PinPicker";
 import { ResidentPage } from "@/components/shell/ResidentShell";
 import { Button, ButtonLink, Card, cx, ErrorBox, Field, inputClass, Notice, PageHeader } from "@/components/ui";
 import { ApiError, postJson, useApi } from "@/lib/api";
-import { rememberReport } from "@/lib/myReports";
 import type { Project, Region, Report } from "@/lib/types";
 import { useWide } from "@/lib/useWide";
 
@@ -91,7 +90,6 @@ function ReportForm() {
         keep_private: keepPrivate,
         attachment: file,
       });
-      rememberReport(r.code);
       setDone(r);
     } catch (e2) {
       setErr(e2 instanceof ApiError ? e2.code : "generic");
@@ -115,7 +113,7 @@ function ReportForm() {
                 {done.code}
               </p>
               <p className="text-small text-ink-3">{t("done.keep")}</p>
-              <ButtonLink href={`/my-reports?code=${done.code}`} className="mt-2">
+              <ButtonLink href={`/check-report?code=${done.code}`} className="mt-2">
                 {t("done.follow")}
               </ButtonLink>
             </div>

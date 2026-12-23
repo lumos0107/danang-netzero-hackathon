@@ -3,7 +3,7 @@
 import { Check, Clock, History, Plus, Search, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { type FormEvent, Suspense, useMemo, useState } from "react";
+import { type FormEvent, Suspense, useState } from "react";
 import { ReportStatusBadge, useCode } from "@/components/domain";
 import { ResidentPage } from "@/components/shell/ResidentShell";
 import {
@@ -21,36 +21,35 @@ import {
 } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError, postJson, useApi } from "@/lib/api";
-import { rememberReport, useMyReports } from "@/lib/myReports";
 import { clearPersona, useMe } from "@/lib/persona";
 import { useFmt } from "@/lib/time";
 import type { Report } from "@/lib/types";
 
-const DEMO_CODES = ["EL-026", "EL-019"];
+/** Codes of sample reports, offered so the demo can be tried without sending one first. */
+const SAMPLE_CODES = ["EL-026", "EL-019"];
+const CODE = /^EL-\d{3,}$/;
 
-export default function MyReportsPage() {
+export default function CheckReportPage() {
   return (
     <Suspense>
-      <MyReports />
+      <CheckReport />
     </Suspense>
   );
 }
 
-function MyReports() {
-  const t = useTranslations("myReports");
+/** No accounts on the resident site: a report is found only by its code, and no list is kept. */
+function CheckReport() {
+  const t = useTranslations("checkReport");
   const search = useSearchParams();
   const router = useRouter();
-  const mine = useMyReports();
-  const codes = useMemo(() => [...mine, ...DEMO_CODES.filter((c) => !mine.includes(c))], [mine]);
-  const [q, setQ] = useState("");
-  const code = search.get("code") ?? codes[0];
+  const code = search.get("code")?.trim().toUpperCase() ?? "";
+  const [q, setQ] = useState(code);
+  const [bad, setBad] = useState(false);
   const find = (e: FormEvent) => {
     e.preventDefault();
     const c = q.trim().toUpperCase();
-    if (!c) return;
-    rememberReport(c);
-    router.push(`/my-reports?code=${c}`);
-    setQ("");
+    setBad(!CODE.test(c));
+    if (CODE.test(c)) router.push(`/check-report?code=${c}`);
   };
   return (
     <ResidentPage>
@@ -58,60 +57,65 @@ function MyReports() {
         title={t("title")}
         subtitle={t("subtitle")}
         actions={
-          <ButtonLink href="/report">
+          <ButtonLink href="/report" variant="secondary">
             <Plus className="size-4" /> {t("new")}
           </ButtonLink>
         }
       />
-      <div className="grid gap-5 lg:grid-cols-[380px_1fr_380px]">
-        <div className="flex flex-col gap-3">
-          <form onSubmit={find} className="relative">
-            <label className="sr-only" htmlFor="code">
-              {t("enterCode")}
-            </label>
-            <input id="code" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("enterCode")} className={inputClass} />
-            <button type="submit" aria-label={t("find")} className="absolute top-3 right-3">
-              <Search className="size-4 text-ink-3" />
-            </button>
-          </form>
-          {codes.map((c) => (
-            <ReportTile key={c} code={c} active={c === code} onClick={() => router.push(`/my-reports?code=${c}`)} />
-          ))}
+      <form onSubmit={find} className="mb-6 flex max-w-[640px] flex-col gap-2">
+        <label className="text-small font-semibold" htmlFor="code">
+          {t("codeLabel")}
+        </label>
+        <div className="flex gap-2">
+          <input
+            id="code"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="EL-026"
+            autoComplete="off"
+            spellCheck={false}
+            aria-invalid={bad}
+            aria-describedby="code-hint"
+            className={cx(inputClass, "font-mono uppercase")}
+          />
+          <Button type="submit">
+            <Search className="size-4" aria-hidden /> {t("find")}
+          </Button>
         </div>
-        {code ? <ReportDetail key={code} code={code} /> : <Empty>{t("none")}</Empty>}
-      </div>
+        <p id="code-hint" className={cx("text-caption", bad ? "text-red-ink" : "text-ink-3")}>
+          {bad ? t("badCode") : t("codeHint")}
+        </p>
+        {!code ? (
+          <p className="flex flex-wrap items-center gap-2 text-caption text-ink-3">
+            <SampleBadge />
+            {t("samples")}
+            {SAMPLE_CODES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className="font-mono font-semibold text-brand underline"
+                onClick={() => {
+                  setQ(c);
+                  router.push(`/check-report?code=${c}`);
+                }}
+              >
+                {c}
+              </button>
+            ))}
+          </p>
+        ) : null}
+      </form>
+      {code ? (
+        <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
+          <ReportDetail key={code} code={code} />
+        </div>
+      ) : null}
     </ResidentPage>
   );
 }
 
-function ReportTile({ code, active, onClick }: { code: string; active: boolean; onClick: () => void }) {
-  const { data, error } = useApi<Report>(`/api/reports/${code}`);
-  const fmt = useFmt();
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      className={cx(
-        "rounded-card border p-4 text-left transition-colors",
-        active ? "border-brand bg-brand-faint" : "border-line bg-surface hover:border-line-strong",
-      )}
-    >
-      <span className="flex items-center justify-between gap-2">
-        <span className="text-caption font-semibold text-ink-3">{code}</span>
-        {data ? <ReportStatusBadge status={data.status} /> : null}
-      </span>
-      <span className="mt-2 block text-body font-semibold">{data?.title ?? (error ? "—" : "…")}</span>
-      {data ? (
-        <span className="mt-1 block text-small text-ink-3">
-          {data.project_name ?? data.place} · {fmt.dateTime(data.created_at)}
-        </span>
-      ) : null}
-    </button>
-  );
-}
-
 function ReportDetail({ code }: { code: string }) {
-  const t = useTranslations("myReports");
+  const t = useTranslations("checkReport");
   const cat = useCode("reportCategory");
   const fmt = useFmt();
   const { data: r, error, mutate } = useApi<Report>(`/api/reports/${code}`);
@@ -119,7 +123,7 @@ function ReportDetail({ code }: { code: string }) {
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string>();
-  if (error) return <div className="lg:col-span-2"><ErrorBox code={error.code} /></div>;
+  if (error) return <div className="lg:col-span-2 max-w-[640px]"><ErrorBox code={error.code} /></div>;
   if (!r) return <Loading />;
   const signedIn = me && me.site !== "resident";
   const act = async (path: string, body: unknown, key: string) => {
