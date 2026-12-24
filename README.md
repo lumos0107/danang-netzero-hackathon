@@ -165,7 +165,6 @@ changing an old entry breaks the chain.
 | AI models | The ONNX models are not delivered yet. The detector is a loudness threshold (F1 0.43 on gunshots in the team's test) and cannot name sounds; the UI says so | The API has an ONNX slot that loads the models when `models/` holds them |
 | **Pause or continue?** | A confirmed alert ends with a label ("Loud machinery") and who is told. No step advises the corp to pause or continue construction; *Construction control* pauses only for four animal labels fixed in the web code | [docs/PAUSE_OR_CONTINUE_PLAN.md](docs/PAUSE_OR_CONTINUE_PLAN.md), tasks P0-35 to P0-41 |
 | When to build | Decision support answers *where* (avoid first / survey more), not *when* | Needs an expert breeding calendar, a flood-season calendar and one cycle of on-site recordings (P0-41) |
-| Vietmap tiles | The Vietmap key loads the style but its tiles are refused (HTTP 423), so the map shows OpenStreetMap | Turn on the Tile API for the key; see [Base map](#base-map-vietmap) |
 | Real sign-in | Sample personas, no password | Keycloak in phase 1 |
 
 ## Quickstart
@@ -218,8 +217,13 @@ wsl docker compose run --rm api python -m ecolisten_api.seed --reset
 
 ### Base map (Vietmap)
 
-The API uses `VIETMAP_API_KEY` only for map tiles. It first asks Vietmap for one tile. If the tile is
-refused, it serves the open map (OpenStreetMap through OpenFreeMap, ODbL, attribution on the map) instead
+The API uses `VIETMAP_API_KEY` only for map tiles, and needs Vietmap's **public tile** key. The map uses
+Vietmap's **raster** style (`maps/styles/tm/tiles.json`, PNG tiles at 2×). Vietmap's vector style
+(`style.json`) loads, but its tiles are encoded for the Vietmap SDK, so MapLibre draws only a beige
+background. Leave `VIETMAP_STYLE_URL` out of `.env`, or set it to
+`https://maps.vietmap.vn/maps/styles/tm/tiles.json?apikey={key}`.
+
+The API first asks Vietmap for one tile. If the tile is refused, it serves the open map (OpenStreetMap through OpenFreeMap, ODbL, attribution on the map) instead
 of a blank map, and the API log says "Vietmap refused the probe tile". The answer is kept for 10 minutes.
 
 Vietmap answers **HTTP 423 "Your request is limited"** when one of these holds
@@ -232,8 +236,8 @@ Vietmap answers **HTTP 423 "Your request is limited"** when one of these holds
 - the daily or total quota is used up.
 
 To fix it, open the Vietmap console → *Consumers* → *Detail* → *Manage API key*. Either turn **Tile** on
-for the key, or put the *public tile* key in `VIETMAP_API_KEY`. Then restart the API
-(`wsl docker compose restart api`). The open map is kept within about 2° of the region so the view never
+for the key, or put the *public tile* key in `VIETMAP_API_KEY`. Then recreate the API so it reads `.env`
+again (`wsl docker compose up -d --force-recreate api`); `restart` keeps the old values. The open map is kept within about 2° of the region so the view never
 pans out to offshore islands labelled differently from Vietnamese maps.
 
 ## Checks

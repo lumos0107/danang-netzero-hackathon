@@ -27,7 +27,10 @@ OPEN_STYLE = '{"version":8,"sources":{"openmaptiles":{"type":"vector","url":"htt
 
 @pytest.fixture()
 def vietmap(monkeypatch):
-    settings = Settings(vietmap_api_key=KEY)
+    # these checks use the vector style; P0-42 made the raster style the default
+    settings = Settings(
+        vietmap_api_key=KEY, vietmap_style_url="https://maps.vietmap.vn/maps/styles/tm/style.json?apikey={key}"
+    )
     monkeypatch.setattr(bm, "get_settings", lambda: settings)
     monkeypatch.setattr(bm, "_probe", {})
     asked: list[str] = []
