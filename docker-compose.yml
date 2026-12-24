@@ -30,6 +30,7 @@ services:
       - ./apps/api:/app
       - ./configs:/srv/configs:ro
       - ./data:/srv/data:ro
+      - ./data/audio:/srv/data/audio  # fetched dataset recordings (python -m ecolisten_api.fetch_clips)
       - ./models:/srv/models:ro
     ports:
       - "127.0.0.1:8000:8000"

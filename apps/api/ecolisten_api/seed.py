@@ -36,7 +36,7 @@ from .models import (
     ReportMessage,
     Station,
 )
-from .modules.events import clips
+from .modules.events import clips, dataset
 from .modules.events import service as events
 
 PLAN_417 = "https://cttdt.danangportal.gov.vn/documents/37638/164901/417.KH.UBND.18.08.2026.signed.signed.pdf#page=15"
@@ -403,7 +403,7 @@ def seed_sample(db: Session) -> None:
     db.flush()
 
     # --- simulated detections, each with a synthesised 12 s sound (flagged synthetic) ---
-    def sim(station, pid, label, minutes_ago, score, region="da-nang"):
+    def sim(station, pid, label, minutes_ago, score, region="da-nang", real=None):
         t = now - timedelta(minutes=minutes_ago)
         ev = events.create_detected(
             db,
@@ -420,21 +420,26 @@ def seed_sample(db: Session) -> None:
             end=t + timedelta(seconds=12),
             source="sample",
         )
-        clips.keep(db, ev, clips.synthesise(label, 12, seed=minutes_ago), synthetic=True)
+        # a real recording from an open dataset once fetched (python -m ecolisten_api.fetch_clips)
+        recording = dataset.load(real) if real else None
+        if recording is not None:
+            clips.keep(db, ev, recording, source=real)
+        else:
+            clips.keep(db, ev, clips.synthesise(label, 12, seed=minutes_ago), synthetic=True)
         return ev
 
     mod = db.get(Person, "ha-le")
     ranger = db.get(Person, "tuan-ho")
     g1 = sim(
-        "D-01", "nuoc-bieu-1", "gibbon", 60 * 24 * 4, 0.92
+        "D-01", "nuoc-bieu-1", "gibbon", 60 * 24 * 4, 0.92, real="dakrong-gibbon-2"
     )  # confirmed 4 days ago: public on the 0.1° grid
     events.act(db, g1, mod, "confirm", "dawn call, clear harmonics")
     events.act(db, g1, mod, "send_alert")
     g1.public_after = now - timedelta(hours=24)
     events.act(db, g1, ranger, "field_result", result="confirmed")
     events.act(db, g1, mod, "close")
-    a142 = sim("B-02", "a-vuong-5", "loud_sound", 26, 0.87)
-    sim("D-01", "nuoc-bieu-1", "gibbon", 48, 0.92)
+    a142 = sim("B-02", "a-vuong-5", "loud_sound", 26, 0.87, real="chu-mom-ray-gunshot")
+    sim("D-01", "nuoc-bieu-1", "gibbon", 48, 0.92, real="dakrong-gibbon-1")
     sim("B-02", "a-vuong-5", "machinery", 80, 0.61)
     a5 = sim("A-01", "nuoc-buou", "loud_sound", 60 * 6, 0.55)
     events.act(db, a5, mod, "false_alarm", "falling branch")

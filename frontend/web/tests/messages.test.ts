@@ -40,6 +40,11 @@ describe("messages", () => {
     expect(empty).toEqual([]);
   });
 
+  it("en names the company actor 'corp', never 'developer'", () => {
+    const named = [...trees.en].filter(([, v]) => /\bdevelopers?\b/i.test(v)).map(([k]) => k);
+    expect(named).toEqual([]);
+  });
+
   it.each(["vi", "ko"])("%s uses the same arguments as en", (locale) => {
     const diff = [...trees.en]
       .filter(([k, v]) => args(v).join() !== args(trees[locale].get(k) ?? "").join())

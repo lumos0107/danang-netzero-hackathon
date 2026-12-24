@@ -2,6 +2,7 @@ import os
 
 os.environ["DATABASE_URL"] = "sqlite+pysqlite:///:memory:"
 os.environ["VIETMAP_API_KEY"] = "TEST-SECRET-KEY-123"
+os.environ["DATASET_AUDIO_DIR"] = "/nonexistent/dataset-audio"  # tests never use fetched recordings
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

@@ -10,6 +10,9 @@ A key can load the style while its plan refuses the tiles (Vietmap answers 423 "
 which would leave the map blank. So one tile is asked for first; if it is refused the open map is served,
 marked "ecolisten:vietmap": "tiles_refused". The answer is kept for PROBE_TTL seconds.
 MapLibre adds .json/.png (and @2x) to the sprite URL path, so /proxy.json?u=... and friends exist too.
+The default style is Vietmap's raster one (tm/tiles.json, PNG @2x): its vector tiles are encoded for the
+Vietmap SDK, and MapLibre draws only their background. PNG tiles come without a Content-Type, so the
+proxy names the image type from the first bytes.
 """
 
 import json
@@ -29,6 +32,7 @@ router = APIRouter(prefix="/api/basemap", tags=["basemap"])
 log = logging.getLogger(__name__)
 ALLOWED_HOSTS = {"maps.vietmap.vn"}
 SPRITE_SUFFIXES = {".json", ".png", "@2x.json", "@2x.png"}
+IMAGE_MAGIC = ((b"\x89PNG\r\n\x1a\n", "image/png"), (b"\xff\xd8\xff", "image/jpeg"))
 PROBE_TILE = {"z": "6", "x": "51", "y": "29"}  # covers central Viet Nam, Da Nang included
 PROBE_TTL = 600.0
 _probe: dict[str, tuple[float, bool]] = {}  # tile template -> (when asked, tiles served)
@@ -165,6 +169,9 @@ async def forward(u: str) -> Response:
     if not s.vietmap_api_key:
         raise HTTPException(503, "basemap_key_missing")
     body, ctype = await fetch(add_key(strip_key(u), s.vietmap_api_key))
+    if ctype == "application/octet-stream":
+        # Vietmap sends raster tiles without a Content-Type header
+        ctype = next((t for magic, t in IMAGE_MAGIC if body.startswith(magic)), ctype)
     if "json" in ctype:
         body = scrub(rewrite(body.decode("utf-8"), ""), s.vietmap_api_key).encode()
     return Response(body, media_type=ctype, headers={"Cache-Control": "public, max-age=86400"})
