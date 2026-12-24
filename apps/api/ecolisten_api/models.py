@@ -348,3 +348,39 @@ class Campaign(Base):
     status: Mapped[str] = mapped_column(String(16), default="active")
     tasks: Mapped[list] = mapped_column(JSON, default=list)
     is_sample: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+# --- Net-zero impact (P0-65) -----------------------------------------------------------------------
+
+
+class ImpactAction(Base):
+    """An operational action that followed a detection, and what it saved on the meter.
+
+    A recorder hears equipment running outside its work window, or left on during a wildlife pause; a
+    person approves switching it off; the site meter is read for the same window before and after.
+    `log_quality` (runtime from the operation log) and `meter_quality` (both meter readings) are
+    measured, estimated or simulated: sample rows are simulated. `conflict` marks equipment sound in a
+    sensitive time or place; only the person in charge marks it resolved.
+    """
+
+    __tablename__ = "impact_actions"
+    code: Mapped[str] = mapped_column(String(16), primary_key=True)  # OP-0001
+    region: Mapped[str] = mapped_column(ForeignKey("regions.code"))
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"))
+    station_id: Mapped[str | None] = mapped_column(ForeignKey("stations.id"), nullable=True)  # heard by
+    event_code: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    equipment: Mapped[str] = mapped_column(String(24))  # air_compressor, crusher, dewatering_pump, ...
+    trigger: Mapped[str] = mapped_column(String(24))  # outside_work_hours, quiet_hours, idle_during_pause
+    action: Mapped[str] = mapped_column(String(24))  # switch_off, standby
+    heard_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    approved_by: Mapped[str | None] = mapped_column(ForeignKey("persons.id"), nullable=True)
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    runtime_avoided_min: Mapped[float | None] = mapped_column(Float, nullable=True)
+    baseline_wh: Mapped[float | None] = mapped_column(Float, nullable=True)  # same window, before
+    after_wh: Mapped[float | None] = mapped_column(Float, nullable=True)  # same window, after the action
+    log_quality: Mapped[str] = mapped_column(String(12), default="simulated")
+    meter_quality: Mapped[str] = mapped_column(String(12), default="simulated")
+    conflict: Mapped[bool] = mapped_column(Boolean, default=False)
+    resolved_by: Mapped[str | None] = mapped_column(ForeignKey("persons.id"), nullable=True)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    is_sample: Mapped[bool] = mapped_column(Boolean, default=True)

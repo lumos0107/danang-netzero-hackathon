@@ -75,7 +75,8 @@
       "construction": "Construction control",
       "reports": "Community reports",
       "commitments": "Commitments and files",
-      "team": "Team and access"
+      "team": "Team and access",
+      "impact": "Net-zero impact"
     },
     "admin": {
       "operations": "Operations",
@@ -1260,6 +1261,177 @@
         "closeBy": "Moderators only",
         "locations": "Recorder and animal locations",
         "locationsBy": "Never shown"
+      }
+    },
+    "impact": {
+      "title": "Net-zero impact",
+      "tagline": "Protect biodiversity. Reduce energy waste. Verify climate impact.",
+      "period": "Last {days} days",
+      "layers": {
+        "title": "Three layers of value",
+        "lead": "Every number says how it was obtained. Today only the first two rest on real measurements.",
+        "evidence": "Evidence: {text}",
+        "ai": {
+          "name": "AI efficiency",
+          "value": "Fewer false alarms, less review work",
+          "headline": "fewer false alarms",
+          "alerts": "{pct} fewer alerts to review",
+          "recall": "Gunshots found: {before} → {after}",
+          "evidence": "JNU experiment results",
+          "note": "Based on our controlled {n}-sample gunshot detection experiment: the ResNet18 model against the loudness threshold the app uses today. Measured offline; the model is not running in the app yet.",
+          "dataset": "Dataset (Chu Mom Ray, Zenodo)"
+        },
+        "digital": {
+          "name": "Digital sustainability",
+          "value": "Less data sent and stored, less power to process it",
+          "headline": "less audio sent per recorder",
+          "sizes": "{raw} of raw audio a day → {clips} of clips",
+          "cpu": "One CPU core for {n} recorders, no GPU",
+          "evidence": "JSON events and a software benchmark",
+          "note": "Stations will detect on site and send JSON events with short clips; the station program is not built yet. Speed measured on 24 December 2026: {rate} windows per second on one CPU core (speed only)."
+        },
+        "operational": {
+          "name": "Operational impact",
+          "value": "Fewer unnecessary surveys, support for protecting ecosystems",
+          "headline": "net electricity saved",
+          "conflicts": "{n, plural, one {# ecological conflict} other {# ecological conflicts}} resolved",
+          "evidence": "Operation log and GIS simulation",
+          "note": "Simulated until a site meter and operation log are connected. Details below."
+        }
+      },
+      "kpiTitle": "Operational impact in detail",
+      "kpiLead": "Six figures from the operation log, the site meter and the person in charge, each with its label.",
+      "kpi": {
+        "runtime_avoided_min": "Avoided unnecessary runtime",
+        "electricity_saved_wh": "Electricity saved",
+        "monitoring_wh": "EcoListen energy use",
+        "net_saved_wh": "Net electricity saved",
+        "avoided_co2_g": "Estimated avoided emissions",
+        "conflicts_resolved": "Ecological conflicts resolved"
+      },
+      "source": {
+        "operation_log": "Operation log",
+        "meter": "Site meter, before and after",
+        "system_power": "Recorders and server",
+        "net_difference": "Saved minus EcoListen's own use",
+        "emission_factor": "Net saving × grid emission factor",
+        "person_in_charge": "Confirmed by the person in charge"
+      },
+      "sourceLine": "Source: {source}",
+      "fieldLine": "With field devices: {quality}",
+      "waiting": "{n} waiting for confirmation",
+      "unit": {
+        "min": "min",
+        "event": "event",
+        "events": "events"
+      },
+      "quality": {
+        "measured": "Measured",
+        "estimated": "Estimated",
+        "simulated": "Simulated",
+        "none": "No data yet"
+      },
+      "legend": {
+        "title": "How sure is each number?",
+        "measured": "Read from a meter, a log or a controlled experiment",
+        "estimated": "Calculated from a published factor or an assumed power draw",
+        "simulated": "Made up for this demo: no field device yet",
+        "rule": "A number is only as sure as its least sure input. CO₂ is at best Estimated, because a grid factor is a yearly average.",
+        "score": "The detector never gives a biodiversity score. A conflict counts only when the person in charge confirms it is resolved."
+      },
+      "flow": {
+        "title": "From sound to verified impact",
+        "lead": "We listen to nature, identify operational conflicts, recommend actions, and measure their environmental impact.",
+        "listen": {
+          "name": "Listen",
+          "steps": "Acoustic monitoring · sound classification",
+          "a": "{n, plural, one {# recorder} other {# recorders}}",
+          "b": "{h} recorder hours",
+          "c": "{n, plural, one {# sound flagged} other {# sounds flagged}}",
+          "detector": "Loudness threshold for now: no AI model runs in the app yet."
+        },
+        "identify": {
+          "name": "Identify conflicts",
+          "steps": "Wildlife and equipment detection · GIS and work schedule · risk check",
+          "a": "{n, plural, one {# machine} other {# machines}} running outside the work window",
+          "b": "{n, plural, one {# wildlife detection} other {# wildlife detections}}",
+          "c": "{n} in a sensitive time or place",
+          "machine": "The detector hears a loud sound; the site's operation log names the machine. No machine model is trained."
+        },
+        "recommend": {
+          "name": "Recommend actions",
+          "steps": "A person approves · operational action",
+          "a": "{n} approved by a person",
+          "b": "{n} waiting for a person"
+        },
+        "measure": {
+          "name": "Measure impact",
+          "steps": "Meter before and after · energy · CO₂ · ecological impact",
+          "a": "{n} checked on the meter",
+          "b": "{value} net",
+          "c": "{n, plural, one {# conflict} other {# conflicts}} resolved"
+        }
+      },
+      "formula": {
+        "title": "How the numbers add up",
+        "monitoringCalc": "{stations} recorders × {w} W + {projects} server shares × {s} W, over {h} h",
+        "baseline": "E baseline: meter reading for the same window before the action",
+        "after": "E after: meter reading for the same window after the action",
+        "monitoring": "E monitoring: power EcoListen adds that neither reading includes",
+        "conservative": "Every recorder counts for the whole period at an assumed draw, so the net saving is not overstated.",
+        "negative": "No verified saving here yet: EcoListen's own power makes the net negative."
+      },
+      "factor": {
+        "title": "Grid emission factor",
+        "lead": "Each region uses its own published factor.",
+        "grid": {
+          "vietnam_national": "Vietnam national grid, {year}",
+          "korea_national": "Korean national grid, {year} (Jeju included)"
+        },
+        "issuer": {
+          "vn_mae": "Ministry of Agriculture and Environment, official letter {document}",
+          "kr_mcee": "Ministry of Climate, Energy and Environment, National GHG Statistics Committee"
+        },
+        "issued": "Published {date}",
+        "note": {
+          "vietnam_national": "One factor for the whole Vietnamese grid, Da Nang included.",
+          "korea_national": "Jeju has no factor of its own, so the national factor applies. Korea publishes a new one each December: replace it with the 2024 factor once it is out."
+        },
+        "source": "Source"
+      },
+      "actions": {
+        "title": "Operational actions",
+        "subtitle": "Equipment heard outside its work window, what a person approved, and the meter check",
+        "none": "No action in this period.",
+        "line": "{equipment} {trigger}",
+        "meta": "{project} · recorder {station} · {code}",
+        "trigger": {
+          "outside_work_hours": "outside work hours",
+          "quiet_hours": "in quiet hours",
+          "idle_during_pause": "left running during a wildlife pause"
+        },
+        "equipment": {
+          "air_compressor": "Air compressor",
+          "crusher": "Stone crusher",
+          "dewatering_pump": "Dewatering pumps",
+          "tunnel_fan": "Tunnel fans",
+          "batching_plant": "Concrete batching plant"
+        },
+        "action": {
+          "switch_off": "Switched off",
+          "standby": "Put on standby"
+        },
+        "approved": "{action}, approved by {name}",
+        "waitingApproval": "Waiting for a person to approve",
+        "waitingMeter": "Approved by {name}; meter reading to come",
+        "saved": "{value} saved",
+        "meter": "Meter {before} → {after}",
+        "runtime": "{n} min of runtime avoided",
+        "co2": "≈ {value} CO₂ before EcoListen's own use",
+        "conflict": {
+          "resolved": "Conflict resolved, confirmed by {name}",
+          "waiting": "Conflict waiting for confirmation"
+        }
       }
     }
   },

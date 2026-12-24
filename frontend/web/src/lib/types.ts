@@ -264,3 +264,90 @@ export type CorpDetail = Project & {
   decision: Candidate | null;
   documents: Doc[];
 };
+
+/** P0-65: how sure a figure is. A computed figure takes the weakest of its inputs; null = no input yet. */
+export type Quality = "measured" | "estimated" | "simulated";
+
+export type ImpactKpi = {
+  value: number;
+  unit: string;
+  quality: Quality | null;
+  source: string;
+  waiting?: number;
+};
+
+export type GridFactor = {
+  kg_co2_per_kwh: number;
+  gas: string;
+  year: number;
+  grid: string;
+  issuer: string;
+  document: string | null;
+  issued: string;
+  url: string;
+};
+
+export type ImpactRegion = {
+  code: string;
+  baseline_wh: number;
+  after_wh: number;
+  saved_wh: number;
+  monitoring_wh: number;
+  monitoring: { stations: number; station_w: number; projects: number; server_share_w: number; hours: number };
+  net_wh: number;
+  co2_g: number;
+  factor: GridFactor;
+};
+
+export type ImpactAction = {
+  code: string;
+  project_id: string;
+  project_name: string;
+  region: string;
+  station_id: string | null;
+  event_code: string | null;
+  equipment: string;
+  trigger: string;
+  action: string;
+  heard_at: string;
+  approved_by: string | null;
+  approved_at: string | null;
+  runtime_avoided_min: number | null;
+  baseline_wh: number | null;
+  after_wh: number | null;
+  saved_wh: number | null;
+  co2_g: number | null;
+  state: "waiting_approval" | "waiting_meter" | "verified";
+  conflict: "none" | "resolved" | "waiting";
+  resolved_by: string | null;
+  log_quality: Quality;
+  meter_quality: Quality;
+  is_sample: boolean;
+};
+
+export type ImpactKey =
+  | "runtime_avoided_min"
+  | "electricity_saved_wh"
+  | "monitoring_wh"
+  | "net_saved_wh"
+  | "avoided_co2_g"
+  | "conflicts_resolved";
+
+export type Impact = {
+  period: { start: string; end: string; days: number };
+  kpis: Record<ImpactKey, ImpactKpi>;
+  regions: ImpactRegion[];
+  flow: {
+    stations: number;
+    station_hours: number;
+    detector: string;
+    detections: number;
+    wildlife: number;
+    equipment: number;
+    conflicts: number;
+    approved: number;
+    waiting_approval: number;
+    verified: number;
+  };
+  actions: ImpactAction[];
+};

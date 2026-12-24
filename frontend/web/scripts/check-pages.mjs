@@ -59,7 +59,7 @@ const VISITS = [
   // corp
   ["minh-tran", "/vi/corp/"],
   ["minh-tran", "/vi/corp/sample-energy/all/all/"],
-  ...["", "detail/", "sensitivity/", "compare/", "decision/", "construction/", "reports/", "commitments/", "team/"].map(
+  ...["", "detail/", "sensitivity/", "compare/", "decision/", "construction/", "impact/", "reports/", "commitments/", "team/"].map(
     (s) => ["minh-tran", `/en/corp/sample-energy/da-nang/a-vuong-5/${s}`],
   ),
 ];

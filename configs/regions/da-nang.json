@@ -15,5 +15,20 @@
     "grid_deg": 0.1,
     "delay_hours": 72
   },
+  "grid_emission_factor": {
+    "kg_co2_per_kwh": 0.6187,
+    "gas": "CO2",
+    "year": 2024,
+    "grid": "vietnam_national",
+    "issuer": "vn_mae",
+    "document": "11232/BNNMT-BĐKH",
+    "issued": "2026-09-30",
+    "url": "https://luatvietnam.vn/dien-luc/cong-van-11232-bnnmt-bdkh-2026-cong-bo-ket-qua-tinh-toan-he-so-phat-thai-luoi-dien-viet-nam-451912-d6.html"
+  },
+  "monitoring": {
+    "station_w": 4.0,
+    "server_share_w": 5.0,
+    "_note": "Assumed average draw until stations report their own power: one connected station (small computer, microphone, 4G modem) and the server's share per monitored project. Counted for every station over the whole period, so the net saving is never overstated."
+  },
   "ruleset": "da-nang-0.1"
 }

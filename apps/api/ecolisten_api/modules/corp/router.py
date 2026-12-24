@@ -28,6 +28,7 @@ from ..decisions.service import evaluate
 from ..identity.service import check_project, person_orgs, require_person, visible_projects
 from ..reports.router import report_out
 from ..sites.router import OPEN_REPORT, document_out, project_brief
+from .impact import impact
 
 router = APIRouter(prefix="/api/corp", tags=["corp"])
 
@@ -331,6 +332,14 @@ def commitments(
         )
     ]
     return {"commitments": cs, "documents": ds}
+
+
+@router.get("/{org}/{region}/{project}/impact")
+def net_zero_impact(
+    org: str, region: str, project: str, db: Session = Depends(get_db), person: Person = Depends(corp_person)
+):
+    """P0-65: approved actions, energy saved net of EcoListen's own power, and CO2 at each region's factor."""
+    return impact(db, scoped(db, person, org, region, project))
 
 
 @router.get("/{org}/{region}/{project}/team")
