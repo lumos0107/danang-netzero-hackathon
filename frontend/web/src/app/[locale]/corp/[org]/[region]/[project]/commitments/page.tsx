@@ -38,7 +38,7 @@ export default function CommitmentsPage() {
   return (
     <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} badges={<SampleBadge />} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label={t("stats.active")} value={cs.length} hint={t("stats.inProjects", { n: new Set(cs.map((c) => c.project_id)).size })} />
         <Stat label={t("stats.onTrack")} value={onTrack.length} tone="green" hint={t("stats.onTrackHint")} />
         <Stat label={t("stats.month")} value={thisMonth.length} tone={thisMonth.length ? "amber" : "ink"} hint={names(thisMonth) || "—"} />

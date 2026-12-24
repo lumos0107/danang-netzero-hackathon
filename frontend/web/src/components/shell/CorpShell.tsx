@@ -13,10 +13,12 @@ import {
   Leaf,
   Map as MapIcon,
   MapPin,
+  Menu,
   MessageSquareWarning,
   Scale,
   Search,
   Users,
+  X,
   Zap,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -54,7 +56,7 @@ export function useScopes() {
   return useApi<Scope>("/api/corp/scopes");
 }
 
-function Switcher() {
+function Switcher({ className }: { className?: string }) {
   const t = useTranslations("switcher");
   const role = useCode("orgRole");
   const { org, region, project, base } = useCorpParams();
@@ -97,7 +99,7 @@ function Switcher() {
     <button
       onClick={() => setOpen((v) => !v)}
       aria-expanded={open}
-      className="flex min-w-[118px] items-center gap-3 rounded-control border border-line-strong bg-surface px-3 py-1.5 text-left hover:border-brand"
+      className="clay-btn flex min-w-[118px] shrink-0 items-center gap-3 rounded-control border border-white/80 bg-surface px-3 py-1.5 text-left transition hover:border-brand"
     >
       <span className="min-w-0 flex-1">
         <span className="block text-caption text-ink-3">{label}</span>
@@ -108,14 +110,18 @@ function Switcher() {
   );
 
   return (
-    <div ref={ref} className="relative flex items-center gap-2">
-      {trigger(t("company"), o?.name ?? "…")}
-      <ChevronRight className="size-4 text-ink-3" aria-hidden />
-      {trigger(t("region"), regionName(region))}
-      <ChevronRight className="size-4 text-ink-3" aria-hidden />
-      {trigger(t("project"), project === "all" ? t("allProjects") : (proj?.name ?? project))}
+    <div ref={ref} className={cx("relative min-w-0", className)}>
+      {/* P0-63: the three buttons scroll inside their own row on a small screen; the drop-down
+          sits outside this scroll box so it is not clipped */}
+      <div className="-my-1 flex items-center gap-2 overflow-x-auto px-0.5 py-1 [scrollbar-width:none]">
+        {trigger(t("company"), o?.name ?? "…")}
+        <ChevronRight className="size-4 shrink-0 text-ink-3" aria-hidden />
+        {trigger(t("region"), regionName(region))}
+        <ChevronRight className="size-4 shrink-0 text-ink-3" aria-hidden />
+        {trigger(t("project"), project === "all" ? t("allProjects") : (proj?.name ?? project))}
+      </div>
       {open && data ? (
-        <div className="absolute top-full left-0 z-40 mt-2 w-[min(860px,calc(100vw-300px))] rounded-card border border-line bg-surface p-5 shadow-float">
+        <div className="glass absolute top-full right-0 left-0 z-40 mt-2 max-h-[75vh] overflow-y-auto rounded-card border p-4 [--glass-alpha:0.9] sm:p-5 lg:right-auto lg:w-[min(860px,calc(100vw-300px))]">
           <label className="relative block">
             <span className="sr-only">{t("search")}</span>
             <input
@@ -127,7 +133,7 @@ function Switcher() {
             />
             <Search className="absolute top-3 right-3 size-4 text-ink-3" aria-hidden />
           </label>
-          <div className="mt-4 grid grid-cols-[1fr_0.8fr_1.4fr] gap-4">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_0.8fr_1.4fr]">
             <div>
               <p className="mb-2 px-3 text-caption font-semibold text-ink-2">{t("company")}</p>
               {data.organisations
@@ -213,7 +219,7 @@ function Option({
       aria-pressed={selected}
       className={cx(
         "mb-1 flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-left",
-        selected ? "bg-brand-faint" : "hover:bg-moss/60",
+        selected ? "bg-brand-faint shadow-chip" : "hover:bg-white/70",
       )}
     >
       <span className="text-ink-2">{icon}</span>
@@ -233,10 +239,11 @@ export function CorpShell({ children }: { children: ReactNode }) {
   const { base } = useCorpParams();
   const pathname = usePathname();
   const { error } = useScopes();
+  const [open, setOpen] = useState(false);
   const active = (seg: string) => (seg === "" ? pathname === base : pathname.startsWith(base + seg));
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-line bg-surface px-4 py-5 md:flex">
+      <aside className="glass sticky top-3 m-3 mr-0 hidden h-[calc(100vh-1.5rem)] w-[248px] shrink-0 flex-col rounded-[26px] border px-4 py-5 lg:flex">
         <Link href="/" className="mb-6 px-2" aria-label="EcoListen">
           <Logo />
         </Link>
@@ -248,7 +255,7 @@ export function CorpShell({ children }: { children: ReactNode }) {
               aria-current={active(seg) ? "page" : undefined}
               className={cx(
                 "flex items-center gap-3 rounded-control px-3.5 py-3 text-body font-semibold",
-                active(seg) ? "bg-brand-soft text-brand" : "text-ink-2 hover:bg-moss/60 hover:text-ink",
+                active(seg) ? "bg-brand-soft text-brand shadow-chip" : "text-ink-2 hover:bg-white/70 hover:text-ink",
               )}
             >
               <Icon className="size-5" aria-hidden />
@@ -261,17 +268,51 @@ export function CorpShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-[76px] items-center gap-4 border-b border-line bg-surface/95 px-6 backdrop-blur">
-          <Switcher />
-          <div className="ml-auto flex items-center gap-3">
+        {/* P0-63: below lg the side bar gives way to a menu button; below xl the switcher takes its own row */}
+        <header className="glass sticky top-3 z-30 mx-3 mt-3 flex min-h-[72px] flex-wrap items-center gap-x-3 gap-y-2 rounded-[22px] border px-4 py-3 sm:px-5 lg:gap-x-4">
+          <button
+            className="clay-btn inline-flex size-10 shrink-0 items-center justify-center rounded-control border border-white/80 bg-surface transition lg:hidden"
+            aria-label={tc("menu")}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+          <Link href="/" aria-label="EcoListen" className="hidden sm:block lg:hidden">
+            <Logo />
+          </Link>
+          <Switcher className="order-last basis-full xl:order-none xl:basis-0 xl:flex-1" />
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <SampleBadge />
             <Suspense>
               <LangSwitch />
             </Suspense>
-            <Bell className="size-5 text-ink-2" aria-hidden />
+            <Bell className="hidden size-5 text-ink-2 sm:block" aria-hidden />
           </div>
+          {open ? (
+            <nav aria-label={tc("mainNav")} className="order-last grid max-h-[70vh] basis-full gap-1 overflow-y-auto border-t border-white/70 pt-3 lg:hidden">
+              {CORP_NAV.map(({ seg, key, icon: Icon }) => (
+                <Link
+                  key={key}
+                  href={base + seg}
+                  onClick={() => setOpen(false)}
+                  aria-current={active(seg) ? "page" : undefined}
+                  className={cx(
+                    "flex items-center gap-3 rounded-control px-3 py-2.5 font-semibold",
+                    active(seg) ? "bg-brand-soft text-brand shadow-chip" : "text-ink-2 hover:bg-white/70 hover:text-ink",
+                  )}
+                >
+                  <Icon className="size-5" aria-hidden />
+                  {t(key)}
+                </Link>
+              ))}
+              <div className="mt-2">
+                <PersonaCard />
+              </div>
+            </nav>
+          ) : null}
         </header>
-        <main className="min-w-0 flex-1 px-6 py-7 xl:px-7">
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-7 xl:px-7">
           {error ? (
             <ErrorBox code={error.code} />
           ) : (

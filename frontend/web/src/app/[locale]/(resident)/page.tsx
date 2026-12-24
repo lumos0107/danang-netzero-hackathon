@@ -95,7 +95,7 @@ export default function ResidentMapPage() {
 
   return (
     <div className="grid flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
-      <aside className="flex flex-col gap-4 border-r border-line bg-surface p-6 lg:max-h-[calc(100vh-72px)] lg:overflow-y-auto">
+      <aside className="glass flex flex-col gap-4 border-r p-6 lg:max-h-[calc(100vh-72px)] lg:overflow-y-auto">
         <div>
           <h1 className="text-h1 font-bold">{t("title")}</h1>
           <p className="mt-2 text-body text-ink-3">{t("subtitle")}</p>
@@ -152,8 +152,8 @@ export default function ResidentMapPage() {
                 onClick={() => setSelected(p.id)}
                 aria-pressed={selected === p.id}
                 className={cx(
-                  "flex w-full items-center gap-3 rounded-card border px-4 py-3 text-left transition-colors",
-                  selected === p.id ? "border-brand bg-brand-faint" : "border-line bg-surface hover:border-line-strong",
+                  "flex w-full items-center gap-3 rounded-card border px-4 py-3 text-left transition",
+                  selected === p.id ? "clay-in border-brand bg-brand-faint" : "clay border-white/80 hover:-translate-y-0.5",
                 )}
               >
                 <KindDot kind={p.kind} precision={p.location_precision} />
@@ -211,7 +211,7 @@ function Chip({
       aria-pressed={on}
       className={cx(
         "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-small font-semibold transition-colors",
-        on ? "bg-brand text-white" : "border border-line-strong bg-surface text-ink-2",
+        on ? "clay-btn bg-brand text-white" : "clay-btn border border-white/80 bg-surface text-ink-2",
       )}
     >
       {icon}
@@ -241,7 +241,7 @@ function ProjectCard({
   const tree = cs.length ? Math.max(...cs.map((c) => c.tree_cover_pct)) : null;
   const days = fmt.daysLeft(p.comments_close);
   return (
-    <div className="absolute top-4 right-4 left-4 z-10 max-h-[calc(100%-2rem)] overflow-y-auto rounded-card border border-line bg-surface p-5 shadow-float sm:left-auto sm:w-[340px]">
+    <div className="glass absolute top-4 right-4 left-4 z-10 max-h-[calc(100%-2rem)] overflow-y-auto rounded-card border p-5 [--glass-alpha:0.84] sm:left-auto sm:w-[340px]">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap gap-1.5">
           <StageBadge stage={p.stage} />
@@ -287,7 +287,7 @@ function Legend({ pending, baseMap }: { pending: number; baseMap: BaseMap }) {
   const t = useTranslations("residentMap.legend");
   const kind = useCode("kind");
   return (
-    <div className="absolute right-4 bottom-4 left-4 z-10 max-w-[560px] rounded-card sm:right-auto border border-line bg-surface/95 px-4 py-3 shadow-card">
+    <div className="glass absolute right-4 bottom-4 left-4 z-10 max-w-[560px] rounded-card border px-4 py-3 sm:right-auto">
       <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-2">
         {["hydropower", "wind", "solar", "report"].map((k) => (
           <li key={k} className="flex items-center gap-1.5">

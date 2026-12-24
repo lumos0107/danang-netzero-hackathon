@@ -139,7 +139,7 @@ export function LangSwitch({ dark }: { dark?: boolean }) {
     <div
       role="group"
       aria-label={t("language")}
-      className={cx("inline-flex rounded-full p-1", dark ? "bg-white/10" : "bg-moss")}
+      className={cx("inline-flex rounded-full p-1", dark ? "bg-white/10" : "clay-in bg-moss")}
     >
       {routing.locales.map((l) => (
         <button
@@ -165,7 +165,7 @@ export function LangSwitch({ dark }: { dark?: boolean }) {
 export function Logo({ light }: { light?: boolean }) {
   return (
     <span className="inline-flex items-center gap-3">
-      <span className="inline-flex size-[38px] items-center justify-center rounded-[10px] bg-white ring-1 ring-line">
+      <span className="inline-flex size-[38px] items-center justify-center rounded-[12px] bg-white shadow-card">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/ecolisten-mark.svg")} alt="" width={28} height={28} className="size-7" />
       </span>

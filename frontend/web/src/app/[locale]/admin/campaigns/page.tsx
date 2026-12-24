@@ -71,7 +71,7 @@ export default function CampaignsPage() {
               <p className="text-caption text-ink-3">{t("tasksDone")}</p>
             </div>
           </section>
-          <div className="grid gap-5 xl:grid-cols-[1fr_380px]">
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_380px]">
             <Card title={t("tasks")}>
               <ol className="flex flex-col gap-2.5">
                 {c.tasks.map((x, i) => (

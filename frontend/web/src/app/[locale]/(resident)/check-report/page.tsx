@@ -103,7 +103,7 @@ function CheckReport() {
         ) : null}
       </form>
       {isLookupCode(code) ? (
-        <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_380px]">
           <ReportDetail key={code} code={code} />
         </div>
       ) : null}

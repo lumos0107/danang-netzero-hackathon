@@ -52,7 +52,7 @@ export default function SensitivityPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_360px]">
         <div className="relative min-h-[560px] overflow-hidden rounded-card border border-line shadow-card">
           {dn ? (
             <MapView
@@ -89,7 +89,7 @@ export default function SensitivityPage() {
               }
             />
           ) : null}
-          <div className="absolute bottom-4 left-4 z-10 rounded-card bg-surface/95 p-4 text-small shadow-float">
+          <div className="absolute bottom-4 left-4 z-10 glass rounded-card border p-4 text-small">
             <p className="font-semibold text-ink">{t("legend")}</p>
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               {(["high", "medium", "low"] as const).map((l) => (

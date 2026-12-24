@@ -26,7 +26,7 @@ export function Badge({ tone = "gray", children, className }: { tone?: Tone; chi
   return (
     <span
       className={cx(
-        "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-caption font-semibold whitespace-nowrap",
+        "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-caption font-semibold whitespace-nowrap shadow-chip",
         TONES[tone],
         className,
       )}
@@ -58,16 +58,16 @@ export function SimulatedBadge({ className }: { className?: string }) {
 
 type BtnVariant = "primary" | "secondary" | "soft" | "danger" | "ghost";
 const BTN: Record<BtnVariant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-dark disabled:bg-line-strong",
-  secondary: "border border-line-strong bg-surface text-ink hover:bg-brand-faint disabled:text-ink-3",
-  soft: "bg-brand-soft text-brand hover:bg-leaf/60 disabled:text-ink-3",
-  danger: "border border-red bg-surface text-red-ink hover:bg-red-soft disabled:text-ink-3",
+  primary: "clay-btn bg-brand text-white hover:bg-brand-deep disabled:bg-line-strong",
+  secondary: "clay-btn border border-white/80 bg-surface text-ink hover:bg-brand-faint disabled:text-ink-3",
+  soft: "clay-btn bg-brand-soft text-brand hover:bg-leaf/60 disabled:text-ink-3",
+  danger: "clay-btn border border-red/50 bg-surface text-red-ink hover:bg-red-soft disabled:text-ink-3",
   ghost: "text-ink-2 hover:bg-moss",
 };
 
 export function buttonClass(variant: BtnVariant = "primary", size: "md" | "sm" | "lg" = "md") {
   return cx(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold transition-colors disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold transition disabled:cursor-not-allowed",
     size === "sm" ? "h-8 px-3 text-small" : size === "lg" ? "h-12 px-5 text-body" : "h-11 px-4 text-body",
     BTN[variant],
   );
@@ -125,9 +125,9 @@ export function Card({
   pad?: boolean;
 }) {
   return (
-    <section className={cx("rounded-card border border-line bg-surface shadow-card", pad && "p-5", className)}>
+    <section className={cx("clay rounded-card border border-white/80", pad && "p-5", className)}>
       {(title || action) && (
-        <header className={cx("mb-3 flex items-start justify-between gap-3", !pad && "px-5 pt-5")}>
+        <header className={cx("mb-3 flex flex-wrap items-start justify-between gap-3", !pad && "px-5 pt-5")}>
           <div className="min-w-0">
             {title ? <h2 className="text-h2 font-bold text-ink">{title}</h2> : null}
             {subtitle ? <p className="mt-0.5 text-small text-ink-3">{subtitle}</p> : null}
@@ -153,7 +153,7 @@ export function Stat({
 }) {
   const color = { ink: "text-ink", red: "text-red-ink", amber: "text-amber-ink", green: "text-brand" }[tone];
   return (
-    <div className="rounded-card border border-line bg-surface p-5 shadow-card">
+    <div className="clay rounded-card border border-white/80 p-5">
       <p className="text-small text-ink-2">{label}</p>
       <p className={cx("mt-1 text-display font-bold", color)}>{value}</p>
       {hint ? <p className="mt-1 text-caption text-ink-3">{hint}</p> : null}
@@ -199,7 +199,7 @@ export function KV({ label, value, last }: { label: ReactNode; value: ReactNode;
 export function Progress({ value, tone = "green" }: { value: number; tone?: "green" | "amber" | "red" }) {
   const color = { green: "bg-brand", amber: "bg-amber", red: "bg-red" }[tone];
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-moss" role="progressbar" aria-valuenow={value}>
+    <div className="clay-in h-2 w-full overflow-hidden rounded-full bg-moss" role="progressbar" aria-valuenow={value}>
       <div className={cx("h-full rounded-full", color)} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
     </div>
   );
@@ -209,7 +209,7 @@ export function Avatar({ initials, dark }: { initials: string; dark?: boolean })
   return (
     <span
       className={cx(
-        "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-caption font-bold",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-caption font-bold shadow-chip",
         dark ? "bg-brand-soft text-brand-dark" : "bg-brand-soft text-brand",
       )}
     >
@@ -236,7 +236,7 @@ export function Notice({
     green: "bg-brand-soft text-brand",
   }[tone];
   return (
-    <div className={cx("flex items-start gap-2.5 rounded-control px-4 py-3 text-small", cls, className)}>
+    <div className={cx("flex items-start gap-2.5 rounded-control px-4 py-3 text-small shadow-chip", cls, className)}>
       <span className="mt-0.5 shrink-0">
         {icon ?? (tone === "blue" ? <Info className="size-4" /> : <AlertTriangle className="size-4" />)}
       </span>
@@ -258,7 +258,7 @@ export function ErrorBox({ code, onRetry }: { code?: string; onRetry?: () => voi
   const t = useTranslations("errors");
   const key = code && t.has(code) ? code : "generic";
   return (
-    <div className="rounded-card border border-red/40 bg-red-soft p-4 text-small text-red-ink" role="alert">
+    <div className="rounded-card border border-red/40 bg-red-soft p-4 text-small text-red-ink shadow-chip" role="alert">
       <p className="font-semibold">{t(key)}</p>
       {onRetry ? (
         <button className="mt-2 underline" onClick={onRetry}>
@@ -270,7 +270,7 @@ export function ErrorBox({ code, onRetry }: { code?: string; onRetry?: () => voi
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-control bg-brand-faint px-4 py-6 text-center text-small text-ink-3">{children}</p>;
+  return <p className="clay-in rounded-control bg-brand-faint px-4 py-6 text-center text-small text-ink-3">{children}</p>;
 }
 
 export function Segmented<T extends string>({
@@ -285,7 +285,7 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   return (
-    <div role="tablist" aria-label={label} className="inline-flex rounded-full bg-moss p-1">
+    <div role="tablist" aria-label={label} className="clay-in inline-flex rounded-full bg-moss p-1">
       {options.map((o) => (
         <button
           key={o.value}
@@ -338,4 +338,4 @@ export function Field({ label, hint, children }: { label: ReactNode; hint?: Reac
 }
 
 export const inputClass =
-  "w-full rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-body text-ink placeholder:text-ink-3 focus:border-brand focus:outline-none";
+  "clay-in w-full rounded-control border border-line bg-cream px-3.5 py-2.5 text-body text-ink placeholder:text-ink-3 focus:border-brand focus:bg-surface focus:outline-none";

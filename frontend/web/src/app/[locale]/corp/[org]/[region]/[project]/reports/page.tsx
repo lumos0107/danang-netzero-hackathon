@@ -90,7 +90,7 @@ export default function CorpReportsPage() {
       />
       {list.length === 0 ? <Card>{t("none")}</Card> : null}
       {r ? (
-        <div className="grid gap-5 xl:grid-cols-[320px_1fr_300px]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[320px_1fr_300px]">
           <ul className="flex flex-col gap-3">
             {list.map((x) => {
               const left = fmt.daysLeft(x.reply_due);

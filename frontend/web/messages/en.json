@@ -1664,198 +1664,275 @@
     "privacy": "Personal details are never copied to the public log."
   },
   "landing": {
-    "eyebrow": "Da Nang, Viet Nam · Jeju, Korea",
+    "eyebrow": "Da Nang · Jeju",
     "nav": {
       "features": "Features",
-      "process": "Process",
+      "species": "Rare species",
       "compare": "Before and after",
       "roadmap": "Roadmap",
+      "team": "Team",
       "data": "Data"
     },
     "hero": {
-      "title": "Listen to the forest <hl>before building</hl>, and keep listening after.",
-      "lead": "EcoListen links residents, corps and rangers around energy projects in forests. A public map shows every plant and commune, recorders flag gunshots and gibbon calls, and a person confirms every alert before anyone acts on it.",
+      "title": "Listen to the forest <hl>before you build</hl>, and after.",
+      "lead": "Recorders listen in the forest. Neighbours see the same map, and a person checks every alert.",
       "map": "Open the map",
       "report": "Report an issue",
-      "signIn": "Sign in: companies and staff",
+      "signIn": "Company and staff sign-in",
       "mini": {
         "title": "Live map · Da Nang",
-        "meta": "{n} plants and candidate sites on the public map",
-        "open": "Open the full map"
-      }
+        "meta": "{n} plants and candidate sites",
+        "open": "Full map"
+      },
+      "switchOff": "saved by one switch-off",
+      "count": "How we count it"
     },
     "features": {
       "title": "What EcoListen does",
       "items": {
         "map": {
-          "title": "A public map of plants and forests",
-          "text": "Every plant and candidate site with its stage, tree cover by commune and reserves. Each pin says how exact its location is."
+          "title": "A public map",
+          "text": "Every plant, site and reserve in one place."
         },
         "report": {
-          "title": "Safe reporting, no account",
-          "text": "Residents describe what they saw or heard and pin the place. They follow it with a code; only moderators see who they are."
+          "title": "Report safely, no account",
+          "text": "Pin the place, track it by code. Only moderators know who you are."
         },
         "listen": {
-          "title": "Recorders that listen",
-          "text": "Recorders flag gunshots and gibbon calls in Da Nang and dolphins near wind-farm piling in Jeju. Until the models arrive, the demo uses a loudness threshold and says so."
+          "title": "Recorders in the forest",
+          "text": "Gunshots and gibbons in Da Nang, dolphins off Jeju."
         },
         "confirm": {
           "title": "A person confirms every alert",
-          "text": "Seven steps from sound to a locked log. The moderator plays the clip, a ranger checks the place, and each step is written to a hash-chained log."
+          "text": "A moderator listens, a ranger visits. The log is locked."
         },
         "decide": {
-          "title": "Decision support, not AI decisions",
-          "text": "Each candidate site gets avoid first, survey more or may proceed, with a public formula, the range when weights change and the data still missing. The officer decides."
+          "title": "Support, not an AI verdict",
+          "text": "Sites are ranked avoid, survey more or proceed. An officer decides."
         },
         "protect": {
           "title": "Rare species stay hidden",
-          "text": "Confirmed species appear only on a 10 km grid, 72 hours later. Recorder locations are never public, so a conservation map cannot become a poaching map."
+          "text": "Shown on a 10 km grid after 72 hours. Recorders stay secret."
         }
       }
     },
-    "process": {
-      "title": "How EcoListen is built, before and after launch",
-      "lead": "Before launch, the team turns public data into a map, models and a site ranking. After launch, recorders go into the forest and every sound goes through people.",
-      "before": {
-        "title": "Before the product",
-        "status": "Done · measured",
-        "source": "Measured on the team's data and public test sets, 23–24 December 2026. Nothing has been tested in the forest yet.",
-        "items": {
-          "data": {
-            "title": "Gather the data",
-            "text": "Plan 417 candidates, plants in operation and under construction, tree cover and commune boundaries, joined by commune code.",
-            "metric": "13 candidates · 211 MW · median tree cover 92% in their communes"
-          },
-          "models": {
-            "title": "Train and measure the models",
-            "text": "ResNet18 on spectrograms for gunshots and gibbon calls. Counting bird species from sound reaches only R² 0.11, so EcoListen never shows a biodiversity score.",
-            "metric": "Gunshot F1 0.947 · gibbon F1 0.906 (52 clips) · F1 0.590 at 4× forest noise"
-          },
-          "rank": {
-            "title": "Rank the candidate sites",
-            "text": "Tree cover, reserves and hydropower already in the commune, tried over 20,000 weight sets. The ranking says where to place recorders first.",
-            "metric": "7 avoid first · 6 survey more · 0 may proceed without a sound survey"
-          },
-          "demo": {
-            "title": "Build the demo",
-            "text": "Three sites in Vietnamese, English and Korean. A phone plays a sound, a laptop records it, and the event runs through the seven steps live.",
-            "metric": "One laptop, Docker Compose · loudness threshold F1 0.43 until the models arrive"
-          }
+    "species": {
+      "title": "They were here first",
+      "lead": "We pick out calls and gunshots, and never give a biodiversity score.",
+      "f1": "F1 score",
+      "recall": "Recall",
+      "status": "IUCN status",
+      "modelLine": "ResNet18, measured offline. Not running in the app yet.",
+      "listen": "Hear the recording",
+      "view": {
+        "model": "3D",
+        "spectrogram": "Song",
+        "photo": "Photo"
+      },
+      "drag": "Drag to turn",
+      "illustration": "3D illustration, not a scan.",
+      "iucn": {
+        "CR": "Critically Endangered",
+        "EN": "Endangered",
+        "NT": "Near Threatened",
+        "endemic": "Endemic to Vietnam"
+      },
+      "items": {
+        "gibbon": {
+          "name": "Northern yellow-cheeked gibbon",
+          "where": "Đakrông Nature Reserve, Quảng Trị",
+          "caption": "Real song, Đakrông 2021",
+          "note": "Only 52 training clips. Read with care."
+        },
+        "dolphin": {
+          "name": "Indo-Pacific bottlenose dolphin",
+          "where": "Jeju coast, Korea",
+          "caption": "Photo: Port River, Australia",
+          "note": "Tested on Adriatic recordings, not Jeju yet."
+        },
+        "saola": {
+          "name": "Saola"
+        },
+        "rabbit": {
+          "name": "Annamite striped rabbit"
+        },
+        "muntjac": {
+          "name": "Large-antlered muntjac"
+        },
+        "partridge": {
+          "name": "Annamese partridge"
         }
       },
-      "after": {
-        "title": "After the product",
-        "status": "Planned · pilot",
-        "source": "Pilot plan from the architecture document. It starts when a partner allows recorders to be installed.",
-        "items": {
-          "place": {
-            "title": "Place the recorders",
-            "text": "About 20 recorders, first in the communes ranked avoid first. Their exact locations are never public; a stolen station cannot read other data."
-          },
-          "listen": {
-            "title": "Listen and filter",
-            "text": "The station runs a model with a high threshold, nearby windows merge into one event, and the server listens again with a second model."
-          },
-          "confirm": {
-            "title": "Confirm and check on site",
-            "text": "The moderator plays the clip and decides. A ranger visits the place; right or wrong, the result returns as training data."
-          },
-          "plan": {
-            "title": "Plan and publish",
-            "text": "Confirmed sounds update each site's recommendation. After a full recording cycle, with breeding and flood-season calendars, officers can answer when to build."
-          }
-        }
+      "more": "Also in Da Nang's forests",
+      "noModel": "No model for its call yet.",
+      "recoloured": "recoloured",
+      "places": {
+        "saola": "Sao La Reserve",
+        "songThanh": "Sông Thanh National Park"
       }
     },
     "compare": {
-      "title": "An energy project, today and with EcoListen",
-      "lead": "The same four stages of a project. What changes is who can see what, and when.",
+      "title": "Same project, more people in the know.",
       "today": "Today",
       "with": "With EcoListen",
       "stages": {
         "plan": {
           "name": "Planning",
-          "before": "Candidate sites are listed by commune. Nobody sees what other companies have already built there.",
-          "after": "One public map shows every plant and candidate with tree cover, reserves and what is already there."
+          "before": "Sites listed by commune, no full picture.",
+          "after": "One map: plants, sites, forest, reserves."
         },
         "survey": {
           "name": "Survey and appraisal",
-          "before": "No sound is recorded in the candidate communes. Appraisal relies on documents, not on what lives there.",
-          "after": "Recorders listen at the most sensitive sites for at least one season. No site may proceed without that survey."
+          "before": "Appraisal on paper. No one has recorded there.",
+          "after": "Recorders listen a full season before a site moves on."
         },
         "build": {
           "name": "Construction",
-          "before": "Residents who hear blasting at night have nowhere safe to report it, and may depend on the company for work.",
-          "after": "Residents report without an account and pin the place; the company must answer by a deadline. In Jeju, piling pauses when dolphins are heard."
+          "before": "Blasting at night, nowhere safe to report.",
+          "after": "No-account reports get answered on time. Jeju piling stops for dolphins."
         },
         "operate": {
           "name": "Operation",
-          "before": "Gunshots are found late, if at all. Rare species locations are either unknown or leak to poachers.",
-          "after": "Recorders keep listening, a person confirms each alert, a ranger checks the place, and the result is logged for everyone to audit."
+          "before": "Gunshots found late, or never.",
+          "after": "Recorders keep listening; anyone can read what rangers find."
         }
       }
     },
     "roadmap": {
-      "title": "Roadmap",
-      "lead": "Each phase adds parts only when a clear sign appears, not before.",
+      "title": "One step at a time",
+      "lead": "Each step waits for a reason.",
       "now": "Now",
       "next": "Next when",
       "phases": {
         "p0": {
           "name": "0 · Demo",
-          "scope": "25–29 December 2026: one laptop, the data already available, the judges as users.",
-          "sign": "A partner allows recorders to be installed."
+          "scope": "25–29 Dec 2026, one laptop, judges as users.",
+          "sign": "A partner lets us install recorders."
         },
         "p1": {
           "name": "1 · Pilot",
-          "scope": "Trà Tập and Nam Trà My: about 20 recorders and 1,000 people online at once.",
-          "sign": "API CPU above 60%, or a backlog longer than 5 minutes."
+          "scope": "Trà Tập and Nam Trà My: 20 recorders, 1,000 users.",
+          "sign": "CPU over 60%, or a 5-minute queue."
         },
         "p2": {
           "name": "2 · Two regions",
-          "scope": "Da Nang and Jeju: 1 million accounts and several hundred recorders, data kept in each country.",
-          "sign": "A major media event, or another country joins."
+          "scope": "1 million accounts, data kept in each country.",
+          "sign": "Big press, or a new country."
         },
         "p3": {
           "name": "3 · Traffic surge",
-          "scope": "1 million people at once: the public map is served as static files from a CDN.",
-          "sign": "Load-tested with k6 before relying on it."
+          "scope": "1 million at once, map served from a CDN.",
+          "sign": "Load-tested with k6 first."
         }
       }
     },
     "status": {
-      "title": "What runs today, and what is still design",
-      "runs": "Runs in the demo",
-      "design": "Still design",
+      "eyebrow": "Status",
+      "title": "Working today, and still to build",
+      "runs": "Works now",
+      "design": "Not yet",
       "runsItems": {
-        "a": "Map of 42 plants and candidates, with how exact each location is",
-        "b": "Seven-step event flow from the laptop microphone, with playback",
-        "c": "Reports with a pinned place, followed by code",
-        "d": "Site ranking with its range and missing data"
+        "a": "Map of 42 sites",
+        "b": "7-step alert flow from a laptop mic",
+        "c": "Reports tracked by code"
       },
       "designItems": {
-        "a": "Recorders in the forest and their power and network",
-        "b": "The ONNX models (the files are not delivered yet)",
-        "c": "Real sign-in, scaling and the Vietmap base map",
-        "d": "When to build: needs one recording cycle and expert calendars"
+        "a": "Recorders in the forest",
+        "b": "ONNX models (files not in yet)",
+        "c": "Real sign-in and Vietmap"
       }
     },
     "data": {
-      "title": "Data, licences and standards",
-      "lead": "Invented companies, people and incidents are labelled sample data; alerts that did not come from forest audio are labelled simulated.",
-      "sources": "Sources",
-      "standards": "Standards"
+      "title": "Where the data comes from",
+      "lead": "Open sources, each with its licence.",
+      "sources": "Sources"
+    },
+    "team": {
+      "title": "Four people, two cities",
+      "lead": "Team #4 “Xin Chào 안녕”: two in Da Nang, two in Jeju.",
+      "roles": {
+        "web": "Research, data, web & slides",
+        "ai": "Data processing & AI modeling"
+      },
+      "majors": {
+        "se": "Software Engineering",
+        "ce": "Computer Engineering",
+        "edu": "Computer Education"
+      },
+      "orgsTitle": "Universities and programme",
+      "orgs": {
+        "vku": "Vietnam–Korea University of Information and Communication Technology, The University of Da Nang",
+        "jnu": "Jeju National University",
+        "colab": "JNU–VKU CoLab",
+        "hackathon": "Global Net-Zero Labs hackathon"
+      }
     },
     "run": {
-      "title": "Run it on one laptop",
-      "lead": "Docker runs inside WSL. The map works without a Vietmap key and falls back to an offline map without internet.",
-      "comment": "# first run: load the sample data"
+      "eyebrow": "Try it yourself",
+      "title": "Open for anyone to run",
+      "lead": "Docker in WSL. Works offline, no Vietmap key needed.",
+      "comment": "# first run: sample data"
     },
-    "footer": "EcoListen · a team project for energy projects in forests · demo with sample data"
+    "footer": {
+      "tagline": "Student project, Da Nang and Jeju.",
+      "product": "The app",
+      "page": "On this page",
+      "project": "Project",
+      "code": "Source code",
+      "demo": "Live demo",
+      "rights": "© 2026 Team #4 “Xin Chào 안녕” · JNU–VKU CoLab",
+      "honest": "Demo. Made-up names are marked Sample data; alerts without real forest audio, Simulated. The detector is a loudness threshold."
+    }
   },
   "demo": {
     "banner": "Online demo: a read-only snapshot of the sample data taken on {date, date, long}. Confirming an alert, sending a report or listening with the microphone needs the full app in Docker; recordings are not published here.",
     "bannerNoDate": "Online demo: a read-only snapshot of the sample data. Confirming an alert, sending a report or listening with the microphone needs the full app in Docker; recordings are not published here.",
     "run": "Run the full app ↗"
+  },
+  "netzero": {
+    "about": "About EcoListen",
+    "eyebrow": "Net zero",
+    "title": "Every kilowatt-hour has a source.",
+    "lead": "Measured, estimated or made up: each number says which.",
+    "evidence": {
+      "eyebrow": "1 · Listen",
+      "title": "Fewer false alarms for rangers to chase.",
+      "lead": "Controlled test: {n} clips, {g} gunshots. Measured offline.",
+      "threshold": "Loudness threshold, in the app today",
+      "model": "ResNet18 model, not running in the app yet",
+      "alerts": "Alerts to review",
+      "false": "False alarms",
+      "found": "Gunshots found, of {g}",
+      "fewer": "{pct} fewer",
+      "table": "Numbers as a table",
+      "dataset": "Dataset on Zenodo"
+    },
+    "calc": {
+      "eyebrow": "2 · Act",
+      "title": "Switch off what nobody needs right now.",
+      "lead": "Pick a machine and a habit. The numbers follow.",
+      "machine": "Machine",
+      "times": "Times a month: {n}",
+      "minutes": "Minutes off each time: {n}",
+      "grid": "Grid",
+      "saved": "Saved",
+      "own": "One recorder, all month",
+      "net": "Net",
+      "co2": "CO₂ avoided",
+      "negative": "Below zero: the recorder used more than it saved.",
+      "note": "Machine power from the sample log. Grid factors as published."
+    },
+    "event": {
+      "eyebrow": "3 · Measure",
+      "title": "One switch-off, start to finish.",
+      "listen": "{time}: recorder {station} hears a loud machine in quiet hours.",
+      "identify": "The operation log names it: {machine}. Gibbons call at this hour.",
+      "recommend": "{name} approves switching it off {n} minutes later.",
+      "measure": "Meter: {before} → {after} over {n} min. {name} confirms the conflict resolved.",
+      "result": "{kwh} saved, about {co2} CO₂",
+      "open": "See the full log after sign-in"
+    },
+    "score": "The detector never gives a biodiversity score. A person confirms each alert.",
+    "sources": "Sources"
   }
 }

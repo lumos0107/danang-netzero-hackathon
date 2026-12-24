@@ -85,7 +85,7 @@ export default function OperationsPage() {
           </ButtonLink>
         }
       />
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
           label={t("alerts")}
           value={data.alerts_to_check}
@@ -100,7 +100,7 @@ export default function OperationsPage() {
           hint={data.offline.length ? t("offline", { ids: data.offline.join(", ") }) : t("allOnline")}
         />
       </div>
-      <div className="grid gap-5 xl:grid-cols-[1fr_410px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_410px]">
         <Card
           title={t("queue")}
           subtitle={t("queueHint")}
