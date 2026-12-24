@@ -4,7 +4,7 @@ Next.js 16 app with three sites, each in Vietnamese, English and Korean:
 
 | Site | Route | Who |
 |---|---|---|
-| Landing | `/{locale}/about` | anyone; links to the map, the report form and sign-in |
+| Landing | `/{locale}/about` | anyone; links to the map, the report form and sign-in; reached from “About EcoListen” in the resident header and phone menu |
 | Residents | `/{locale}` (map), `/projects/[id]` (from a map pin), `/report`, `/check-report`, `/documents` | anyone, no account; a report is found only by its lookup code with key (EL-036-K7Q3) |
 | Developer | `/{locale}/corp/{org}/{region}/{project}/…` | sample company personas |
 | Moderator | `/{locale}/admin/…` (incl. `/admin/live`, the microphone demo) | moderator, ranger, admin personas |

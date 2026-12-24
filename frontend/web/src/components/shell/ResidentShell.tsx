@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Info, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, Suspense, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -28,7 +28,7 @@ export function ResidentShell({ children }: { children: ReactNode }) {
                 href={n.href}
                 aria-current={active(n.href) ? "page" : undefined}
                 className={cx(
-                  "rounded-control px-3 py-2 text-body font-semibold transition-colors",
+                  "rounded-control px-3 py-2 text-body font-semibold whitespace-nowrap transition-colors",
                   active(n.href) ? "bg-brand-soft text-brand" : "text-ink-2 hover:bg-moss hover:text-ink",
                 )}
               >
@@ -37,6 +37,18 @@ export function ResidentShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-3">
+            <span className="hidden lg:contents">
+              {/* icon only between lg and xl, where the text would push the tabs onto two lines */}
+              <Link
+                href="/about"
+                aria-label={t("about")}
+                title={t("about")}
+                className="inline-flex items-center rounded-control px-2 py-2 text-small font-semibold text-ink-2 hover:bg-moss hover:text-ink"
+              >
+                <Info className="size-5 xl:hidden" aria-hidden />
+                <span className="hidden xl:inline">{t("about")}</span>
+              </Link>
+            </span>
             <span className="hidden sm:contents">
               <SampleBadge />
             </span>
@@ -75,6 +87,9 @@ export function ResidentShell({ children }: { children: ReactNode }) {
             ))}
             <Link href="/signin" onClick={() => setOpen(false)} className="rounded-control px-3 py-2.5 font-semibold">
               {tc("signIn")}
+            </Link>
+            <Link href="/about" onClick={() => setOpen(false)} className="rounded-control px-3 py-2.5 font-semibold text-ink-2">
+              {t("about")}
             </Link>
           </nav>
         ) : null}
