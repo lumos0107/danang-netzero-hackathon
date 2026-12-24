@@ -156,8 +156,13 @@ come from field recordings are marked *Simulated*. Sign-in uses sample personas.
 
 ### Live demo
 
-The public demo runs on GitHub Pages: <https://thuyduong115.github.io/ecolisten/>. It shows the map,
-the candidate sites and a simulated review in three languages, with sample data.
+The public demo runs on GitHub Pages: <https://thuyduong115.github.io/ecolisten/>. It is this web app,
+built as static pages, with a read-only snapshot of the sample data: every resident, corp and staff page in
+three languages (open **Sign in** and pick a sample persona). There is no API behind it, so actions such as
+confirming an alert or sending a report are refused with a message, the microphone demo does not run and
+recordings are not published. The base map is OpenStreetMap through OpenFreeMap, because the Vietmap key
+stays on the server. To refresh it: seed the API, then `node scripts/snapshot-demo.mjs`,
+`npm run build:pages` and `node scripts/check-pages.mjs` in `frontend/web` (task P0-48).
 
 ### Run the full platform
 

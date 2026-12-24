@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/copy-maplibre-worker.mjs",
     "build": "next build",
+    "build:pages": "node scripts/copy-maplibre-worker.mjs && node scripts/build-pages.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

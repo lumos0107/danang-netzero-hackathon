@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { demoFetch, STATIC_DEMO } from "./demo";
 
 /** Error with the API's machine-readable code (FastAPI `detail`), shown through translations. */
 export class ApiError extends Error {
@@ -12,8 +13,14 @@ export class ApiError extends Error {
   }
 }
 
+/** fetch() for an /api path: the API server, or the snapshot in the static GitHub Pages build (P0-48). */
+export function apiFetch(path: string, init?: RequestInit): Promise<Response> {
+  if (STATIC_DEMO) return demoFetch(path, init);
+  return fetch(path, { credentials: "same-origin", cache: "no-store", ...init });
+}
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, { credentials: "same-origin", cache: "no-store", ...init });
+  const res = await apiFetch(path, init);
   if (!res.ok) {
     let code = `http_${res.status}`;
     try {

@@ -1,0 +1,280 @@
+{
+  "projects": [
+    {
+      "id": "a-vuong-3"
+    },
+    {
+      "id": "a-vuong-4"
+    },
+    {
+      "id": "a-vuong-5"
+    },
+    {
+      "id": "an-diem"
+    },
+    {
+      "id": "an-diem-ii"
+    },
+    {
+      "id": "cha-val"
+    },
+    {
+      "id": "duy-son"
+    },
+    {
+      "id": "khe-dien"
+    },
+    {
+      "id": "nuoc-bieu"
+    },
+    {
+      "id": "nuoc-bieu-1"
+    },
+    {
+      "id": "nuoc-buou"
+    },
+    {
+      "id": "nuoc-che"
+    },
+    {
+      "id": "nuoc-ta"
+    },
+    {
+      "id": "phu-ninh"
+    },
+    {
+      "id": "site-j1"
+    },
+    {
+      "id": "song-bung-3a"
+    },
+    {
+      "id": "song-bung-6"
+    },
+    {
+      "id": "song-cung"
+    },
+    {
+      "id": "song-tranh-1a"
+    },
+    {
+      "id": "song-tranh-1b"
+    },
+    {
+      "id": "song-tranh-1c"
+    },
+    {
+      "id": "song-tranh-1d"
+    },
+    {
+      "id": "song-tranh-5"
+    },
+    {
+      "id": "tam-phuc"
+    },
+    {
+      "id": "tr-hy"
+    },
+    {
+      "id": "tra-bui"
+    },
+    {
+      "id": "tra-leng-2"
+    },
+    {
+      "id": "tra-linh-1"
+    },
+    {
+      "id": "tra-linh-2"
+    },
+    {
+      "id": "tra-linh-3"
+    },
+    {
+      "id": "tra-my"
+    },
+    {
+      "id": "ta-vi"
+    },
+    {
+      "id": "tak-le"
+    },
+    {
+      "id": "za-hung"
+    },
+    {
+      "id": "dak-di-1"
+    },
+    {
+      "id": "dak-di-2"
+    },
+    {
+      "id": "dak-mi-1-1"
+    },
+    {
+      "id": "dak-mi-4c"
+    },
+    {
+      "id": "dak-mi-5"
+    },
+    {
+      "id": "dak-mi-6"
+    },
+    {
+      "id": "dak-sa"
+    },
+    {
+      "id": "dai-dong"
+    },
+    {
+      "id": "dak-pring"
+    }
+  ],
+  "events": [
+    {
+      "code": "AL-0141"
+    },
+    {
+      "code": "AL-0142"
+    },
+    {
+      "code": "AL-0143"
+    },
+    {
+      "code": "AL-0144"
+    },
+    {
+      "code": "AL-0145"
+    },
+    {
+      "code": "AL-0146"
+    }
+  ],
+  "corp": [
+    {
+      "org": "sample-energy",
+      "region": "all",
+      "project": "all"
+    },
+    {
+      "org": "sample-energy",
+      "region": "da-nang",
+      "project": "all"
+    },
+    {
+      "org": "sample-energy",
+      "region": "jeju",
+      "project": "all"
+    },
+    {
+      "org": "sample-energy",
+      "region": "da-nang",
+      "project": "a-vuong-5"
+    },
+    {
+      "org": "sample-energy",
+      "region": "all",
+      "project": "a-vuong-5"
+    },
+    {
+      "org": "sample-energy",
+      "region": "da-nang",
+      "project": "nuoc-bieu-1"
+    },
+    {
+      "org": "sample-energy",
+      "region": "all",
+      "project": "nuoc-bieu-1"
+    },
+    {
+      "org": "sample-energy",
+      "region": "da-nang",
+      "project": "nuoc-buou"
+    },
+    {
+      "org": "sample-energy",
+      "region": "all",
+      "project": "nuoc-buou"
+    },
+    {
+      "org": "sample-energy",
+      "region": "jeju",
+      "project": "site-j1"
+    },
+    {
+      "org": "sample-energy",
+      "region": "all",
+      "project": "site-j1"
+    },
+    {
+      "org": "sample-energy",
+      "region": "da-nang",
+      "project": "song-tranh-5"
+    },
+    {
+      "org": "sample-energy",
+      "region": "all",
+      "project": "song-tranh-5"
+    },
+    {
+      "org": "sample-build",
+      "region": "all",
+      "project": "all"
+    },
+    {
+      "org": "sample-build",
+      "region": "da-nang",
+      "project": "all"
+    },
+    {
+      "org": "sample-build",
+      "region": "da-nang",
+      "project": "a-vuong-5"
+    },
+    {
+      "org": "sample-build",
+      "region": "all",
+      "project": "a-vuong-5"
+    },
+    {
+      "org": "sample-forest",
+      "region": "all",
+      "project": "all"
+    },
+    {
+      "org": "sample-forest",
+      "region": "da-nang",
+      "project": "all"
+    },
+    {
+      "org": "sample-forest",
+      "region": "da-nang",
+      "project": "a-vuong-5"
+    },
+    {
+      "org": "sample-forest",
+      "region": "all",
+      "project": "a-vuong-5"
+    },
+    {
+      "org": "sample-forest",
+      "region": "da-nang",
+      "project": "song-tranh-5"
+    },
+    {
+      "org": "sample-forest",
+      "region": "all",
+      "project": "song-tranh-5"
+    },
+    {
+      "org": "sample-forest",
+      "region": "da-nang",
+      "project": "dak-mi-6"
+    },
+    {
+      "org": "sample-forest",
+      "region": "all",
+      "project": "dak-mi-6"
+    }
+  ]
+}

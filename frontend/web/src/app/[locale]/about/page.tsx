@@ -29,6 +29,7 @@ import { MapView, type Pin } from "@/components/map/MapView";
 import { buttonClass, cx } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { useApi } from "@/lib/api";
+import { asset } from "@/lib/demo";
 import type { MapData } from "@/lib/types";
 
 /**
@@ -293,7 +294,8 @@ function Hero() {
         {/* valley and sound wave, the same art as the GitHub Pages demo */}
         <div
           aria-hidden
-          className="pointer-events-none absolute right-0 bottom-0 aspect-[620/260] w-full max-w-[420px] bg-[url(/valley.svg)] bg-contain bg-right-bottom bg-no-repeat lg:w-[46%] lg:max-w-[580px]"
+          className="pointer-events-none absolute right-0 bottom-0 aspect-[620/260] w-full max-w-[420px] bg-contain bg-right-bottom bg-no-repeat lg:w-[46%] lg:max-w-[580px]"
+          style={{ backgroundImage: `url(${asset("/valley.svg")})` }}
         />
         <div className="relative lg:max-w-[54%]">
           <p className="text-caption font-bold tracking-[0.09em] text-leaf uppercase">{t("eyebrow")}</p>
