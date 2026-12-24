@@ -1664,194 +1664,226 @@
     "privacy": "Thông tin cá nhân không bao giờ được chép sang nhật ký công khai."
   },
   "landing": {
-    "eyebrow": "Đà Nẵng, Việt Nam · Jeju, Hàn Quốc",
+    "eyebrow": "Đà Nẵng · Jeju",
     "nav": {
       "features": "Chức năng",
-      "process": "Quy trình",
+      "species": "Loài quý hiếm",
       "compare": "Trước và sau",
       "roadmap": "Lộ trình",
+      "team": "Đội ngũ",
       "data": "Dữ liệu"
     },
     "hero": {
-      "title": "Lắng nghe khu rừng <hl>trước khi xây</hl>, và tiếp tục nghe khi vận hành.",
-      "lead": "EcoListen kết nối người dân, chủ đầu tư và kiểm lâm quanh các dự án năng lượng trong rừng. Bản đồ công khai cho thấy mọi nhà máy và xã, máy thu âm phát hiện tiếng súng và tiếng vượn, và mỗi cảnh báo đều có người xác nhận trước khi hành động.",
+      "title": "Nghe khu rừng <hl>trước khi xây</hl>, và cả sau đó.",
+      "lead": "Máy thu âm lắng nghe trong rừng. Người dân dùng chung một bản đồ, và người thật kiểm tra từng cảnh báo.",
       "map": "Mở bản đồ",
       "report": "Báo sự cố",
-      "signIn": "Đăng nhập: doanh nghiệp và cán bộ",
+      "signIn": "Đăng nhập cho doanh nghiệp, cán bộ",
       "mini": {
         "title": "Bản đồ trực tiếp · Đà Nẵng",
-        "meta": "{n} nhà máy và dự án tiềm năng trên bản đồ công khai",
-        "open": "Mở bản đồ đầy đủ"
+        "meta": "{n} nhà máy và dự án tiềm năng",
+        "open": "Bản đồ đầy đủ"
       }
     },
     "features": {
       "title": "EcoListen làm gì",
       "items": {
         "map": {
-          "title": "Bản đồ công khai về nhà máy và rừng",
-          "text": "Mọi nhà máy và dự án tiềm năng kèm giai đoạn, độ che phủ rừng theo xã và khu bảo tồn. Mỗi ghim cho biết vị trí chính xác đến đâu."
+          "title": "Bản đồ công khai",
+          "text": "Mọi nhà máy, dự án và khu bảo tồn ở một chỗ."
         },
         "report": {
-          "title": "Báo sự cố an toàn, không cần tài khoản",
-          "text": "Người dân mô tả điều họ thấy hoặc nghe và ghim vị trí. Họ theo dõi bằng mã; chỉ người kiểm duyệt biết họ là ai."
+          "title": "Báo cáo an toàn, không cần tài khoản",
+          "text": "Ghim vị trí, tra bằng mã. Chỉ người kiểm duyệt biết bạn là ai."
         },
         "listen": {
-          "title": "Máy thu âm biết lắng nghe",
-          "text": "Máy thu âm phát hiện tiếng súng và tiếng vượn ở Đà Nẵng, và cá heo gần nơi đóng cọc điện gió ở Jeju. Khi chưa có mô hình, bản demo dùng ngưỡng âm lượng và ghi rõ điều đó."
+          "title": "Máy thu âm trong rừng",
+          "text": "Tiếng súng và tiếng vượn ở Đà Nẵng, cá heo ở Jeju."
         },
         "confirm": {
-          "title": "Mọi cảnh báo đều có người xác nhận",
-          "text": "Bảy bước từ âm thanh đến nhật ký bị khóa. Người kiểm duyệt nghe đoạn âm thanh, kiểm lâm kiểm tra tại chỗ, mỗi bước được ghi vào nhật ký có chuỗi mã băm."
+          "title": "Người thật xác nhận mọi cảnh báo",
+          "text": "Kiểm duyệt viên nghe lại, kiểm lâm ra tận nơi. Nhật ký bị khóa."
         },
         "decide": {
-          "title": "Hỗ trợ quyết định, không để AI quyết định",
-          "text": "Mỗi vị trí tiềm năng được xếp tránh trước, khảo sát thêm hoặc có thể thẩm định, kèm công thức công khai, khoảng dao động khi đổi trọng số và dữ liệu còn thiếu. Cán bộ là người quyết định."
+          "title": "Hỗ trợ, không quyết thay",
+          "text": "Mỗi vị trí được xếp: tránh, khảo sát thêm, hoặc đi tiếp. Cán bộ quyết."
         },
         "protect": {
-          "title": "Vị trí loài quý hiếm được giữ kín",
-          "text": "Loài đã xác nhận chỉ hiện trên lưới 10 km, sau 72 giờ. Vị trí máy thu không bao giờ công khai, để bản đồ bảo tồn không thành bản đồ săn trộm."
+          "title": "Giấu vị trí loài quý hiếm",
+          "text": "Chỉ hiện trên lưới 10 km, sau 72 giờ. Máy thu luôn giấu vị trí."
         }
       }
     },
-    "process": {
-      "title": "Quy trình xây dựng EcoListen, trước và sau khi có sản phẩm",
-      "lead": "Trước khi có sản phẩm, nhóm biến dữ liệu công khai thành bản đồ, mô hình và bảng xếp hạng vị trí. Sau khi có sản phẩm, máy thu âm được đặt vào rừng và mọi âm thanh đều qua tay con người.",
-      "before": {
-        "title": "Trước khi có sản phẩm",
-        "status": "Đã làm · đã đo",
-        "source": "Đo trên dữ liệu của nhóm và bộ kiểm thử công khai, ngày 23–24/12/2026. Chưa có gì được thử trong rừng.",
-        "items": {
-          "data": {
-            "title": "Thu thập dữ liệu",
-            "text": "Dự án tiềm năng trong Kế hoạch 417, nhà máy đang vận hành và đang xây, độ che phủ rừng và ranh giới xã, nối với nhau bằng mã xã.",
-            "metric": "13 dự án tiềm năng · 211 MW · che phủ rừng trung vị 92% tại các xã"
-          },
-          "models": {
-            "title": "Huấn luyện và đo mô hình",
-            "text": "ResNet18 trên phổ âm cho tiếng súng và tiếng vượn. Đếm số loài chim từ âm thanh chỉ đạt R² 0,11, nên EcoListen không bao giờ đưa ra điểm đa dạng sinh học.",
-            "metric": "Tiếng súng F1 0,947 · vượn F1 0,906 (52 đoạn) · F1 0,590 khi tiếng ồn rừng gấp 4"
-          },
-          "rank": {
-            "title": "Xếp hạng vị trí tiềm năng",
-            "text": "Độ che phủ rừng, khu bảo tồn và thủy điện đã có trong xã, thử với 20.000 bộ trọng số. Bảng xếp hạng cho biết nên đặt máy thu âm ở đâu trước.",
-            "metric": "7 tránh trước · 6 khảo sát thêm · 0 được thẩm định khi chưa khảo sát âm thanh"
-          },
-          "demo": {
-            "title": "Dựng bản demo",
-            "text": "Ba trang bằng tiếng Việt, Anh và Hàn. Điện thoại phát âm thanh, laptop thu lại và sự kiện chạy trực tiếp qua bảy bước.",
-            "metric": "Một laptop, Docker Compose · ngưỡng âm lượng F1 0,43 cho đến khi có mô hình"
-          }
+    "species": {
+      "title": "Chúng đã ở đây trước",
+      "lead": "Chúng tôi nhận ra tiếng kêu và tiếng súng, không chấm điểm đa dạng sinh học.",
+      "f1": "Điểm F1",
+      "recall": "Độ nhạy",
+      "status": "Mức IUCN",
+      "modelLine": "ResNet18, đo ngoài ứng dụng, chưa chạy trong ứng dụng.",
+      "listen": "Nghe bản ghi",
+      "view": {
+        "model": "3D",
+        "spectrogram": "Bài hót",
+        "photo": "Ảnh"
+      },
+      "drag": "Kéo để xoay",
+      "illustration": "Hình minh họa 3D, không phải bản quét.",
+      "iucn": {
+        "CR": "Cực kỳ nguy cấp",
+        "EN": "Nguy cấp",
+        "NT": "Sắp bị đe doạ",
+        "endemic": "Đặc hữu Việt Nam"
+      },
+      "items": {
+        "gibbon": {
+          "name": "Vượn má vàng Trung Bộ",
+          "where": "Khu bảo tồn Đakrông, Quảng Trị",
+          "caption": "Bài hót thật, Đakrông 2021",
+          "note": "Chỉ 52 đoạn huấn luyện, đọc số liệu thận trọng."
+        },
+        "dolphin": {
+          "name": "Cá heo mũi chai Ấn Độ – Thái Bình Dương",
+          "where": "Vùng biển Jeju, Hàn Quốc",
+          "caption": "Ảnh: sông Port, Úc",
+          "note": "Đo trên bản ghi biển Adriatic, chưa thử ở Jeju."
+        },
+        "saola": {
+          "name": "Sao la"
+        },
+        "rabbit": {
+          "name": "Thỏ vằn Trường Sơn"
+        },
+        "muntjac": {
+          "name": "Mang lớn"
+        },
+        "partridge": {
+          "name": "Gà so Trung Bộ"
         }
       },
-      "after": {
-        "title": "Sau khi có sản phẩm",
-        "status": "Kế hoạch · thí điểm",
-        "source": "Kế hoạch thí điểm theo tài liệu kiến trúc. Bắt đầu khi có đối tác cho phép đặt máy thu âm.",
-        "items": {
-          "place": {
-            "title": "Đặt máy thu âm",
-            "text": "Khoảng 20 máy, đặt trước ở các xã bị xếp tránh trước. Vị trí chính xác không bao giờ công khai; trạm bị lấy cắp cũng không đọc được dữ liệu khác."
-          },
-          "listen": {
-            "title": "Nghe và lọc",
-            "text": "Trạm chạy mô hình với ngưỡng cao, các đoạn gần nhau gộp thành một sự kiện, và máy chủ nghe lại bằng mô hình thứ hai."
-          },
-          "confirm": {
-            "title": "Xác nhận và kiểm tra tại chỗ",
-            "text": "Người kiểm duyệt nghe đoạn âm thanh rồi quyết định. Kiểm lâm đến tận nơi; dù đúng hay sai, kết quả quay lại làm dữ liệu huấn luyện."
-          },
-          "plan": {
-            "title": "Lập kế hoạch và công bố",
-            "text": "Âm thanh đã xác nhận cập nhật khuyến nghị cho từng vị trí. Sau một chu kỳ ghi âm đầy đủ, cùng lịch sinh sản và mùa lũ, cán bộ có thể trả lời nên xây khi nào."
-          }
-        }
+      "more": "Cũng ở rừng Đà Nẵng",
+      "noModel": "Chưa có mô hình nhận tiếng kêu.",
+      "recoloured": "đã đổi màu",
+      "places": {
+        "saola": "Khu bảo tồn Sao la",
+        "songThanh": "Vườn quốc gia Sông Thanh"
       }
     },
     "compare": {
-      "title": "Một dự án năng lượng: hiện nay và khi có EcoListen",
-      "lead": "Vẫn bốn giai đoạn của một dự án. Điều thay đổi là ai được thấy gì, và khi nào.",
+      "title": "Dự án vẫn vậy, nhưng nhiều người được biết hơn.",
       "today": "Hiện nay",
       "with": "Khi có EcoListen",
       "stages": {
         "plan": {
           "name": "Quy hoạch",
-          "before": "Dự án tiềm năng chỉ được liệt kê theo xã. Không ai thấy các công ty khác đã xây gì ở đó.",
-          "after": "Một bản đồ công khai cho thấy mọi nhà máy và dự án tiềm năng, kèm độ che phủ rừng, khu bảo tồn và các công trình đã có."
+          "before": "Dự án chỉ có danh sách theo xã, không ai thấy toàn cảnh.",
+          "after": "Một bản đồ: nhà máy, dự án, rừng, khu bảo tồn."
         },
         "survey": {
           "name": "Khảo sát và thẩm định",
-          "before": "Chưa có bản ghi âm nào ở các xã có dự án tiềm năng. Thẩm định dựa trên hồ sơ, không dựa trên những gì đang sống ở đó.",
-          "after": "Máy thu âm nghe ở các điểm nhạy cảm nhất ít nhất một mùa. Không vị trí nào được đi tiếp nếu thiếu khảo sát đó."
+          "before": "Thẩm định trên giấy. Chưa ai ghi âm ở đó.",
+          "after": "Máy thu nghe trọn một mùa trước khi dự án đi tiếp."
         },
         "build": {
           "name": "Thi công",
-          "before": "Người dân nghe tiếng nổ mìn ban đêm không có nơi báo an toàn, và có thể phụ thuộc vào công ty về việc làm.",
-          "after": "Người dân báo không cần tài khoản và ghim vị trí; chủ đầu tư phải trả lời đúng hạn. Ở Jeju, việc đóng cọc tạm dừng khi nghe thấy cá heo."
+          "before": "Nổ mìn ban đêm, không có chỗ báo an toàn.",
+          "after": "Báo không cần tài khoản, được trả lời đúng hạn. Ở Jeju, có cá heo là dừng đóng cọc."
         },
         "operate": {
           "name": "Vận hành",
-          "before": "Tiếng súng bị phát hiện muộn, hoặc không ai biết. Vị trí loài quý hiếm hoặc chưa ai nắm, hoặc lọt ra cho kẻ săn trộm.",
-          "after": "Máy thu âm tiếp tục nghe, mỗi cảnh báo có người xác nhận, kiểm lâm kiểm tra tại chỗ, và kết quả được ghi nhật ký để ai cũng kiểm tra được."
+          "before": "Tiếng súng bị biết muộn, hoặc không ai biết.",
+          "after": "Máy thu vẫn nghe, kiểm lâm ra tận nơi, ai cũng xem được kết quả."
         }
       }
     },
     "roadmap": {
-      "title": "Lộ trình",
-      "lead": "Mỗi giai đoạn chỉ thêm thành phần khi có dấu hiệu rõ ràng, không làm trước.",
+      "title": "Từng bước một",
+      "lead": "Mỗi bước chỉ đến khi có lý do.",
       "now": "Hiện tại",
       "next": "Chuyển tiếp khi",
       "phases": {
         "p0": {
           "name": "0 · Demo",
-          "scope": "25–29/12/2026: một laptop, dữ liệu sẵn có, người dùng là ban giám khảo.",
-          "sign": "Có đối tác cho phép đặt máy thu âm."
+          "scope": "25–29/12/2026, một laptop, ban giám khảo là người dùng.",
+          "sign": "Có đối tác cho lắp máy thu âm."
         },
         "p1": {
           "name": "1 · Thí điểm",
-          "scope": "Trà Tập và Nam Trà My: khoảng 20 máy thu âm và 1.000 người dùng cùng lúc.",
-          "sign": "CPU của API trên 60%, hoặc hàng đợi dài hơn 5 phút."
+          "scope": "Trà Tập và Nam Trà My: 20 máy thu, 1.000 người dùng.",
+          "sign": "CPU trên 60%, hoặc hàng đợi quá 5 phút."
         },
         "p2": {
           "name": "2 · Hai vùng",
-          "scope": "Đà Nẵng và Jeju: 1 triệu tài khoản và vài trăm máy thu âm, dữ liệu lưu riêng ở từng nước.",
-          "sign": "Có sự kiện truyền thông lớn, hoặc thêm một nước tham gia."
+          "scope": "1 triệu tài khoản, dữ liệu để ở từng nước.",
+          "sign": "Báo chí đưa tin lớn, hoặc thêm một nước."
         },
         "p3": {
           "name": "3 · Lượng truy cập tăng vọt",
-          "scope": "1 triệu người cùng lúc: bản đồ công khai được phục vụ dạng tệp tĩnh qua CDN.",
-          "sign": "Phải kiểm thử tải bằng k6 trước khi dựa vào."
+          "scope": "1 triệu người cùng lúc, bản đồ phục vụ qua CDN.",
+          "sign": "Thử tải bằng k6 trước."
         }
       }
     },
     "status": {
-      "title": "Phần nào chạy thật hôm nay, phần nào còn là thiết kế",
-      "runs": "Chạy trong bản demo",
-      "design": "Còn là thiết kế",
+      "eyebrow": "Hiện trạng",
+      "title": "Đã chạy, và còn phải làm",
+      "runs": "Chạy được",
+      "design": "Chưa có",
       "runsItems": {
-        "a": "Bản đồ 42 nhà máy và dự án tiềm năng, kèm độ chính xác của từng vị trí",
-        "b": "Quy trình sự kiện bảy bước từ micro laptop, nghe lại được",
-        "c": "Báo cáo có ghim vị trí, theo dõi bằng mã",
-        "d": "Xếp hạng vị trí kèm khoảng dao động và dữ liệu còn thiếu"
+        "a": "Bản đồ 42 vị trí",
+        "b": "Luồng cảnh báo 7 bước từ micro laptop",
+        "c": "Báo cáo tra bằng mã",
+        "d": "Xếp hạng vị trí kèm khoảng dao động"
       },
       "designItems": {
-        "a": "Máy thu âm trong rừng, nguồn điện và mạng",
-        "b": "Các mô hình ONNX (chưa nhận được tệp)",
-        "c": "Đăng nhập thật, mở rộng quy mô và bản đồ nền Vietmap",
-        "d": "Nên xây khi nào: cần một chu kỳ ghi âm và lịch của chuyên gia"
+        "a": "Máy thu âm trong rừng",
+        "b": "Mô hình ONNX (chưa có tệp)",
+        "c": "Đăng nhập thật và Vietmap",
+        "d": "Thời điểm xây (cần một mùa ghi âm)"
       }
     },
     "data": {
-      "title": "Dữ liệu, giấy phép và tiêu chuẩn",
-      "lead": "Công ty, người và sự cố do nhóm đặt ra được gắn nhãn dữ liệu mẫu; cảnh báo không đến từ âm thanh rừng thật được gắn nhãn mô phỏng.",
+      "title": "Nguồn dữ liệu",
+      "lead": "Nguồn mở, ghi rõ giấy phép.",
       "sources": "Nguồn",
       "standards": "Tiêu chuẩn"
     },
+    "team": {
+      "title": "Bốn người, hai thành phố",
+      "lead": "Nhóm #4 “Xin Chào 안녕”, JNU–VKU CoLab: hai người ở Đà Nẵng, hai người ở Jeju.",
+      "roles": {
+        "web": "Nghiên cứu, dữ liệu, web và slide",
+        "ai": "Xử lý dữ liệu và mô hình AI"
+      },
+      "majors": {
+        "se": "Kỹ thuật phần mềm",
+        "ce": "Kỹ thuật máy tính",
+        "edu": "Sư phạm Tin học"
+      },
+      "orgsTitle": "Trường và chương trình",
+      "orgs": {
+        "vku": "Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn, Đại học Đà Nẵng",
+        "jnu": "Trường Đại học Quốc gia Jeju",
+        "colab": "JNU–VKU CoLab",
+        "hackathon": "Cuộc thi Global Net-Zero Labs"
+      }
+    },
     "run": {
-      "title": "Chạy trên một laptop",
-      "lead": "Docker chạy trong WSL. Bản đồ chạy được khi chưa có khóa Vietmap, và tự chuyển sang bản đồ ngoại tuyến khi mất mạng.",
+      "eyebrow": "Tự chạy thử",
+      "title": "Ai cũng tự chạy được",
+      "lead": "Docker trong WSL. Chạy cả khi mất mạng, không cần khóa Vietmap.",
       "comment": "# lần đầu: nạp dữ liệu mẫu"
     },
-    "footer": "EcoListen · dự án nhóm về năng lượng trong rừng · bản demo dùng dữ liệu mẫu"
+    "footer": {
+      "tagline": "Dự án sinh viên, Đà Nẵng và Jeju.",
+      "product": "Ứng dụng",
+      "page": "Trên trang này",
+      "project": "Dự án",
+      "code": "Mã nguồn",
+      "demo": "Bản demo trực tuyến",
+      "rights": "© 2026 Nhóm #4 “Xin Chào 안녕” · JNU–VKU CoLab",
+      "honest": "Bản demo. Tên do nhóm đặt ra được ghi là dữ liệu mẫu; cảnh báo không từ âm thanh rừng thật được ghi là mô phỏng. Bộ dò là ngưỡng âm lượng."
+    }
   },
   "demo": {
     "banner": "Bản demo trực tuyến: ảnh chụp dữ liệu mẫu ngày {date, date, long}, chỉ để xem. Xác nhận cảnh báo, gửi phản ánh hay nghe micro cần chạy app đầy đủ bằng Docker; bản ghi âm không được công bố ở đây.",

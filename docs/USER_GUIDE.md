@@ -67,10 +67,11 @@ Nobody can change a nature score: it comes from public rules. The full matrix is
 
 ![Landing page](images/guide/common-about.jpg)
 
-The public introduction: what EcoListen does (six features), how it is built before and after launch, an energy project
-today versus with EcoListen, the roadmap, what runs in the demo versus what is still design, and the data sources and
-licences. The card on the right is an illustration labelled "simulated data". Buttons lead to the map, the report form
-and sign-in.
+The public introduction: a banner with the title and, on its right, a live mini map of the Da Nang plants; what
+EcoListen does (six features); the rare animals the models listen for (the gibbon of Đakrông and the Jeju dolphin, with
+credited pictures and the measured model figures, not yet running in the app); an energy project today versus with
+EcoListen, one card per stage; the roadmap; what runs in the demo versus what is still design; the data sources and
+licences; and the team with their universities. Buttons lead to the map, the report form and sign-in.
 
 ### Sign in
 
