@@ -15,6 +15,10 @@ About 6 minutes on one laptop. Labels in brackets are the Vietnamese buttons whe
 6. Then run the reset again.
 7. Without a Vietmap key the base map is OpenStreetMap (OpenFreeMap). It needs internet.
 8. With no internet the map switches to the offline fallback and says so. Everything else still runs offline.
+9. Once, with internet: `wsl docker compose run --rm api python -m ecolisten_api.fetch_clips`, then the reset.
+   The loud-sound event at A Vương 5 then plays a real gunshot from Chư Mom Ray, and the gibbon events at
+   Nước Biêu 1 a real gibbon song from Đakrông (CC BY 4.0, credited under the player). The files stay on
+   the laptop, so this also works offline.
 
 ## Flow
 
@@ -25,7 +29,7 @@ About 6 minutes on one laptop. Labels in brackets are the Vietnamese buttons whe
 | 3 | `/vi/report` | Show the 4 steps; do not submit | Reporting takes about 2 minutes and needs no account. A resident can stay anonymous. |
 | 4 | Sign in as Minh Tran → `/vi/corp` | Open Sensitivity → Compare → Decision | The ranges come from a formula with provisional weights. It is **not AI and not a biodiversity score**. A person decides and gives a reason. |
 | 5 | Sign in as Ha Le → `/vi/admin/live` | Press **Start listening** [Bắt đầu nghe]. Play the clip on the phone | The laptop sends 1-second chunks. The loudness detector answers in under a second. A new AL event appears in "Events from this session". |
-| 6 | Same page | Press **See the 7 steps** [Xem 7 bước], then **Play** [Nghe] under **Recorded sound** [Âm thanh ghi được] | Steps 1–3 ran automatically. The event waits at step 4: nothing is sent until a person listens. Only the seconds above the threshold were kept, and only moderators and rangers can play them. |
+| 6 | Same page | Press **See the 7 steps** [Xem 7 bước], then **Play** [Nghe] under **Recorded sound** [Âm thanh ghi được] | Steps 1–3 ran automatically. The event waits at step 4: nothing is sent until a person listens. Only the seconds above the threshold were kept, and only moderators and rangers can play them. Optional: open the A Vương 5 loud-sound sample to play a real gunshot recorded in Chư Mom Ray (credited under the player). |
 | 7 | Event page | **Confirm the alert** [Xác nhận cảnh báo], then **Send the alert** [Gửi cảnh báo] | The alert goes to rangers and the developer. The public sees it after 72 h, on a 0.1° grid. |
 | 8 | Sign in as Tuan Ho (ranger), back to the event | **Found on site** [Đã thấy tại hiện trường] | An unclear result would send the event back to step 4. |
 | 9 | Sign in as Ha Le, back to the event | **Close and lock the log** [Đóng và khóa nhật ký] | 100 % done. Every step has a name, a time and a hash. The chain shows that nobody changed an entry. |

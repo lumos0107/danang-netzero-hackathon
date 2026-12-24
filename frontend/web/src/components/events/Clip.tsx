@@ -1,9 +1,10 @@
 "use client";
 
-import { Lock, Pause, Play } from "lucide-react";
+import { ExternalLink, Lock, Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Button, Loading, Notice } from "@/components/ui";
+import { clipNote } from "@/lib/clipNote";
 import { type Spectrogram, spectrogram } from "@/lib/spectrogram";
 import type { EventOut } from "@/lib/types";
 import { decodeWav } from "@/lib/wav";
@@ -131,11 +132,24 @@ export function ClipPlayer({ ev }: { ev: EventOut }) {
   };
   const pct = clip.seconds ? (time / clip.seconds) * 100 : 0;
   const khz = Math.round(clip.spec.maxHz / 1000);
-  const note = ev.clip?.synthetic
-    ? t("synthetic")
-    : ev.source === "microphone"
-      ? t("microphone")
-      : t("recorder", { station: ev.station });
+  const n = clipNote(ev.clip, ev);
+  const note =
+    n.kind === "dataset" ? (
+      <>
+        {t("dataset", { place: t(`places.${n.source.place}`), year: n.source.year })}{" "}
+        {t("credit", { citation: n.source.citation, licence: n.source.licence })}{" "}
+        {n.link ? (
+          <a href={n.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold underline">
+            {t("datasetLink")}
+            <ExternalLink className="size-3" aria-hidden />
+          </a>
+        ) : null}
+      </>
+    ) : n.kind === "recorder" ? (
+      t("recorder", { station: n.station })
+    ) : (
+      t(n.kind)
+    );
 
   return (
     <div className="flex flex-col gap-3">
@@ -187,7 +201,7 @@ export function ClipPlayer({ ev }: { ev: EventOut }) {
           setTime(clip.seconds);
         }}
       />
-      <Notice tone={ev.clip?.synthetic ? "amber" : "blue"}>{note}</Notice>
+      <Notice tone={n.kind === "synthetic" || n.kind === "dataset" ? "amber" : "blue"}>{note}</Notice>
       <p className="text-caption text-ink-3">{t("who")}</p>
     </div>
   );

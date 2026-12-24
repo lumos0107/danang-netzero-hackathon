@@ -416,6 +416,13 @@
     "synthetic": "Simulated sound: synthesised for the demo, not a field recording.",
     "microphone": "Recorded by the laptop microphone. Only the seconds above the threshold are kept; quieter sound is not stored.",
     "recorder": "Recorded by recorder {station}. Only the seconds above the threshold are kept.",
+    "dataset": "Real recording from {place} ({year}), replayed behind this sample event: it was not recorded at this recorder. The level is raised for listening.",
+    "credit": "Credit: {citation}, {licence}.",
+    "datasetLink": "Open the dataset",
+    "places": {
+      "chu_mom_ray": "Chư Mom Ray National Park",
+      "dakrong": "Đakrông Nature Reserve, Quảng Trị"
+    },
     "who": "Only moderators and rangers can listen. Recordings never appear on public pages.",
     "none": "No sound was kept for this event.",
     "denied": "Only moderators and rangers can listen to recordings. Sign in as one of them to play this clip.",

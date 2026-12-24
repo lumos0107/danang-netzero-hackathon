@@ -1,5 +1,7 @@
 /** Shapes returned by the EcoListen API (apps/api). Codes are translated in the UI, never shown raw. */
 
+import type { ClipMeta } from "./clipNote";
+
 export type Stage = "candidate" | "planned" | "building" | "operating" | "on_hold";
 export type Precision = "site" | "approximate" | "estimated" | "commune";
 
@@ -126,7 +128,7 @@ export type EventOut = {
   public_after: string | null;
   linked_reports: string[];
   /** Sound kept for review (staff only); synthetic = made for a sample event, not recorded. */
-  clip: { seconds: number; synthetic: boolean } | null;
+  clip: ClipMeta | null;
   urgency?: string;
   history?: HistoryItem[];
   chain_ok?: boolean;

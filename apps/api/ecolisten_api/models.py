@@ -239,6 +239,8 @@ class EventClip(Base):
     wav: Mapped[bytes] = mapped_column(LargeBinary)
     seconds: Mapped[float] = mapped_column(Float)
     synthetic: Mapped[bool] = mapped_column(Boolean)
+    # key of a real recording from an open dataset (modules/events/dataset.py), played behind a sample event
+    source: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 

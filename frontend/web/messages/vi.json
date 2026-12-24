@@ -416,6 +416,13 @@
     "synthetic": "Âm thanh mô phỏng: được tổng hợp cho bản demo, không phải bản ghi ngoài thực địa.",
     "microphone": "Thu bằng micro của laptop. Chỉ giữ những giây vượt ngưỡng; âm thanh nhỏ hơn không được lưu.",
     "recorder": "Thu bằng máy thu {station}. Chỉ giữ những giây vượt ngưỡng.",
+    "dataset": "Bản ghi thật từ {place} ({year}), phát lại cho sự kiện mẫu này: không phải thu tại máy thu này. Âm lượng đã được tăng để dễ nghe.",
+    "credit": "Nguồn: {citation}, {licence}.",
+    "datasetLink": "Mở bộ dữ liệu",
+    "places": {
+      "chu_mom_ray": "Vườn quốc gia Chư Mom Ray",
+      "dakrong": "Khu bảo tồn thiên nhiên Đakrông, Quảng Trị"
+    },
     "who": "Chỉ người kiểm duyệt và kiểm lâm được nghe. Bản ghi không bao giờ xuất hiện trên trang công khai.",
     "none": "Sự kiện này không có âm thanh được lưu.",
     "denied": "Chỉ người kiểm duyệt và kiểm lâm được nghe bản ghi. Hãy đăng nhập bằng một trong hai vai trò này để nghe.",

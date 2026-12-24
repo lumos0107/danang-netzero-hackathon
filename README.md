@@ -23,7 +23,24 @@ wsl docker compose --profile web up -d --build
 
 # 3. first run only: load the reference and sample data
 wsl docker compose run --rm api python -m ecolisten_api.seed
+
+# 4. optional, once with internet: real recordings behind three sample events, then reset the data.
+#    Only 3 WAV files (~0.9 MB) come from Zenodo, checked by SHA-256, kept in data/audio/ (never in git).
+#    Without them the sample events keep a synthesised sound labelled Simulated.
+wsl docker compose run --rm api python -m ecolisten_api.fetch_clips
+wsl docker compose run --rm api python -m ecolisten_api.seed --reset
 ```
+
+Recordings used by step 4 (CC BY 4.0; the player names the place, the source and the licence):
+
+| Event | Recording | Source |
+|---|---|---|
+| Loud sound at A Vương 5 | Gunshot, smartphone recorder, Chư Mom Ray National Park, 2019 | Vu, Phan, Le & Clink (2024), https://doi.org/10.5281/zenodo.13893977 |
+| Gibbon at Nước Biêu 1 (open and closed) | Gibbon song, Đakrông Nature Reserve, Quảng Trị, 2021 | Clink et al. (2024), https://doi.org/10.5281/zenodo.12706803 |
+
+They were recorded there, not at the demo recorders, so the events stay simulated samples. The level is
+raised to a -3 dBFS peak for listening. The loudness detector does not name sounds: the gunshot event is
+still "loud sound".
 
 | What | Address |
 |---|---|

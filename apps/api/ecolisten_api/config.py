@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     config_dir: Path = Field(default_factory=lambda: default_dir("configs"))
     data_dir: Path = Field(default_factory=lambda: default_dir("data"))
     models_dir: Path = Field(default_factory=lambda: default_dir("models"))
+    # real recordings for the sample events (P0-30); default <data_dir>/audio/dataset, never in git
+    dataset_audio_dir: Path | None = None
     vietmap_api_key: str = ""
     vietmap_style_url: str = "https://maps.vietmap.vn/maps/styles/tm/style.json?apikey={key}"
     # open-source base map used until a Vietmap key is set (OpenFreeMap, OpenStreetMap data, no key)

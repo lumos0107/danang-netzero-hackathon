@@ -2,8 +2,10 @@
 
 Only windows the detector flagged are stored: quiet audio is dropped at ingest and never kept.
 Seeded and sample events get a synthesised sound, flagged `synthetic`, so the review can be
-rehearsed; the UI labels it simulated, not a field recording. Clips are served to moderators and
-rangers only, never on public pages, and never go into git.
+rehearsed; the UI labels it simulated, not a field recording. Once fetched, three seeded events
+play a real recording from an open dataset instead (`source`, see dataset.py); the UI names where
+it was recorded and credits it. Clips are served to moderators and rangers only, never on public
+pages, and never go into git.
 """
 
 import io
@@ -15,6 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ...models import Event, EventClip
+from . import dataset
 
 SR = 16000
 MAX_SECONDS = 30  # a long merged event keeps its first 30 s
@@ -35,9 +38,12 @@ def _seconds(n: int) -> float:
     return round(n / SR, 2)
 
 
-def keep(db: Session, ev: Event, w: np.ndarray, synthetic: bool = False) -> EventClip:
+def keep(
+    db: Session, ev: Event, w: np.ndarray, synthetic: bool = False, source: str | None = None
+) -> EventClip:
     w = _pcm(w[: SR * MAX_SECONDS])
     clip = EventClip(event_id=ev.id, wav=encode(w), seconds=_seconds(len(w)), synthetic=synthetic)
+    clip.source = source
     db.add(clip)
     return clip
 
@@ -57,9 +63,14 @@ def extend(db: Session, ev: Event, w: np.ndarray) -> None:
 
 
 def meta(db: Session, ev: Event) -> dict | None:
-    q = select(EventClip.seconds, EventClip.synthetic).where(EventClip.event_id == ev.id)
+    q = select(EventClip.seconds, EventClip.synthetic, EventClip.source).where(EventClip.event_id == ev.id)
     row = db.execute(q).first()
-    return None if row is None else {"seconds": row.seconds, "synthetic": row.synthetic}
+    if row is None:
+        return None
+    out = {"seconds": row.seconds, "synthetic": row.synthetic}
+    if row.source:  # a real recording from an open dataset: where it was made, credit and licence
+        out["source"] = dataset.source_out(row.source)
+    return out
 
 
 # --- Synthesised sound for sample events (not recordings) ------------------------------------------
