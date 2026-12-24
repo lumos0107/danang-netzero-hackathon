@@ -1,5 +1,6 @@
 /**
- * P0-43: captures the screenshots used by docs/USER_GUIDE.md.
+ * P0-43: captures the screenshots used by docs/USER_GUIDE.md (docs/images/guide/*.jpg).
+ * P0-61: and the product tour of README.md (docs/images/screens/*.png).
  *
  * Read-only: it opens pages, opens a map card, opens the company switcher and fills the report
  * form without sending it. It creates no event, sends no report and signs nothing, so the demo
@@ -11,6 +12,7 @@
  *   cd frontend/web
  *   node scripts/capture-guide.mjs                      # every shot
  *   node scripts/capture-guide.mjs --only admin-        # shots whose name starts with admin-
+ *   node scripts/capture-guide.mjs --set readme         # only the README pictures (guide | readme)
  *   node scripts/capture-guide.mjs --base http://localhost:3000 --browser msedge
  *
  * A shot fails when the page shows an error box (API down or restarting), so a broken picture
@@ -27,9 +29,12 @@ const arg = (name, fallback) => {
 };
 const BASE = arg("base", "http://localhost:3000");
 const ONLY = arg("only", "");
+const SET = arg("set", "");
 const CHANNEL = arg("browser", "chrome");
 const LOCALE = "en";
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "docs", "images", "guide");
+const IMAGES = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "docs", "images");
+const OUT = join(IMAGES, "guide");
+const SCREENS = join(IMAGES, "screens");
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -84,6 +89,20 @@ const SHOTS = [
   { name: "ranger-event-step4", path: "/admin/events/AL-0142", persona: "tuan-ho", part: decisionCard },
 ];
 
+/** README product tour: one screen each (PNG), English except the Vietnamese phone. */
+const README_SHOTS = [
+  { name: "resident-map", path: "/", map: true },
+  { name: "resident-map-vi-phone", path: "/", map: true, viewport: PHONE, locale: "vi", dpr: 2 },
+  { name: "report-form", path: "/report", map: true, act: fillReport },
+  { name: "event-graph", path: "/admin/events/AL-0144", persona: "ha-le" },
+  { name: "live-listen", path: "/admin/live", persona: "ha-le" },
+  { name: "corp-decision", path: `${CORP}/da-nang/song-tranh-5/decision`, persona: "minh-tran" },
+  { name: "corp-overview", path: `${CORP}/all/all`, persona: "minh-tran", map: true },
+  { name: "corp-detail", path: `${CORP}/da-nang/a-vuong-5/detail`, persona: "minh-tran", map: true },
+  { name: "jeju-map", path: "/", map: true, act: openJeju },
+  { name: "landing", path: "/about", map: true },
+].map((s) => ({ ...s, dir: SCREENS, png: true }));
+
 async function fillReport(page) {
   await page.locator("fieldset label:visible", { hasText: "Noise or blasting" }).first().click();
   await page.getByLabel("Which project is it about?").selectOption({ label: "A Vương 5" });
@@ -91,6 +110,11 @@ async function fillReport(page) {
   await fill("Place", "Near the bridge, forest edge");
   await fill("Short title", "Noise after 18:00");
   await fill("What did you see or hear?", "I heard machinery again after 18:00, close to the forest edge.");
+}
+
+async function openJeju(page) {
+  await page.getByRole("button", { name: /^Jeju/ }).first().click();
+  await page.waitForTimeout(400);
 }
 
 async function openSwitcher(page) {
@@ -127,8 +151,8 @@ async function shoot(browser, s) {
   const viewport = s.viewport ?? DESKTOP;
   const context = await browser.newContext({
     viewport,
-    deviceScaleFactor: 1,
-    locale: LOCALE,
+    deviceScaleFactor: s.dpr ?? 1,
+    locale: s.locale ?? LOCALE,
     reducedMotion: "reduce",
     isMobile: viewport === PHONE,
     hasTouch: viewport === PHONE,
@@ -136,7 +160,7 @@ async function shoot(browser, s) {
   if (s.persona) await context.addCookies([{ name: "persona", value: s.persona, url: BASE }]);
   const page = await context.newPage();
   try {
-    await page.goto(`${BASE}/${LOCALE}${s.path === "/" ? "" : s.path}`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${BASE}/${s.locale ?? LOCALE}${s.path === "/" ? "" : s.path}`, { waitUntil: "domcontentloaded" });
     await settle(page, s.map);
     if (s.act) {
       await s.act(page);
@@ -147,8 +171,10 @@ async function shoot(browser, s) {
       throw new Error(s.expectError ? "the expected error is missing" : "the page shows an error box");
     }
     if (s.full) await growToPage(page, s);
-    const file = join(OUT, `${s.name}.jpg`);
-    const opts = { path: file, type: "jpeg", quality: JPEG_QUALITY, animations: "disabled" };
+    const file = join(s.dir ?? OUT, `${s.name}.${s.png ? "png" : "jpg"}`);
+    const opts = s.png
+      ? { path: file, type: "png", animations: "disabled" }
+      : { path: file, type: "jpeg", quality: JPEG_QUALITY, animations: "disabled" };
     await (s.part ? s.part(page).screenshot(opts) : page.screenshot(opts));
   } finally {
     await context.close();
@@ -158,7 +184,8 @@ async function shoot(browser, s) {
 async function main() {
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ channel: CHANNEL });
-  const shots = SHOTS.filter((s) => s.name.startsWith(ONLY));
+  const sets = { guide: SHOTS, readme: README_SHOTS };
+  const shots = (SET ? sets[SET] : [...SHOTS, ...README_SHOTS]).filter((s) => s.name.startsWith(ONLY));
   let failed = 0;
   for (const s of shots) {
     try {
@@ -170,7 +197,7 @@ async function main() {
     }
   }
   await browser.close();
-  console.log(`${shots.length - failed}/${shots.length} screenshots in ${OUT}`);
+  console.log(`${shots.length - failed}/${shots.length} screenshots in ${SET === "readme" ? SCREENS : SET === "guide" ? OUT : IMAGES}`);
   process.exitCode = failed ? 1 : 0;
 }
 
