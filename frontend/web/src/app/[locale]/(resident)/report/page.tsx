@@ -129,7 +129,7 @@ function ReportForm() {
     <>
       <h2 className="text-body font-semibold">{t("pin.title")}</h2>
       <p className="mt-0.5 mb-3 text-caption text-ink-3">{t("pin.subtitle")}</p>
-      <PinPicker key={region.code} value={pin} onChange={setPin} center={region.center} zoom={region.zoom} project={project} />
+      <PinPicker key={region.code} region={region.code} value={pin} onChange={setPin} center={region.center} zoom={region.zoom} project={project} />
     </>
   ) : null;
   return (

@@ -177,6 +177,7 @@ export default function ResidentMapPage() {
         {reg ? (
           <MapView
             key={region}
+            region={region}
             className="absolute inset-0"
             center={reg.center}
             zoom={reg.zoom}

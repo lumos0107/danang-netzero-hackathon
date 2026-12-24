@@ -26,13 +26,14 @@ import httpx
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, Response
 
-from ...config import get_settings
+from ...config import get_settings, region_config
 
 router = APIRouter(prefix="/api/basemap", tags=["basemap"])
 log = logging.getLogger(__name__)
 ALLOWED_HOSTS = {"maps.vietmap.vn"}
 SPRITE_SUFFIXES = {".json", ".png", "@2x.json", "@2x.png"}
-IMAGE_MAGIC = ((b"\x89PNG\r\n\x1a\n", "image/png"), (b"\xff\xd8\xff", "image/jpeg"))
+REGION_CODE = re.compile(r"[a-z][a-z-]{1,38}")
+IMAGE_MAGIC =((b"\x89PNG\r\n\x1a\n", "image/png"), (b"\xff\xd8\xff", "image/jpeg"))
 PROBE_TILE = {"z": "6", "x": "51", "y": "29"}  # covers central Viet Nam, Da Nang included
 PROBE_TTL = 600.0
 _probe: dict[str, tuple[float, bool]] = {}  # tile template -> (when asked, tiles served)
@@ -132,8 +133,18 @@ async def tiles_served(template: str, key: str) -> bool:
 
 
 @router.get("/style.json")
-async def style(request: Request):
+async def style(request: Request, region: str | None = Query(None, max_length=40)):
     s = get_settings()
+    if region is not None:
+        # Vietmap covers Southeast Asia only; a region whose config says otherwise gets the open map
+        try:
+            if not REGION_CODE.fullmatch(region):
+                raise KeyError(region)
+            basemap = region_config(region).get("basemap")
+        except KeyError:
+            raise HTTPException(404, "region_not_found") from None
+        if basemap != "vietmap":
+            return await open_or_offline_style(s)
     if not s.vietmap_api_key:
         return await open_or_offline_style(s)
     try:

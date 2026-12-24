@@ -20,12 +20,14 @@ const REACH = 2;
 export function PinPicker({
   value,
   onChange,
+  region,
   center,
   zoom,
   project,
 }: {
   value: Point | null;
   onChange: (p: Point | null) => void;
+  region: string;
   center: [number, number];
   zoom: number;
   project?: Project;
@@ -84,6 +86,7 @@ export function PinPicker({
     <div>
       <div className="relative h-72 overflow-hidden rounded-tile border border-line">
         <MapView
+          region={region}
           className="absolute inset-0"
           center={center}
           zoom={zoom}

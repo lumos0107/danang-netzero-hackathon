@@ -67,6 +67,7 @@ export default function ProjectPage() {
         <div className="flex flex-col gap-5">
           <div className="relative h-[280px] overflow-hidden rounded-card border border-line shadow-card">
             <MapView
+              region={p.region}
               className="absolute inset-0"
               center={[p.lon, p.lat]}
               zoom={10.5}

@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, MapMouseEvent, Map as MlMap, Marker } from "maplibre-gl";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { styleUrl } from "@/lib/basemap";
 import type { Commune } from "@/lib/types";
 import { KIND_COLOR } from "../domain";
 import { cx } from "../ui";
@@ -33,6 +34,8 @@ export type Zone = {
 };
 
 type Props = {
+  /** region code: picks the base map (Vietmap covers Southeast Asia only) */
+  region: string;
   center: [number, number];
   zoom: number;
   pins?: Pin[];
@@ -186,6 +189,7 @@ function spread(pins: Pin[]): Map<string, [number, number]> {
 }
 
 export function MapView({
+  region,
   center,
   zoom,
   pins = [],
@@ -223,7 +227,7 @@ export function MapView({
       const origin = window.location.origin;
       let style: unknown;
       try {
-        const res = await fetch("/api/basemap/style.json", { cache: "no-store" });
+        const res = await fetch(styleUrl(region), { cache: "no-store" });
         style = await res.json();
       } catch {
         setFailed(true);

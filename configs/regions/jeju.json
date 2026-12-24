@@ -3,8 +3,8 @@
   "timezone": "+09:00",
   "center": [126.25, 33.22],
   "zoom": 9.5,
-  "basemap": "fallback",
-  "_basemap_note": "Vietmap covers Viet Nam only; the Jeju base map is an open decision.",
+  "basemap": "openfreemap",
+  "_basemap_note": "Vietmap covers Southeast Asia only (its tiles over Jeju are empty), so Jeju draws OpenStreetMap through OpenFreeMap. The Korean team still has to choose a source and check sea and island names.",
   "detector": {
     "fallback": "loudness_threshold",
     "min_impulsiveness_db": 15.0,
