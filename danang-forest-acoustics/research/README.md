@@ -231,10 +231,17 @@ Ngoc Linh Nature Reserve lies in Trà Linh, Trà Tập, Nam Trà My and Trà Len
 Avương, Đông Giang and Sông Kôn (1 candidate, 2 operating, 1 under construction). Song Thanh is drawn only as its published
 coordinate range. Hatching marks whole communes, not reserve boundaries.
 
-Verification of the VKU table: the original Decision 773/QD-UBND (28 Feb 2026) could not be opened from our environment.
-Cross-checks: all 7 under-construction and 15 of 22 operating small plants appear with the same status in Da Nang's May 2026
-dam-safety inspection list (Tuoi Tre, which gives a city total of 44 plants, 1,784 MW, 6,149 GWh; the VKU tables add up to
-41 projects, about 1,762 MW, 6,071 GWh). Open points: the operating rows add up to 262.8 MW against a printed total of
-261.2 MW, and Global Energy Monitor lists Dak Di 1 as 30 MW against 28 MW in the table.
+Verification of the VKU table (24 Dec): checked line by line against the original PDF of Decision 773/QD-UBND
+(28 Feb 2026), appendix XIV, pages 37-46. All 29 rows (22 operating, 7 under construction) match in name, commune,
+capacity, generation and start year. Original totals: 44 hydropower plants, 1,784.31 MW, 6,149.09 GWh; 12 medium/large
+(1,335 MW); 32 small (449.31 MW) = 22 operating + 7 under construction (165.1 MW) + 3 in investment procedures (23 MW:
+Trà Leng 1, Nước Lah 1, Nước Lah 2, not in the VKU table). The operating rows add up to 262.79 MW against a printed
+261.21 MW in the original itself. Dak Di 1 is 28 MW now, with an upgrade to 30 MW listed separately. An Điềm II's 29.6 MW
+is 15.6 MW operating plus a 14 MW expansion under construction.
+
+Also from the original: adjusted PDP VIII allocates 373 MW of small hydropower for 2025-2030 and another 438.3 MW for
+2031-2035 (cumulative 574 MW by 2030, 1,012.3 MW by 2035). It lists 13 upgrades of existing or under-construction plants
+(258.3 MW in total, see `data/decision773_small_hydro_upgrades.csv`). New projects without an investor are not named and
+"continue to be reviewed", to proceed only when environmental, land and other conditions are met and approved.
 
 ![Cumulative small hydropower by commune](figures/map_cumulative_hydro.png)
