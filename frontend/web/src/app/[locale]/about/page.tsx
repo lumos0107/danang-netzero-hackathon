@@ -212,12 +212,10 @@ const SOURCES = [
   "Global Energy Monitor · CC BY 4.0",
   "Chư Mom Ray gunshots, Đakrông gibbons · CC BY 4.0",
 ];
-const STANDARDS = ["GeoJSON", "ISO 8601", "OpenAPI 3.1", "ONNX + model card", "GUANO", "Darwin Core", "CAP 1.2", "Croissant"];
 
 // P0-64: chapter headings grow with the window; -0.03em keeps Vietnamese tone marks clear of each other.
 const H2 = "text-[clamp(2.25rem,4.2vw,3.5rem)] leading-[1.06] font-bold tracking-[-0.03em] text-balance";
 const LEAD = "max-w-xl text-lg leading-relaxed";
-const CHIP = "inline-flex items-center rounded-md border border-line bg-page px-2 py-0.5 font-mono text-[11px] text-ink-2";
 const TILE = "inline-flex size-11 shrink-0 items-center justify-center rounded-tile bg-gradient-to-br from-[#3f9a69] to-brand-dark text-white shadow-raised";
 
 export default function LandingPage() {
@@ -297,37 +295,26 @@ export default function LandingPage() {
         <Section id="status" band="sage" eyebrow={t("status.eyebrow")} title={t("status.title")}>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <StatusList title={t("status.runs")} icon={<Check className="size-4" aria-hidden />} tone="green">
-              {(["a", "b", "c", "d"] as const).map((k) => t(`status.runsItems.${k}`))}
+              {(["a", "b", "c"] as const).map((k) => t(`status.runsItems.${k}`))}
             </StatusList>
             <StatusList title={t("status.design")} icon={<Clock className="size-4" aria-hidden />} tone="amber">
-              {(["a", "b", "c", "d"] as const).map((k) => t(`status.designItems.${k}`))}
+              {(["a", "b", "c"] as const).map((k) => t(`status.designItems.${k}`))}
             </StatusList>
           </div>
         </Section>
 
         <Section id="data" eyebrow={t("nav.data")} title={t("data.title")} lead={t("data.lead")}>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="clay rounded-card border border-white/80 p-6">
-              <h3 className="text-small font-semibold text-ink-3">{t("data.sources")}</h3>
-              <ul className="mt-3 flex flex-col gap-2 text-small">
-                {SOURCES.map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="clay rounded-card border border-white/80 p-6">
-              <h3 className="text-small font-semibold text-ink-3">{t("data.standards")}</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {STANDARDS.map((s) => (
-                  <li key={s} className={CHIP}>
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* P0-75: the sources only; the list of standards lives in the README */}
+          <div className="clay rounded-card border border-white/80 p-6">
+            <h3 className="text-small font-semibold text-ink-3">{t("data.sources")}</h3>
+            <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 text-small md:grid-cols-2">
+              {SOURCES.map((s) => (
+                <li key={s} className="flex gap-2">
+                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
+                  {s}
+                </li>
+              ))}
+            </ul>
           </div>
         </Section>
 

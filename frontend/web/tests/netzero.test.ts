@@ -9,6 +9,7 @@ const web = join(__dirname, "..");
 const root = join(web, "..", "..");
 const read = (p: string) => readFileSync(join(web, p), "utf8");
 const PAGE = "src/app/[locale]/net-zero/page.tsx";
+const ABOUT = "src/app/[locale]/about/page.tsx";
 const seed = readFileSync(join(root, "apps", "api", "ecolisten_api", "seed.py"), "utf8");
 const region = (code: string) => JSON.parse(readFileSync(join(root, "configs", "regions", `${code}.json`), "utf8"));
 const LOCALES = ["vi", "en", "ko"] as const;
@@ -150,5 +151,22 @@ describe("the /net-zero page (P0-71, P0-72, P0-73)", () => {
       const s = k.split(".").reduce<Tree | string>((n, x) => (n as Tree)[x], msgs("en").netzero) as string;
       expect(s, k).not.toMatch(/\b(models?|AI|laptops?|users?|platform|solution|product|scale|scaling)\b/i);
     }
+  });
+});
+
+describe("/about tells the same story in a line (P0-70, P0-74, P0-75)", () => {
+  const about = read(ABOUT);
+
+
+
+  it("keeps status and data short: three and three, no standards chips (P0-75)", () => {
+    expect(about).not.toMatch(/const STANDARDS\b/);
+    for (const l of LOCALES) {
+      const s = msgs(l).landing.status;
+      expect(Object.keys(s.runsItems), l).toHaveLength(3);
+      expect(Object.keys(s.designItems), l).toHaveLength(3);
+      expect(msgs(l).landing.data.standards, l).toBeUndefined();
+    }
+    expect(readFileSync(join(root, "README.md"), "utf8")).toMatch(/Darwin Core/);
   });
 });

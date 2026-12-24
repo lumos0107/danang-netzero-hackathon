@@ -1832,21 +1832,18 @@
       "runsItems": {
         "a": "Bản đồ 42 vị trí",
         "b": "Luồng cảnh báo 7 bước từ micro laptop",
-        "c": "Báo cáo tra bằng mã",
-        "d": "Xếp hạng vị trí kèm khoảng dao động"
+        "c": "Báo cáo tra bằng mã"
       },
       "designItems": {
         "a": "Máy thu âm trong rừng",
         "b": "Mô hình ONNX (chưa có tệp)",
-        "c": "Đăng nhập thật và Vietmap",
-        "d": "Thời điểm xây (cần một mùa ghi âm)"
+        "c": "Đăng nhập thật và Vietmap"
       }
     },
     "data": {
       "title": "Nguồn dữ liệu",
       "lead": "Nguồn mở, ghi rõ giấy phép.",
-      "sources": "Nguồn",
-      "standards": "Tiêu chuẩn"
+      "sources": "Nguồn"
     },
     "team": {
       "title": "Bốn người, hai thành phố",

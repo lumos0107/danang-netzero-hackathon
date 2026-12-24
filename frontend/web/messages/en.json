@@ -1832,21 +1832,18 @@
       "runsItems": {
         "a": "Map of 42 sites",
         "b": "7-step alert flow from a laptop mic",
-        "c": "Reports tracked by code",
-        "d": "Site ranking with its range"
+        "c": "Reports tracked by code"
       },
       "designItems": {
         "a": "Recorders in the forest",
         "b": "ONNX models (files not in yet)",
-        "c": "Real sign-in and Vietmap",
-        "d": "Build timing (needs a recording season)"
+        "c": "Real sign-in and Vietmap"
       }
     },
     "data": {
       "title": "Where the data comes from",
       "lead": "Open sources, each with its licence.",
-      "sources": "Sources",
-      "standards": "Standards"
+      "sources": "Sources"
     },
     "team": {
       "title": "Four people, two cities",

@@ -252,6 +252,11 @@ These recordings were made at those places, not at EcoListen recorders, so the e
 *Simulated*. The level is raised to a -3 dBFS peak for listening, and the loudness detector in 0.1 does
 not name sounds, so the gunshot event reads "loud sound".
 
+**Standards.** Data enters and leaves in existing formats. The demo uses GeoJSON, ISO 8601 times and
+OpenAPI 3.1. The pilot adds GUANO recording metadata, Darwin Core species observations, CAP 1.2 alerts
+and Croissant dataset cards, plus ONNX model cards once the models arrive. The full table is in
+[the architecture doc](docs/ECOLISTEN_SYSTEM_ARCHITECTURE.md#data-standards).
+
 ## Team
 
 EcoListen was started by **Team #4 "Xin Chào 안녕"** at the **JNU–VKU CoLab Global Net-Zero Hackathon
