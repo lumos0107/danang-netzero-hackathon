@@ -25,7 +25,7 @@
     "http_502": "The server cannot be reached.",
     "sign_in_required": "Please sign in with a sample account first.",
     "staff_only": "This area is for moderators and administrators. Sign in as staff.",
-    "corp_only": "This area is for project developers. Sign in as a developer.",
+    "corp_only": "This area is for corp accounts. Sign in as a corp.",
     "moderator_only": "Only a moderator can do this.",
     "role_not_allowed": "Your role cannot do this at this step.",
     "organisation_out_of_scope": "You do not belong to this organisation.",
@@ -127,7 +127,7 @@
     "member": "Member",
     "resident": "Resident",
     "system": "System",
-    "developer": "Developer"
+    "developer": "Corp"
   },
   "orgRole": {
     "owner": "Owner",
@@ -226,7 +226,7 @@
       "close": "Report closed",
       "reopen": "Report reopened",
       "join": "Joined with a similar report",
-      "reply_developer": "Developer replied in public",
+      "reply_developer": "Corp replied in public",
       "reply_moderator": "Moderator replied",
       "reply_resident": "Resident replied",
       "identity_viewed": "Contact details opened by a moderator",
@@ -290,7 +290,7 @@
       "listen": "The detector checks each 1-second window.",
       "merge": "Windows close in time become one event.",
       "review": "A moderator listens and decides.",
-      "alert": "Rangers and the developer are told. The public sees it after 72 h, on a 0.1° grid.",
+      "alert": "Rangers and the corp are told. The public sees it after 72 h, on a 0.1° grid.",
       "field_check": "A ranger checks the place.",
       "close": "The log is locked."
     },
@@ -301,7 +301,7 @@
       "waiting": "Waiting: {who}",
       "person": "A moderator decides",
       "publicAfter": "Public after {date}",
-      "alertWho": "Rangers, developer",
+      "alertWho": "Rangers, corp",
       "ranger": "Ranger visits the place",
       "lockOnClose": "Locked when closed",
       "locked": "Log locked"
@@ -568,7 +568,7 @@
     "breadcrumb": "Breadcrumb",
     "map": "Map",
     "reserveBadge": "Protected area in the commune",
-    "developer": "Developer",
+    "developer": "Corp",
     "sampleOwner": "sample company",
     "reportHere": "Report an issue here",
     "where": {
@@ -584,7 +584,7 @@
       "notYet": "Not yet",
       "progress": "{pct}% built",
       "running": "Running",
-      "onHold": "On hold: the developer must wait for more recordings before a decision."
+      "onHold": "On hold: the corp must wait for more recordings before a decision."
     },
     "heard": {
       "title": "What we heard here this week",
@@ -623,7 +623,7 @@
     },
     "say": {
       "title": "Have your say",
-      "open": "Comments close on {date}. The developer must answer every question in public.",
+      "open": "Comments close on {date}. The corp must answer every question in public.",
       "closed": "There is no open consultation now. You can still report an issue at any time.",
       "comment": "Write a comment"
     },
@@ -666,7 +666,7 @@
     "contact": "Phone or email",
     "optional": "Optional. Only moderators can see it.",
     "private": "Keep my name private",
-    "privateHint": "The developer and the public will not see your contact details.",
+    "privateHint": "The corp and the public will not see your contact details.",
     "send": "Send report",
     "next": {
       "title": "What happens next",
@@ -713,7 +713,7 @@
       "receivedHint": "You got a code",
       "checked": "A moderator checked it",
       "checkedHint": "A person reads it within 3 days",
-      "fixing": "The developer is fixing it",
+      "fixing": "The corp is fixing it",
       "fixingHint": "Reply due by {due}",
       "closed": "Closed by a moderator",
       "closedHint": "You can reopen it if the problem comes back.",
@@ -722,11 +722,11 @@
     },
     "identityViewed": "A moderator opened your contact details to check this report. This is logged.",
     "replies": "Replies",
-    "developer": "Developer",
+    "developer": "Corp",
     "author": {
       "moderator": "Moderator",
       "resident": "You",
-      "developer": "Developer"
+      "developer": "Corp"
     },
     "noReplies": "No reply yet.",
     "signedInAs": "You are signed in as {name}, so you cannot reply as a resident here.",
@@ -738,7 +738,7 @@
       "fixed": "It is fixed",
       "reopen": "Reopen this report"
     },
-    "hidden": "Your name is hidden from the developer."
+    "hidden": "Your name is hidden from the corp."
   },
   "documents": {
     "title": "Plans and documents",
@@ -755,12 +755,12 @@
     },
     "scheduleTitle": "Construction schedule",
     "scheduleHint": "Work stops at dawn during these months.",
-    "commentCount": "{n} comments · {answered} answered by the developer",
+    "commentCount": "{n} comments · {answered} answered by the corp",
     "say": {
       "title": "Have your say",
       "by": "Send a question or suggest a change by {date}.",
       "comment": "Write a comment",
-      "public": "The developer answers every comment in public."
+      "public": "The corp answers every comment in public."
     },
     "plan": {
       "title": "Official plan (real document)",
@@ -948,7 +948,7 @@
       },
       "alerts": {
         "title": "Nature alerts",
-        "subtitle": "Developers see the result of each step. Moderators decide.",
+        "subtitle": "The corp sees the result of each step. Moderators decide.",
         "none": "No alert for this project.",
         "step": "Step {n} of 7",
         "closed": "Closed",
@@ -994,7 +994,7 @@
         "zones": "Nature sensitivity",
         "communes": "Tree cover and protected areas",
         "pins": "Candidate sites",
-        "noRecorders": "Recorder points are never shown, not even to developers."
+        "noRecorders": "Recorder points are never shown, not even to the corp."
       },
       "yes": "Yes",
       "no": "No",
@@ -1183,7 +1183,7 @@
       "author": {
         "moderator": "Moderator",
         "resident": "Resident",
-        "developer": "Developer"
+        "developer": "Corp"
       },
       "reply": {
         "title": "Your public reply",
@@ -1283,9 +1283,9 @@
     "author": {
       "moderator": "Moderator",
       "resident": "Resident",
-      "developer": "Developer"
+      "developer": "Corp"
     },
-    "reply": "Write to the resident and the developer",
+    "reply": "Write to the resident and the corp",
     "send": "Send",
     "checks": {
       "title": "Checks",
@@ -1299,7 +1299,7 @@
     "reporter": {
       "title": "Reporter",
       "private": "The reporter asked to stay private. Contact details are hidden from everyone but moderators.",
-      "hidden": "Contact details are hidden from the developer and the public.",
+      "hidden": "Contact details are hidden from the corp and the public.",
       "show": "Show contact details and pinned place",
       "point": "Pinned place",
       "noPoint": "The resident did not pin a place.",
@@ -1309,7 +1309,7 @@
     },
     "decide": {
       "title": "Decision",
-      "accept": "Accept and send to developer",
+      "accept": "Accept and send to the corp",
       "join": "Join with {code}",
       "close": "Close the report",
       "reject": "Reject with a reason",
@@ -1318,7 +1318,7 @@
       "closed": "Closed. The resident can reopen it with the report code.",
       "moderatorOnly": "Only a moderator can accept, join, reject or close a report."
     },
-    "privacy": "Name and phone number are hidden from the developer."
+    "privacy": "Name and phone number are hidden from the corp."
   },
   "adminDocs": {
     "title": "Document approval",
@@ -1372,7 +1372,7 @@
     "task": {
       "visit_place": "Visit the reported place",
       "compare_hours": "Compare work hours with sound data",
-      "agree_fix": "Agree on a fix with the developer",
+      "agree_fix": "Agree on a fix with the corp",
       "publish_result": "Publish the result for residents"
     },
     "owner": {
@@ -1514,7 +1514,7 @@
     },
     "hero": {
       "title": "Listen to the forest <hl>before building</hl>, and keep listening after.",
-      "lead": "EcoListen links residents, developers and rangers around energy projects in forests. A public map shows every plant and commune, recorders flag gunshots and gibbon calls, and a person confirms every alert before anyone acts on it.",
+      "lead": "EcoListen links residents, corps and rangers around energy projects in forests. A public map shows every plant and commune, recorders flag gunshots and gibbon calls, and a person confirms every alert before anyone acts on it.",
       "map": "Open the map",
       "report": "Report an issue",
       "signIn": "Sign in: companies and staff",
