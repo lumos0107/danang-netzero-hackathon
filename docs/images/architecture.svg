@@ -1,162 +1,298 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
-  <title>EcoListen phase-0 architecture</title>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#4A5A52"/>
-    </marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#C0392B"/>
-    </marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#126048"/>
-    </marker>
-    <style>
-      .t{font-size:15px;font-weight:700;fill:#13231B}
-      .s{font-size:12.5px;fill:#4A5A52}
-      .h{font-size:13px;font-weight:700;letter-spacing:.06em;fill:#126048}
-      .box{fill:#FFFFFF;stroke:#C9D6CE;stroke-width:1.2}
-      .warn{fill:#FFF6E8;stroke:#E2A54B;stroke-width:1.2}
-      .ln{stroke:#4A5A52;stroke-width:1.6;fill:none}
-    </style>
-  </defs>
-  <rect width="1280" height="760" fill="#F6F8F4"/>
-  <text x="40" y="44" font-size="24" font-weight="800" fill="#13231B">EcoListen · phase 0 (one laptop, demo for 29 Dec 2026)</text>
-  <text x="40" y="68" class="s">What runs today. Red: sound and events · green: public data · grey: requests with a role. Sample data and simulated events are labelled in the UI.</text>
-
-  <!-- column headings -->
-  <text x="40" y="106" class="h">PEOPLE AND SOUND</text>
-  <text x="330" y="106" class="h">WEB · NEXT.JS + MAPLIBRE (VI / EN / KO)</text>
-  <text x="680" y="106" class="h">API · FASTAPI MODULES</text>
-  <text x="1040" y="106" class="h">DATA AND OUTSIDE</text>
-
-  <!-- docker boundary -->
-  <rect x="312" y="124" width="700" height="600" rx="18" fill="none" stroke="#126048" stroke-dasharray="7 6" stroke-width="1.4"/>
-  <text x="326" y="716" class="s">Docker Compose inside WSL · web :3000 · api :8000 · PostgreSQL :5432</text>
-
-  <!-- people -->
-  <rect class="box" x="40" y="130" width="240" height="78" rx="12"/>
-  <text x="56" y="158" class="t">Phone + laptop mic</text>
-  <text x="56" y="180" class="s">A phone plays a clip ~1 m away;</text>
-  <text x="56" y="197" class="s">1-s WAV chunks → /api/ingest</text>
-
-  <rect class="box" x="40" y="236" width="240" height="78" rx="12"/>
-  <text x="56" y="264" class="t">Residents</text>
-  <text x="56" y="286" class="s">No account. Map, report, follow</text>
-  <text x="56" y="303" class="s">a report with a private key</text>
-
-  <rect class="box" x="40" y="342" width="240" height="78" rx="12"/>
-  <text x="56" y="370" class="t">Corp</text>
-  <text x="56" y="392" class="s">Owner, site manager, contractor,</text>
-  <text x="56" y="409" class="s">consultant (sample personas)</text>
-
-  <rect class="box" x="40" y="448" width="240" height="78" rx="12"/>
-  <text x="56" y="476" class="t">Moderators and rangers</text>
-  <text x="56" y="498" class="s">Confirm every alert (step 4),</text>
-  <text x="56" y="515" class="s">check the field (step 6)</text>
-
-  <rect class="box" x="40" y="554" width="240" height="78" rx="12"/>
-  <text x="56" y="582" class="t">Judges and the public</text>
-  <text x="56" y="604" class="s">Landing page /about: what runs</text>
-  <text x="56" y="621" class="s">and what is design</text>
-
-  <!-- web sites -->
-  <rect class="box" x="330" y="130" width="300" height="118" rx="12"/>
-  <text x="346" y="158" class="t">Resident site  /{locale}</text>
-  <text x="346" y="180" class="s">Map of 42 plants + 13 candidates</text>
-  <text x="346" y="197" class="s">Report (anonymous, pin on map)</text>
-  <text x="346" y="214" class="s">Check a report · Documents</text>
-  <text x="346" y="231" class="s">Landing page /about</text>
-
-  <rect class="box" x="330" y="268" width="300" height="118" rx="12"/>
-  <text x="346" y="296" class="t">Corp site  /{locale}/corp/…</text>
-  <text x="346" y="318" class="s">Org → region → project in the URL</text>
-  <text x="346" y="335" class="s">Alerts (zone only), reports, commitments</text>
-  <text x="346" y="352" class="s">Decision support: avoid / survey more</text>
-  <text x="346" y="369" class="s">Sensitivity, team, documents</text>
-
-  <rect class="box" x="330" y="406" width="300" height="134" rx="12"/>
-  <text x="346" y="434" class="t">Admin site  /{locale}/admin</text>
-  <text x="346" y="456" class="s">Queue by urgency · reports · audit log</text>
-  <text x="346" y="473" class="s">Live listen: level meter, 1-s WAV chunks</text>
-  <text x="346" y="490" class="s">Event page: 7-step graph ⇄ list,</text>
-  <text x="346" y="507" class="s">spectrogram player, reviewer actions</text>
-  <text x="346" y="524" class="s">Devices: ONNX models 0/3</text>
-
-  <rect class="warn" x="330" y="560" width="300" height="72" rx="12"/>
-  <text x="346" y="588" class="t">Map base layer</text>
-  <text x="346" y="610" class="s">Vietmap through the API proxy;</text>
-  <text x="346" y="626" class="s">OpenFreeMap when Vietmap refuses tiles</text>
-
-  <!-- api modules -->
-  <rect class="box" x="680" y="130" width="310" height="72" rx="12"/>
-  <text x="696" y="158" class="t">ingest + detectors</text>
-  <text x="696" y="180" class="s">Loudness threshold today (UI says so);</text>
-  <text x="696" y="196" class="s">ONNX slot loads models when delivered</text>
-
-  <rect class="box" x="680" y="216" width="310" height="72" rx="12"/>
-  <text x="696" y="244" class="t">events</text>
-  <text x="696" y="266" class="s">7-step state machine, merge within 2 s,</text>
-  <text x="696" y="282" class="s">clips, hash-chained log locked on close</text>
-
-  <rect class="box" x="680" y="302" width="310" height="56" rx="12"/>
-  <text x="696" y="328" class="t">reports</text>
-  <text x="696" y="347" class="s">Reporter hidden; only moderators close</text>
-
-  <rect class="box" x="680" y="372" width="310" height="56" rx="12"/>
-  <text x="696" y="398" class="t">decisions</text>
-  <text x="696" y="417" class="s">Ruleset da-nang-0.1, 5–95 % range, not AI</text>
-
-  <rect class="box" x="680" y="442" width="310" height="56" rx="12"/>
-  <text x="696" y="468" class="t">identity + corp scopes</text>
-  <text x="696" y="487" class="s">Persona cookie; person ↔ org ↔ project</text>
-
-  <rect class="box" x="680" y="512" width="310" height="56" rx="12"/>
-  <text x="696" y="538" class="t">sites / public</text>
-  <text x="696" y="557" class="s">Species on 0.1° grid, 72 h delay, no recorder</text>
-
-  <rect class="box" x="680" y="582" width="310" height="56" rx="12"/>
-  <text x="696" y="608" class="t">basemap proxy</text>
-  <text x="696" y="627" class="s">Adds the Vietmap key server-side only</text>
-
-  <!-- data -->
-  <rect class="box" x="1040" y="216" width="200" height="72" rx="12"/>
-  <text x="1056" y="244" class="t">PostgreSQL 18</text>
-  <text x="1056" y="266" class="s">Events, reports, log,</text>
-  <text x="1056" y="282" class="s">people, projects</text>
-
-  <rect class="box" x="1040" y="372" width="200" height="72" rx="12"/>
-  <text x="1056" y="400" class="t">Reference data</text>
-  <text x="1056" y="422" class="s">data/reference CSV,</text>
-  <text x="1056" y="438" class="s">configs/ rulesets</text>
-
-  <rect class="box" x="1040" y="470" width="200" height="72" rx="12"/>
-  <text x="1056" y="498" class="t">Zenodo (CC BY 4.0)</text>
-  <text x="1056" y="520" class="s">3 real clips, fetched once,</text>
-  <text x="1056" y="536" class="s">SHA-256 checked, not in git</text>
-
-  <rect class="box" x="1040" y="566" width="200" height="72" rx="12"/>
-  <text x="1056" y="594" class="t">Vietmap · OpenFreeMap</text>
-  <text x="1056" y="616" class="s">Vector tiles; OSM data</text>
-  <text x="1056" y="632" class="s">for the open fallback</text>
-
-  <!-- arrows: people to web -->
-  <path class="ln" d="M280 275H312V189H328" marker-end="url(#a)"/>
-  <path class="ln" d="M280 381H312V327H328" marker-end="url(#a)"/>
-  <path class="ln" d="M280 487H328" marker-end="url(#a)"/>
-  <path class="ln" d="M280 593H300V231H328" marker-end="url(#a)" stroke-dasharray="4 4"/>
-  <!-- sound path -->
-  <path d="M280 169H296V119H660V166H678" fill="none" stroke="#C0392B" stroke-width="2" marker-end="url(#r)"/>
-  <!-- web to api -->
-  <path class="ln" d="M630 327H655V400H678" marker-end="url(#a)"/>
-  <path class="ln" d="M630 473H655V252H678" marker-end="url(#a)"/>
-  <path class="ln" d="M630 596H678" marker-end="url(#a)"/>
-  <path d="M630 189H648V540H678" fill="none" stroke="#126048" stroke-width="1.8" marker-end="url(#g)"/>
-  <!-- detector to events -->
-  <path d="M835 202V214" stroke="#C0392B" stroke-width="2" marker-end="url(#r)"/>
-  <!-- api to data -->
-  <path class="ln" d="M990 252H1038" marker-end="url(#a)"/>
-  <path class="ln" d="M990 400H1038" marker-end="url(#a)"/>
-  <path class="ln" d="M990 260H1010V506H1038" marker-end="url(#a)" stroke-dasharray="4 4"/>
-  <path class="ln" d="M990 610H1038" marker-end="url(#a)"/>
-  <text x="1040" y="664" class="s">Dashed: once, at setup</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1024" viewBox="0 0 1660 1024" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif">
+<title>EcoListen phase-0 architecture</title>
+<desc>People and sound sources use three web sites (Next.js) that call a FastAPI API of ten modules; the API keeps state in PostgreSQL, reads reference files, fetches three Zenodo clips once and proxies Vietmap tiles.</desc>
+<defs>
+<filter id="sh" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#D5DCE6"/></pattern>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E11D48"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4F46E5"/></marker>
+<linearGradient id="logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F9E63"/><stop offset="1" stop-color="#1B6B44"/></linearGradient>
+</defs>
+<rect width="1660" height="1024" fill="#F8FAFC"/>
+<rect y="104" width="1660" height="920" fill="url(#dots)"/>
+<rect width="1660" height="104" fill="#FFFFFF"/>
+<path d="M0 104.5H1660" stroke="#E2E8F0"/>
+<rect x="24" y="22" width="58" height="58" rx="15" fill="url(#logo)"/>
+<g transform="translate(37 35) scale(1.3333333333333333)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></g>
+<text x="100" y="50" font-size="26" fill="#0F172A" font-weight="800">EcoListen · Phase-0 architecture</text>
+<rect x="524" y="28" width="308" height="28" rx="14" fill="#ECFDF3" stroke="#86D9A8"/>
+<text x="538" y="47" font-size="13.5" fill="#15803D" font-weight="600">Runs today on one laptop · pitch 29 Dec 2026</text>
+<text x="100" y="80" font-size="14.5" fill="#475569">Next.js web and FastAPI API in Docker Compose inside WSL. Every alert waits for a person; sample data and simulated events are labelled in the UI.</text>
+<path d="M1062 43H1096" stroke="#E11D48" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="1106" y="48" font-size="14" fill="#334155">Sound path (1-s WAV)</text>
+<path d="M1288 43H1322" stroke="#4F46E5" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="1332" y="48" font-size="14" fill="#334155">Outside call via the API</text>
+<path d="M1528 43H1562" stroke="#64748B" stroke-width="2.5"/>
+<text x="1572" y="48" font-size="14" fill="#334155">Request</text>
+<rect x="24" y="140" width="332" height="536" rx="18" fill="#FFF8EB" fill-opacity="0.55" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="48" y="125" width="174" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+<circle cx="66" cy="140" r="4.5" fill="#F59E0B"/>
+<text x="79" y="145" font-size="15" fill="#0F172A" font-weight="700">People and sound</text>
+<rect x="480" y="140" width="332" height="536" rx="18" fill="#EFF5FF" fill-opacity="0.55" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="504" y="125" width="252" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+<circle cx="522" cy="140" r="4.5" fill="#2563EB"/>
+<text x="535" y="145" font-size="15" fill="#0F172A" font-weight="700">Web · Next.js 16 · vi / en / ko</text>
+<rect x="936" y="140" width="700" height="536" rx="18" fill="#F1F2FF" fill-opacity="0.55" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="960" y="125" width="283" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+<circle cx="978" cy="140" r="4.5" fill="#4F46E5"/>
+<text x="991" y="145" font-size="15" fill="#0F172A" font-weight="700">API · FastAPI · 10 modules · :8000</text>
+<rect x="24" y="768" width="1612" height="208" rx="18" fill="#EFFCF3" fill-opacity="0.55" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="48" y="753" width="225" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+<circle cx="66" cy="768" r="4.5" fill="#16A34A"/>
+<text x="79" y="773" font-size="15" fill="#0F172A" font-weight="700">Data and outside sources</text>
+<rect x="40" y="802" width="780" height="158" rx="14" fill="#FFFFFF" fill-opacity="0.6" stroke="#86EFAC" stroke-width="1.2"/>
+<rect x="56" y="789" width="192" height="26" rx="13" fill="#FFFFFF" stroke="#BBF7D0"/>
+<circle cx="72" cy="802" r="4" fill="#16A34A"/>
+<text x="84" y="806.5" font-size="13" fill="#14532D" font-weight="700">Docker Compose in WSL</text>
+<rect x="840" y="802" width="780" height="158" rx="14" fill="#FFFFFF" fill-opacity="0.6" stroke="#86EFAC" stroke-width="1.2"/>
+<rect x="856" y="789" width="200" height="26" rx="13" fill="#FFFFFF" stroke="#BBF7D0"/>
+<circle cx="872" cy="802" r="4" fill="#16A34A"/>
+<text x="884" y="806.5" font-size="13" fill="#14532D" font-weight="700">Outside, over the internet</text>
+<path d="M340 232 L494 232" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="372" y="221" width="92" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="418" y="236" font-size="11.5" fill="#1E293B" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">no account</text>
+<path d="M340 356 L494 356" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="365.5" y="345" width="105" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="418" y="360" font-size="11.5" fill="#1E293B" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">demo sign-in</text>
+<path d="M340 480 L494 480" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="365.5" y="469" width="105" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="418" y="484" font-size="11.5" fill="#1E293B" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">demo sign-in</text>
+<path d="M340 604 L494 604" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<rect x="372" y="593" width="92" height="22" rx="11" fill="#FFF1F2" stroke="#FECDD3"/>
+<text x="418" y="608" font-size="11.5" fill="#BE123C" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">sound ~1 m</text>
+<path d="M796 232 L874 232" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M796 480 L874 480" fill="none" stroke="#64748B" stroke-width="2"/>
+<path d="M874 232V480" stroke="#64748B" stroke-width="2"/>
+<path d="M796 356 L934 356" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="824.5" y="283" width="99" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="874" y="298" font-size="11.5" fill="#1E293B" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">REST /api/*</text>
+<path d="M796 604 L950 604" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<rect x="838" y="593" width="72" height="22" rx="11" fill="#FFF1F2" stroke="#FECDD3"/>
+<text x="874" y="608" font-size="11.5" fill="#BE123C" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">1-s WAV</text>
+<path d="M976 676 L976 712 L400 712 L400 830" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="470.5" y="701" width="179" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="560" y="716" font-size="11.5" fill="#1E293B" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">SQL · state + audit log</text>
+<path d="M1016 676 L1016 736 L740 736 L740 830" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="824" y="725" width="112" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="880" y="740" font-size="11.5" fill="#1E293B" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">configs · CSV</text>
+<path d="M1180 676 L1180 830" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ai)"/>
+<rect x="1124" y="701" width="112" height="22" rx="11" fill="#EEF2FF" stroke="#C7D2FE"/>
+<text x="1180" y="716" font-size="11.5" fill="#4338CA" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">3 clips, once</text>
+<path d="M1500 676 L1500 830" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ai)"/>
+<rect x="1447.5" y="701" width="105" height="22" rx="11" fill="#EEF2FF" stroke="#C7D2FE"/>
+<text x="1500" y="716" font-size="11.5" fill="#4338CA" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">raster tiles</text>
+<rect x="40" y="176" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="40" y="190" width="4" height="84" rx="2" fill="#F59E0B"/>
+<rect x="58" y="192" width="38" height="38" rx="10" fill="#FEF3C7"/>
+<g transform="translate(65 199) scale(1)" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14c2.9.3 5 2.8 5 6"/></g>
+<text x="110" y="210" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Residents and the public</text>
+<text x="110" y="231" font-size="12.5" fill="#64748B">Map, report an issue, follow it</text>
+<text x="110" y="248" font-size="12.5" fill="#64748B">with a private key; /about page</text>
+<rect x="58" y="256" width="85" height="22" rx="7" fill="#FEF3C7"/>
+<text x="69" y="271.5" font-size="12" fill="#B45309" font-weight="600">No account</text>
+<text x="324" y="271.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">browser</text>
+<rect x="40" y="300" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="40" y="314" width="4" height="84" rx="2" fill="#F59E0B"/>
+<rect x="58" y="316" width="38" height="38" rx="10" fill="#FEF3C7"/>
+<g transform="translate(65 323) scale(1)" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></g>
+<text x="110" y="334" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Corp users</text>
+<text x="110" y="355" font-size="12.5" fill="#64748B">Owner, site manager, contractor,</text>
+<text x="110" y="372" font-size="12.5" fill="#64748B">consultant (sample personas)</text>
+<rect x="58" y="380" width="90" height="22" rx="7" fill="#FEF3C7"/>
+<text x="69" y="395.5" font-size="12" fill="#B45309" font-weight="600">Sample data</text>
+<text x="324" y="395.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">browser</text>
+<rect x="40" y="424" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="40" y="438" width="4" height="84" rx="2" fill="#F59E0B"/>
+<rect x="58" y="440" width="38" height="38" rx="10" fill="#FEF3C7"/>
+<g transform="translate(65 447) scale(1)" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></g>
+<text x="110" y="458" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Moderators and rangers</text>
+<text x="110" y="479" font-size="12.5" fill="#64748B">Confirm every alert (step 4),</text>
+<text x="110" y="496" font-size="12.5" fill="#64748B">check the field (step 6)</text>
+<rect x="58" y="504" width="101" height="22" rx="7" fill="#FEF3C7"/>
+<text x="69" y="519.5" font-size="12" fill="#B45309" font-weight="600">Human review</text>
+<text x="324" y="519.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">browser</text>
+<rect x="40" y="548" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="40" y="562" width="4" height="84" rx="2" fill="#E11D48"/>
+<rect x="58" y="564" width="38" height="38" rx="10" fill="#FFE4E6"/>
+<g transform="translate(65 571) scale(1)" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></g>
+<text x="110" y="582" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Phone and laptop mic</text>
+<text x="110" y="603" font-size="12.5" fill="#64748B">A phone plays a real clip about</text>
+<text x="110" y="620" font-size="12.5" fill="#64748B">1 m from the laptop microphone</text>
+<rect x="58" y="628" width="96" height="22" rx="7" fill="#FFE4E6"/>
+<text x="69" y="643.5" font-size="12" fill="#BE123C" font-weight="600">Sound source</text>
+<text x="324" y="643.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">demo</text>
+<rect x="496" y="176" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="496" y="190" width="4" height="84" rx="2" fill="#2563EB"/>
+<rect x="514" y="192" width="38" height="38" rx="10" fill="#DBEAFE"/>
+<g transform="translate(521 199) scale(1)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3z"/><path d="M9 3.5v14M15 6.5v14"/></g>
+<text x="566" y="210" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Resident site</text>
+<text x="566" y="231" font-size="12.5" fill="#64748B">MapLibre map: 42 plants, 13</text>
+<text x="566" y="248" font-size="12.5" fill="#64748B">candidates; report and check it</text>
+<rect x="514" y="256" width="56" height="22" rx="7" fill="#DBEAFE"/>
+<text x="525" y="271.5" font-size="12" fill="#1D4ED8" font-weight="600">Public</text>
+<text x="780" y="271.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">:3000 /{locale}</text>
+<rect x="496" y="300" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="496" y="314" width="4" height="84" rx="2" fill="#2563EB"/>
+<rect x="514" y="316" width="38" height="38" rx="10" fill="#DBEAFE"/>
+<g transform="translate(521 323) scale(1)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></g>
+<text x="566" y="334" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Corp site</text>
+<text x="566" y="355" font-size="12.5" fill="#64748B">Org → region → project in the URL;</text>
+<text x="566" y="372" font-size="12.5" fill="#64748B">alerts by zone, decision support</text>
+<rect x="514" y="380" width="84" height="22" rx="7" fill="#DBEAFE"/>
+<text x="525" y="395.5" font-size="12" fill="#1D4ED8" font-weight="600">Corp scope</text>
+<text x="780" y="395.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/{locale}/corp/…</text>
+<rect x="496" y="424" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="496" y="438" width="4" height="84" rx="2" fill="#2563EB"/>
+<rect x="514" y="440" width="38" height="38" rx="10" fill="#DBEAFE"/>
+<g transform="translate(521 447) scale(1)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3.5"/></g>
+<text x="566" y="458" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Admin site</text>
+<text x="566" y="479" font-size="12.5" fill="#64748B">Queue by urgency, 7-step event</text>
+<text x="566" y="496" font-size="12.5" fill="#64748B">page, reports, devices, audit log</text>
+<rect x="514" y="504" width="48" height="22" rx="7" fill="#DBEAFE"/>
+<text x="525" y="519.5" font-size="12" fill="#1D4ED8" font-weight="600">Staff</text>
+<text x="780" y="519.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/{locale}/admin</text>
+<rect x="496" y="548" width="300" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="496" y="562" width="4" height="84" rx="2" fill="#E11D48"/>
+<rect x="514" y="564" width="38" height="38" rx="10" fill="#FFE4E6"/>
+<g transform="translate(521 571) scale(1)" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6.5 5 13L17 12h4"/></g>
+<text x="566" y="582" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Live listen</text>
+<text x="566" y="603" font-size="12.5" fill="#64748B">Level meter in the admin site;</text>
+<text x="566" y="620" font-size="12.5" fill="#64748B">sends the mic in 1-s WAV chunks</text>
+<rect x="514" y="628" width="85" height="22" rx="7" fill="#FFE4E6"/>
+<text x="525" y="643.5" font-size="12" fill="#BE123C" font-weight="600">Sound path</text>
+<text x="780" y="643.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/admin/live</text>
+<rect x="952" y="176" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="952" y="190" width="4" height="84" rx="2" fill="#4F46E5"/>
+<rect x="970" y="192" width="38" height="38" rx="10" fill="#E0E7FF"/>
+<g transform="translate(977 199) scale(1)" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5l1.8 1.8 3-3.3M3.5 13.5l1.8 1.8 3-3.3M11.5 7h9M11.5 14h9M11.5 20h9M4.5 20h2"/></g>
+<text x="1022" y="210" font-size="15.5" fill="#0F172A" font-weight="700" class="title">events</text>
+<text x="1022" y="231" font-size="12.5" fill="#64748B">7 steps; windows within 2 s merge;</text>
+<text x="1022" y="248" font-size="12.5" fill="#64748B">the log is locked on close</text>
+<rect x="970" y="256" width="101" height="22" rx="7" fill="#E0E7FF"/>
+<text x="981" y="271.5" font-size="12" fill="#4338CA" font-weight="600">Human review</text>
+<text x="1262" y="271.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/events</text>
+<rect x="1294" y="176" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="1294" y="190" width="4" height="84" rx="2" fill="#4F46E5"/>
+<rect x="1312" y="192" width="38" height="38" rx="10" fill="#E0E7FF"/>
+<g transform="translate(1319 199) scale(1)" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11.5H9.5L4 20.5z"/><path d="M8 9h8M8 12.3h5"/></g>
+<text x="1364" y="210" font-size="15.5" fill="#0F172A" font-weight="700" class="title">reports</text>
+<text x="1364" y="231" font-size="12.5" fill="#64748B">The reporter stays hidden from the</text>
+<text x="1364" y="248" font-size="12.5" fill="#64748B">corp; only a moderator closes</text>
+<rect x="1312" y="256" width="74" height="22" rx="7" fill="#E0E7FF"/>
+<text x="1323" y="271.5" font-size="12" fill="#4338CA" font-weight="600">Residents</text>
+<text x="1604" y="271.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/reports</text>
+<rect x="952" y="300" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="952" y="314" width="4" height="84" rx="2" fill="#7C3AED"/>
+<rect x="970" y="316" width="38" height="38" rx="10" fill="#EDE9FE"/>
+<g transform="translate(977 323) scale(1)" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7 20.5h10M5.5 7h13M12 5l0 2"/><path d="M5.5 7l-3 6.5a3 3 0 0 0 6 0zM18.5 7l-3 6.5a3 3 0 0 0 6 0z"/></g>
+<text x="1022" y="334" font-size="15.5" fill="#0F172A" font-weight="700" class="title">decisions</text>
+<text x="1022" y="355" font-size="12.5" fill="#64748B">Ruleset da-nang-0.1: avoid or survey</text>
+<text x="1022" y="372" font-size="12.5" fill="#64748B">more, shown as a range, not AI</text>
+<rect x="970" y="380" width="62" height="22" rx="7" fill="#EDE9FE"/>
+<text x="981" y="395.5" font-size="12" fill="#6D28D9" font-weight="600">Ruleset</text>
+<text x="1262" y="395.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/corp/…</text>
+<rect x="1294" y="300" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="1294" y="314" width="4" height="84" rx="2" fill="#4F46E5"/>
+<rect x="1312" y="316" width="38" height="38" rx="10" fill="#E0E7FF"/>
+<g transform="translate(1319 323) scale(1)" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5l9-9M16.5 7l3 3M14 9.5l2 2"/></g>
+<text x="1364" y="334" font-size="15.5" fill="#0F172A" font-weight="700" class="title">identity + corp</text>
+<text x="1364" y="355" font-size="12.5" fill="#64748B">Persona cookie (demo sign-in);</text>
+<text x="1364" y="372" font-size="12.5" fill="#64748B">person ↔ org ↔ project scopes</text>
+<rect x="1312" y="380" width="51" height="22" rx="7" fill="#E0E7FF"/>
+<text x="1323" y="395.5" font-size="12" fill="#4338CA" font-weight="600">Roles</text>
+<text x="1604" y="395.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/corp</text>
+<rect x="952" y="424" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="952" y="438" width="4" height="84" rx="2" fill="#2563EB"/>
+<rect x="970" y="440" width="38" height="38" rx="10" fill="#DBEAFE"/>
+<g transform="translate(977 447) scale(1)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></g>
+<text x="1022" y="458" font-size="15.5" fill="#0F172A" font-weight="700" class="title">admin</text>
+<text x="1022" y="479" font-size="12.5" fill="#64748B">Operations, alerts, documents,</text>
+<text x="1022" y="496" font-size="12.5" fill="#64748B">devices, users and the audit log</text>
+<rect x="970" y="504" width="48" height="22" rx="7" fill="#DBEAFE"/>
+<text x="981" y="519.5" font-size="12" fill="#1D4ED8" font-weight="600">Staff</text>
+<text x="1262" y="519.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/admin</text>
+<rect x="1294" y="424" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="1294" y="438" width="4" height="84" rx="2" fill="#0D9488"/>
+<rect x="1312" y="440" width="38" height="38" rx="10" fill="#CCFBF1"/>
+<g transform="translate(1319 447) scale(1)" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></g>
+<text x="1364" y="458" font-size="15.5" fill="#0F172A" font-weight="700" class="title">sites · public</text>
+<text x="1364" y="479" font-size="12.5" fill="#64748B">Species on a 0.1° grid, 72 h after</text>
+<text x="1364" y="496" font-size="12.5" fill="#64748B">a person confirms them</text>
+<rect x="1312" y="504" width="56" height="22" rx="7" fill="#CCFBF1"/>
+<text x="1323" y="519.5" font-size="12" fill="#0F766E" font-weight="600">Public</text>
+<text x="1604" y="519.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/map</text>
+<rect x="952" y="548" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="952" y="562" width="4" height="84" rx="2" fill="#E11D48"/>
+<rect x="970" y="564" width="38" height="38" rx="10" fill="#FFE4E6"/>
+<g transform="translate(977 571) scale(1)" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></g>
+<text x="1022" y="582" font-size="15.5" fill="#0F172A" font-weight="700" class="title">ingest + detectors</text>
+<text x="1022" y="603" font-size="12.5" fill="#64748B">Loudness threshold today;</text>
+<text x="1022" y="620" font-size="12.5" fill="#64748B">0 of 3 ONNX models delivered</text>
+<rect x="970" y="628" width="71" height="22" rx="7" fill="#FFE4E6"/>
+<text x="981" y="643.5" font-size="12" fill="#BE123C" font-weight="600">Sound in</text>
+<text x="1262" y="643.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/ingest</text>
+<rect x="1294" y="548" width="326" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="1294" y="562" width="4" height="84" rx="2" fill="#4F46E5"/>
+<rect x="1312" y="564" width="38" height="38" rx="10" fill="#E0E7FF"/>
+<g transform="translate(1319 571) scale(1)" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="1364" y="582" font-size="15.5" fill="#0F172A" font-weight="700" class="title">basemap proxy</text>
+<text x="1364" y="603" font-size="12.5" fill="#64748B">Vietmap raster tiles; OpenFreeMap</text>
+<text x="1364" y="620" font-size="12.5" fill="#64748B">when Vietmap refuses the key</text>
+<rect x="1312" y="628" width="96" height="22" rx="7" fill="#E0E7FF"/>
+<text x="1323" y="643.5" font-size="12" fill="#4338CA" font-weight="600">Key on server</text>
+<text x="1604" y="643.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">/api/basemap</text>
+<rect x="56" y="832" width="366" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="56" y="846" width="4" height="84" rx="2" fill="#0D9488"/>
+<rect x="74" y="848" width="38" height="38" rx="10" fill="#CCFBF1"/>
+<g transform="translate(81 855) scale(1)" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="126" y="866" font-size="15.5" fill="#0F172A" font-weight="700" class="title">PostgreSQL 18</text>
+<text x="126" y="887" font-size="12.5" fill="#64748B">Events, reports, audit log, people,</text>
+<text x="126" y="904" font-size="12.5" fill="#64748B">orgs and projects</text>
+<rect x="74" y="912" width="64" height="22" rx="7" fill="#CCFBF1"/>
+<text x="85" y="927.5" font-size="12" fill="#0F766E" font-weight="600">Storage</text>
+<text x="406" y="927.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">:5432</text>
+<rect x="438" y="832" width="366" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="438" y="846" width="4" height="84" rx="2" fill="#0D9488"/>
+<rect x="456" y="848" width="38" height="38" rx="10" fill="#CCFBF1"/>
+<g transform="translate(463 855) scale(1)" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></g>
+<text x="508" y="866" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Reference data in git</text>
+<text x="508" y="887" font-size="12.5" fill="#64748B">data/reference CSV, configs/regions</text>
+<text x="508" y="904" font-size="12.5" fill="#64748B">and configs/rulesets</text>
+<rect x="456" y="912" width="46" height="22" rx="7" fill="#CCFBF1"/>
+<text x="467" y="927.5" font-size="12" fill="#0F766E" font-weight="600">Files</text>
+<text x="788" y="927.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">read once</text>
+<rect x="856" y="832" width="366" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="856" y="846" width="4" height="84" rx="2" fill="#16A34A"/>
+<rect x="874" y="848" width="38" height="38" rx="10" fill="#DCFCE7"/>
+<g transform="translate(881 855) scale(1)" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 .3 8.5"/><path d="M12 12v8M9 17l3 3 3-3"/></g>
+<text x="926" y="866" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Zenodo recordings</text>
+<text x="926" y="887" font-size="12.5" fill="#64748B">3 real clips (CC BY 4.0), fetched once,</text>
+<text x="926" y="904" font-size="12.5" fill="#64748B">SHA-256 checked, not in git</text>
+<rect x="874" y="912" width="80" height="22" rx="7" fill="#DCFCE7"/>
+<text x="885" y="927.5" font-size="12" fill="#15803D" font-weight="600">Real audio</text>
+<text x="1206" y="927.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">at setup</text>
+<rect x="1238" y="832" width="366" height="112" rx="14" fill="#FFFFFF" stroke="#E5E9F0" filter="url(#sh)"/>
+<rect x="1238" y="846" width="4" height="84" rx="2" fill="#16A34A"/>
+<rect x="1256" y="848" width="38" height="38" rx="10" fill="#DCFCE7"/>
+<g transform="translate(1263 855) scale(1)" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g>
+<text x="1308" y="866" font-size="15.5" fill="#0F172A" font-weight="700" class="title">Vietmap · OpenFreeMap</text>
+<text x="1308" y="887" font-size="12.5" fill="#64748B">Raster tiles for Vietnam; OpenStreetMap</text>
+<text x="1308" y="904" font-size="12.5" fill="#64748B">data for the open fallback</text>
+<rect x="1256" y="912" width="75" height="22" rx="7" fill="#DCFCE7"/>
+<text x="1267" y="927.5" font-size="12" fill="#15803D" font-weight="600">Base map</text>
+<text x="1588" y="927.5" font-size="12" fill="#334155" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace">tiles</text>
+<circle cx="340" cy="232" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="340" cy="356" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="340" cy="480" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="340" cy="604" r="4.5" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+<circle cx="796" cy="232" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="796" cy="480" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="796" cy="356" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="796" cy="604" r="4.5" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+<circle cx="976" cy="676" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="1016" cy="676" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<circle cx="1180" cy="676" r="4.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="1500" cy="676" r="4.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="24" y="1004" font-size="12.5" fill="#64748B">Ports bind to 127.0.0.1 · the Vietmap key is added by the proxy and lives only in .env · recorder locations are never public · sample data and simulated events are labelled in the UI</text>
 </svg>
