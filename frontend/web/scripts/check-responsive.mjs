@@ -30,6 +30,7 @@ export const VISITS = [
   // residents, no account
   { persona: null, path: "/" },
   { persona: null, path: "/about" },
+  { persona: null, path: "/net-zero" },
   { persona: null, path: "/signin" },
   { persona: null, path: "/documents" },
   { persona: null, path: "/report" },

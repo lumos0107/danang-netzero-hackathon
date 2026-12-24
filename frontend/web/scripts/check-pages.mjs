@@ -39,6 +39,8 @@ const VISITS = [
   // residents, no account
   ["-", "/vi/"],
   ["-", "/en/about/"],
+  ["-", "/en/net-zero/"],
+  ["-", "/vi/net-zero/"],
   ["-", "/ko/signin/"],
   ["-", "/vi/documents/"],
   ["-", "/vi/report/"],

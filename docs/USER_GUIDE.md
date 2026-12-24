@@ -73,6 +73,16 @@ credited pictures and the measured model figures, not yet running in the app); a
 EcoListen, one card per stage; the roadmap; what runs in the demo versus what is still design; the data sources and
 licences; and the team with their universities. Buttons lead to the map, the report form and sign-in.
 
+### Net zero
+
+`/{locale}/net-zero` · linked as **How we count it** under the landing banner. No account needed.
+
+How EcoListen counts its climate figures, in three steps. **Listen**: the measured gunshot experiment, loudness
+threshold against the ResNet18 model (not running in the app yet), as bars and as a table, with the Zenodo dataset.
+**Act**: a calculator; pick a machine, how often and how long it is switched off and the grid, and read the energy
+saved, the recorder's own use, the net and the CO₂ (Estimated). **Measure**: one sample switch-off, OP-0002, through
+the four steps, from the recorder hearing it to the meter reading after (Sample data, Simulated).
+
 ### Sign in
 
 `/{locale}/signin`

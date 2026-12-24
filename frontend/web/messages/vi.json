@@ -1889,5 +1889,51 @@
     "banner": "Bản demo trực tuyến: ảnh chụp dữ liệu mẫu ngày {date, date, long}, chỉ để xem. Xác nhận cảnh báo, gửi phản ánh hay nghe micro cần chạy app đầy đủ bằng Docker; bản ghi âm không được công bố ở đây.",
     "bannerNoDate": "Bản demo trực tuyến: ảnh chụp dữ liệu mẫu, chỉ để xem. Xác nhận cảnh báo, gửi phản ánh hay nghe micro cần chạy app đầy đủ bằng Docker; bản ghi âm không được công bố ở đây.",
     "run": "Cách chạy app đầy đủ ↗"
+  },
+  "netzero": {
+    "about": "Về EcoListen",
+    "eyebrow": "Net-zero",
+    "title": "Mỗi kWh đều có nguồn.",
+    "lead": "Đo thật, ước tính hay mô phỏng: con số nào cũng ghi rõ.",
+    "evidence": {
+      "eyebrow": "1 · Nghe",
+      "title": "Ít cảnh báo sai hơn cho kiểm lâm.",
+      "lead": "Thử nghiệm có kiểm soát: {n} đoạn ghi, {g} tiếng súng. Đo ngoại tuyến.",
+      "threshold": "Ngưỡng âm lượng, ứng dụng đang dùng",
+      "model": "Mô hình ResNet18, chưa chạy trong ứng dụng",
+      "alerts": "Cảnh báo phải rà soát",
+      "false": "Cảnh báo sai",
+      "found": "Tiếng súng tìm được, trên {g}",
+      "fewer": "ít hơn {pct}",
+      "table": "Xem dạng bảng",
+      "dataset": "Dữ liệu trên Zenodo"
+    },
+    "calc": {
+      "eyebrow": "2 · Hành động",
+      "title": "Tắt máy khi không ai cần.",
+      "lead": "Chọn máy và thói quen, con số tự tính.",
+      "machine": "Máy",
+      "times": "Số lần mỗi tháng: {n}",
+      "minutes": "Số phút tắt mỗi lần: {n}",
+      "grid": "Lưới điện",
+      "saved": "Tiết kiệm",
+      "own": "Một máy ghi, cả tháng",
+      "net": "Ròng",
+      "co2": "CO₂ tránh được",
+      "negative": "Âm: máy ghi dùng nhiều hơn phần tiết kiệm.",
+      "note": "Công suất máy lấy từ nhật ký mẫu. Hệ số lưới theo công bố."
+    },
+    "event": {
+      "eyebrow": "3 · Đo",
+      "title": "Một lần tắt máy, từ đầu đến cuối.",
+      "listen": "{time}: máy ghi {station} nghe tiếng máy lớn trong giờ yên tĩnh.",
+      "identify": "Nhật ký vận hành cho biết đó là {machine}. Giờ này vượn đang hót.",
+      "recommend": "{name} duyệt tắt máy sau {n} phút.",
+      "measure": "Điện kế: {before} → {after} trong {n} phút. {name} xác nhận đã giải quyết xung đột.",
+      "result": "Tiết kiệm {kwh}, khoảng {co2} CO₂",
+      "open": "Đăng nhập để xem toàn bộ nhật ký"
+    },
+    "score": "Bộ phát hiện không chấm điểm đa dạng sinh học. Người thật xác nhận từng cảnh báo.",
+    "sources": "Nguồn"
   }
 }

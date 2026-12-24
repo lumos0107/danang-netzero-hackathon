@@ -1889,5 +1889,51 @@
     "banner": "Online demo: a read-only snapshot of the sample data taken on {date, date, long}. Confirming an alert, sending a report or listening with the microphone needs the full app in Docker; recordings are not published here.",
     "bannerNoDate": "Online demo: a read-only snapshot of the sample data. Confirming an alert, sending a report or listening with the microphone needs the full app in Docker; recordings are not published here.",
     "run": "Run the full app ↗"
+  },
+  "netzero": {
+    "about": "About EcoListen",
+    "eyebrow": "Net zero",
+    "title": "Every kilowatt-hour has a source.",
+    "lead": "Measured, estimated or made up: each number says which.",
+    "evidence": {
+      "eyebrow": "1 · Listen",
+      "title": "Fewer false alarms for rangers to chase.",
+      "lead": "Controlled test: {n} clips, {g} gunshots. Measured offline.",
+      "threshold": "Loudness threshold, in the app today",
+      "model": "ResNet18 model, not running in the app yet",
+      "alerts": "Alerts to review",
+      "false": "False alarms",
+      "found": "Gunshots found, of {g}",
+      "fewer": "{pct} fewer",
+      "table": "Numbers as a table",
+      "dataset": "Dataset on Zenodo"
+    },
+    "calc": {
+      "eyebrow": "2 · Act",
+      "title": "Switch off what nobody needs right now.",
+      "lead": "Pick a machine and a habit. The numbers follow.",
+      "machine": "Machine",
+      "times": "Times a month: {n}",
+      "minutes": "Minutes off each time: {n}",
+      "grid": "Grid",
+      "saved": "Saved",
+      "own": "One recorder, all month",
+      "net": "Net",
+      "co2": "CO₂ avoided",
+      "negative": "Below zero: the recorder used more than it saved.",
+      "note": "Machine power from the sample log. Grid factors as published."
+    },
+    "event": {
+      "eyebrow": "3 · Measure",
+      "title": "One switch-off, start to finish.",
+      "listen": "{time}: recorder {station} hears a loud machine in quiet hours.",
+      "identify": "The operation log names it: {machine}. Gibbons call at this hour.",
+      "recommend": "{name} approves switching it off {n} minutes later.",
+      "measure": "Meter: {before} → {after} over {n} min. {name} confirms the conflict resolved.",
+      "result": "{kwh} saved, about {co2} CO₂",
+      "open": "See the full log after sign-in"
+    },
+    "score": "The detector never gives a biodiversity score. A person confirms each alert.",
+    "sources": "Sources"
   }
 }
