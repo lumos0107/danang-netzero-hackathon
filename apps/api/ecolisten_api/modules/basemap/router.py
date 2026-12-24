@@ -5,10 +5,17 @@ to /api/basemap/proxy?u=<url without key>. The proxy re-adds the key and only ta
 Without a key (or when Vietmap fails) the style is the open-source OpenFreeMap style (OpenStreetMap data,
 no key); its tiles load straight from tiles.openfreemap.org. When that cannot be reached either, the style
 is an offline fallback (land colour only) and the web draws its own layers on top.
+
+A key can load the style while its plan refuses the tiles (Vietmap answers 423 "Your request is limited"),
+which would leave the map blank. So one tile is asked for first; if it is refused the open map is served,
+marked "ecolisten:vietmap": "tiles_refused". The answer is kept for PROBE_TTL seconds.
+MapLibre adds .json/.png (and @2x) to the sprite URL path, so /proxy.json?u=... and friends exist too.
 """
 
 import json
+import logging
 import re
+import time
 from collections import OrderedDict
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
@@ -19,7 +26,12 @@ from fastapi.responses import JSONResponse, Response
 from ...config import get_settings
 
 router = APIRouter(prefix="/api/basemap", tags=["basemap"])
+log = logging.getLogger(__name__)
 ALLOWED_HOSTS = {"maps.vietmap.vn"}
+SPRITE_SUFFIXES = {".json", ".png", "@2x.json", "@2x.png"}
+PROBE_TILE = {"z": "6", "x": "51", "y": "29"}  # covers central Viet Nam, Da Nang included
+PROBE_TTL = 600.0
+_probe: dict[str, tuple[float, bool]] = {}  # tile template -> (when asked, tiles served)
 _cache: "OrderedDict[str, tuple[bytes, str]]" = OrderedDict()
 CACHE_MAX = 3000
 
@@ -76,17 +88,43 @@ async def fetch(url: str) -> tuple[bytes, str]:
     return item
 
 
-async def open_or_offline_style(s) -> JSONResponse:
+async def open_or_offline_style(s, note: dict | None = None) -> JSONResponse:
     """OpenFreeMap style while there is no Vietmap key; the offline fallback when it cannot be reached."""
     if s.open_basemap_style_url:
         try:
             body, _ = await fetch(s.open_basemap_style_url)
             st = json.loads(body)
-            st["metadata"] = {**(st.get("metadata") or {}), "ecolisten:provider": "openfreemap"}
+            meta = {**(st.get("metadata") or {}), "ecolisten:provider": "openfreemap"}
+            st["metadata"] = meta | (note or {})
             return JSONResponse(st)
         except (httpx.HTTPError, HTTPException, ValueError):
             pass
-    return JSONResponse(FALLBACK_STYLE | {"metadata": {"ecolisten:fallback": True}})
+    return JSONResponse(FALLBACK_STYLE | {"metadata": {"ecolisten:fallback": True, **(note or {})}})
+
+
+def first_tiles(style_doc: dict) -> str | None:
+    for src in (style_doc.get("sources") or {}).values():
+        if src.get("tiles"):
+            return src["tiles"][0]
+    return None
+
+
+async def tiles_served(template: str, key: str) -> bool:
+    """Ask Vietmap for one tile; remember the answer so it is not asked on every page load."""
+    hit = _probe.get(template)
+    if hit and time.monotonic() - hit[0] < PROBE_TTL:
+        return hit[1]
+    url = strip_key(template)
+    for k, v in PROBE_TILE.items():
+        url = url.replace("{" + k + "}", v)
+    try:
+        await fetch(add_key(url, key))
+        ok = True
+    except (httpx.HTTPError, HTTPException):
+        ok = False
+        log.warning("Vietmap refused the probe tile; serving the open map instead")
+    _probe[template] = (time.monotonic(), ok)
+    return ok
 
 
 @router.get("/style.json")
@@ -96,14 +134,30 @@ async def style(request: Request):
         return await open_or_offline_style(s)
     try:
         body, _ = await fetch(s.vietmap_style_url.replace("{key}", s.vietmap_api_key))
-    except (httpx.HTTPError, HTTPException):
+        template = first_tiles(json.loads(body))
+    except (httpx.HTTPError, HTTPException, ValueError):
         return await open_or_offline_style(s)
+    if template and not await tiles_served(template, s.vietmap_api_key):
+        return await open_or_offline_style(s, {"ecolisten:vietmap": "tiles_refused"})
     text = scrub(rewrite(body.decode("utf-8"), ""), s.vietmap_api_key)
     return JSONResponse(json.loads(text))
 
 
 @router.get("/proxy")
 async def proxy(u: str = Query(..., max_length=2000)):
+    return await forward(u)
+
+
+@router.get("/proxy{suffix}")
+async def proxy_sprite(suffix: str, u: str = Query(..., max_length=2000)):
+    """MapLibre asks for <sprite>.json, .png, @2x.json and @2x.png; the suffix belongs to the Vietmap path."""
+    if suffix not in SPRITE_SUFFIXES:
+        raise HTTPException(404, "not_found")
+    parts = urlsplit(u)
+    return await forward(urlunsplit(parts._replace(path=parts.path + suffix)))
+
+
+async def forward(u: str) -> Response:
     s = get_settings()
     parts = urlsplit(u)
     if parts.scheme != "https" or parts.hostname not in ALLOWED_HOSTS:

@@ -89,3 +89,7 @@ BACKLOG.md         phase-0 tasks and their status
 - The Vietmap key stays in `.env` and is added by the API proxy only. Until it is set, the base map is
   OpenStreetMap through OpenFreeMap (ODbL, attribution shown on the map), kept within about 2° of the
   region so the view never pans out to offshore islands labelled differently from Vietnamese maps.
+  With a key, the API first asks Vietmap for one tile: a plan that loads the style but refuses tiles
+  (HTTP 423 "Your request is limited") would leave the map blank, so the open map is served instead
+  and the API log says "Vietmap refused the probe tile". The answer is kept for 10 minutes; restart
+  the API (`wsl docker compose restart api`) after the plan changes.
