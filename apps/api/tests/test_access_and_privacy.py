@@ -85,8 +85,9 @@ def test_public_report_never_returns_reporter(client):
             "project_id": "a-vuong-5",
         },
     )
-    code = r.json()["code"]
-    body = str(client.get(f"/api/reports/{code}").json())
+    seen = client.get(f"/api/reports/{r.json()['lookup_code']}")
+    assert seen.status_code == 200
+    body = str(seen.json())
     assert "Nguyen Van A" not in body and "0900000000" not in body
     as_(client, "minh-tran")
     assert "Nguyen Van A" not in str(client.get("/api/corp/sample-energy/all/all/reports").json())
@@ -98,9 +99,8 @@ def test_developer_cannot_close_own_report_but_moderator_can(client):
     as_(client, "ha-le")
     assert client.post("/api/reports/EL-026/actions", json={"action": "close"}).json()["status"] == "closed"
     as_(client, None)
-    assert (
-        client.post("/api/reports/EL-026/actions", json={"action": "reopen"}).json()["status"] == "reopened"
-    )
+    reopened = client.post("/api/reports/EL-026-H7QK/actions", json={"action": "reopen"})
+    assert reopened.json()["status"] == "reopened"
 
 
 def test_basemap_never_leaks_the_key(client, monkeypatch):
@@ -165,7 +165,7 @@ def test_developer_replies_only_on_reports_of_projects_in_scope(client):
     as_(client, "lan-nguyen")
     assert client.post("/api/reports/EL-024/messages", json={"text": "We fixed it"}).status_code == 403
     as_(client, None)
-    assert client.get("/api/reports/EL-024").json()["status"] == "reopened"
+    assert client.get("/api/reports/EL-024-P9DK").json()["status"] == "reopened"
     as_(client, "lan-nguyen")
     reply = client.post("/api/reports/EL-025/messages", json={"text": "Work stops at 17:00"})
     assert reply.status_code == 200

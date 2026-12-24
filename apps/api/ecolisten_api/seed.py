@@ -42,6 +42,17 @@ from .modules.events import service as events
 PLAN_417 = "https://cttdt.danangportal.gov.vn/documents/37638/164901/417.KH.UBND.18.08.2026.signed.signed.pdf#page=15"
 TEAM_DATA = "danang-netzero-hackathon / danang-forest-acoustics (research/data, 23 Dec 2026)"
 
+# Fixed keys for the sample reports, so the check page can offer EL-026-H7QK and EL-019-W3CX.
+# Reports sent through the form get a random key (models.new_report_key).
+SAMPLE_REPORT_KEYS = {
+    "EL-019": "W3CX",
+    "EL-024": "P9DK",
+    "EL-025": "T6NB",
+    "EL-026": "H7QK",
+    "EL-027": "R4MZ",
+    "EL-028": "Y8FJ",
+}
+
 # Display names with Vietnamese diacritics for the existing-plant table (source uses ASCII)
 VI_NAMES = {
     "Song Bung 6": "Sông Bung 6",
@@ -433,6 +444,7 @@ def seed_sample(db: Session) -> None:
     def rep(code, pid, cat, title, text, place, hours_ago, status, due_days, **kw):
         r = Report(
             code=code,
+            check_key=SAMPLE_REPORT_KEYS[code],
             region="da-nang",
             project_id=pid,
             category=cat,

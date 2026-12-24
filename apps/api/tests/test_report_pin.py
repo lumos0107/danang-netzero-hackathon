@@ -22,9 +22,11 @@ def test_pinned_point_is_kept_for_reviewers_only(client):
     assert r.status_code == 201
     code = r.json()["code"]
     pinned = ("108.01235", "15.50123")
+    own = client.get(f"/api/reports/{r.json()['lookup_code']}")
+    assert own.status_code == 200
     public = [
         r.text,
-        client.get(f"/api/reports/{code}").text,
+        own.text,
         client.get("/api/map", params={"region": "da-nang"}).text,
         client.get("/api/projects/a-vuong-5").text,
         client.get("/api/public/log").text,

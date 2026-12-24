@@ -1,5 +1,6 @@
 """All phase-0 tables. Events and logs store codes and values, never sentences (UI translates)."""
 
+import secrets
 import uuid
 from datetime import UTC, date, datetime
 
@@ -30,6 +31,16 @@ def aware(dt: datetime | None) -> datetime | None:
     if dt is None:
         return None
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
+
+
+# Report codes count up (EL-036), so a resident also gets a random key (EL-036-K7Q3). The alphabet has
+# no 0/O or 1/I/L, so a key read aloud or copied by hand stays the same. 31^4 = 923,521 keys per code.
+REPORT_KEY_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
+REPORT_KEY_LENGTH = 4
+
+
+def new_report_key() -> str:
+    return "".join(secrets.choice(REPORT_KEY_ALPHABET) for _ in range(REPORT_KEY_LENGTH))
 
 
 # --- Places and plants -----------------------------------------------------------------------------
@@ -253,6 +264,7 @@ class AuditEntry(Base):
 class Report(Base):
     __tablename__ = "reports"
     code: Mapped[str] = mapped_column(String(16), primary_key=True)  # EL-026
+    check_key: Mapped[str] = mapped_column(String(8), default=new_report_key)  # given to the resident only
     region: Mapped[str] = mapped_column(ForeignKey("regions.code"))
     project_id: Mapped[str | None] = mapped_column(ForeignKey("projects.id"), nullable=True)
     category: Mapped[str] = mapped_column(String(24))  # noise, water, power_line, forest, landslide, other

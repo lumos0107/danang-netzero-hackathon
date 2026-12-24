@@ -34,7 +34,7 @@
     "event_not_found": "Không có sự kiện này.",
     "location_outside_region": "Vị trí đã ghim nằm ngoài bản đồ của vùng. Hãy dời ghim rồi gửi lại.",
     "location_incomplete": "Vị trí ghim chưa đủ thông tin. Hãy bỏ ghim rồi ghim lại.",
-    "report_not_found": "Không có báo cáo nào mang mã này. Hãy kiểm tra lại mã.",
+    "report_not_found": "Không có báo cáo nào khớp mã này. Hãy kiểm tra số báo cáo và 4 ký tự cuối.",
     "project_not_found": "Không có dự án này.",
     "document_not_found": "Không có tài liệu này.",
     "station_not_found": "Không có máy thu này.",
@@ -663,7 +663,7 @@
     "next": {
       "title": "Tiếp theo sẽ thế nào",
       "code": "Bạn nhận mã báo cáo",
-      "codeHint": "Dùng mã để theo dõi mà không cần tài khoản.",
+      "codeHint": "Chỉ mã này mở được báo cáo của bạn. Không cần tài khoản.",
       "person": "Có người kiểm tra",
       "personHint": "Người kiểm duyệt đọc mọi báo cáo. Không có gì do máy quyết định.",
       "answer": "Bạn nhận câu trả lời",
@@ -687,17 +687,17 @@
     "done": {
       "title": "Cảm ơn bạn. Báo cáo đã được gửi.",
       "code": "Mã báo cáo của bạn:",
-      "keep": "Hãy giữ mã này. Vì không có tài khoản, đây là cách duy nhất để tìm lại báo cáo của bạn.",
+      "keep": "Hãy giữ mã này, gồm cả 4 ký tự cuối. Vì không có tài khoản, đây là cách duy nhất để tìm lại báo cáo, và không ai mở được báo cáo của bạn nếu không có mã này.",
       "follow": "Theo dõi báo cáo"
     }
   },
   "checkReport": {
     "title": "Kiểm tra báo cáo",
-    "subtitle": "Nhập mã bạn nhận được khi gửi báo cáo. Không cần tài khoản và không lưu danh sách báo cáo nào.",
+    "subtitle": "Nhập mã bạn nhận được khi gửi báo cáo, gồm cả 4 ký tự cuối. Không cần tài khoản và không lưu danh sách báo cáo nào.",
     "new": "Báo cáo mới",
     "codeLabel": "Mã báo cáo",
-    "codeHint": "Mã có dạng EL-026, hiện ra sau khi bạn gửi báo cáo.",
-    "badCode": "Mã báo cáo có dạng EL-026. Hãy kiểm tra rồi thử lại.",
+    "codeHint": "Mã có dạng EL-036-K7Q3: số báo cáo rồi 4 ký tự khoá. Mã hiện ra sau khi bạn gửi báo cáo.",
+    "badCode": "Mã báo cáo có dạng EL-036-K7Q3, có 4 ký tự khoá ở cuối. Hãy kiểm tra rồi thử lại.",
     "samples": "Báo cáo mẫu để thử:",
     "find": "Tìm",
     "timeline": {

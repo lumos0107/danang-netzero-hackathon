@@ -110,10 +110,10 @@ function ReportForm() {
               <h1 className="text-h1 font-bold">{t("done.title")}</h1>
               <p className="text-body text-ink-2">{t("done.code")}</p>
               <p className="rounded-control bg-brand-faint px-5 py-2 font-mono text-h1 font-bold tracking-wider text-brand">
-                {done.code}
+                {done.lookup_code ?? done.code}
               </p>
               <p className="text-small text-ink-3">{t("done.keep")}</p>
-              <ButtonLink href={`/check-report?code=${done.code}`} className="mt-2">
+              <ButtonLink href={`/check-report?code=${done.lookup_code}`} className="mt-2">
                 {t("done.follow")}
               </ButtonLink>
             </div>

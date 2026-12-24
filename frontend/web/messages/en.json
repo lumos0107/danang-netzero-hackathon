@@ -34,7 +34,7 @@
     "event_not_found": "This event does not exist.",
     "location_outside_region": "The pinned place is outside this region's map. Move the pin and send again.",
     "location_incomplete": "The pinned place is incomplete. Remove the pin and place it again.",
-    "report_not_found": "No report has this code. Check the code and try again.",
+    "report_not_found": "No report matches this code. Check the number and the 4 characters at the end.",
     "project_not_found": "This project does not exist.",
     "document_not_found": "This document does not exist.",
     "station_not_found": "This recorder does not exist.",
@@ -663,7 +663,7 @@
     "next": {
       "title": "What happens next",
       "code": "You get a report code",
-      "codeHint": "Use it to follow progress without an account.",
+      "codeHint": "Only this code opens your report. No account is needed.",
       "person": "A person checks it",
       "personHint": "A moderator reads every report. Nothing is decided by a machine.",
       "answer": "You get an answer",
@@ -687,17 +687,17 @@
     "done": {
       "title": "Thank you. Your report was sent.",
       "code": "Your report code:",
-      "keep": "Keep this code. There is no account, so it is the only way to find your report again.",
+      "keep": "Keep this code, including the 4 characters at the end. There is no account, so it is the only way to find your report again, and nobody can open your report without it.",
       "follow": "Follow my report"
     }
   },
   "checkReport": {
     "title": "Check a report",
-    "subtitle": "Enter the code you got when you sent the report. No account is needed, and no list of reports is kept.",
+    "subtitle": "Enter the code you got when you sent the report, including the 4 characters at the end. No account is needed, and no list of reports is kept.",
     "new": "New report",
     "codeLabel": "Report code",
-    "codeHint": "It looks like EL-026 and is shown after you send a report.",
-    "badCode": "A report code looks like EL-026. Check it and try again.",
+    "codeHint": "It looks like EL-036-K7Q3: the report number, then a 4-character key. It is shown after you send a report.",
+    "badCode": "A report code looks like EL-036-K7Q3, with a 4-character key at the end. Check it and try again.",
     "samples": "Sample reports to try:",
     "find": "Find",
     "timeline": {

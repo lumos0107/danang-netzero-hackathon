@@ -1,4 +1,9 @@
-"""Community reports. Residents need no account; they follow a report with its code.
+"""Community reports. Residents need no account; they follow a report with its lookup code.
+
+Codes count up (EL-036), so the resident also gets a random key: EL-036-K7Q3. Without the key a report
+cannot be read, answered, confirmed or reopened as the resident; a wrong key looks like a missing report.
+Staff open a report by its plain code; a company only for projects it takes part in now. The key is
+returned once on sending and then only to whoever already gave it, never to staff or companies.
 
 Rules: a developer can reply but never close a report; only a moderator closes; the resident can
 reopen. The reporter's name and contact are returned to moderators only, and each view is logged.
@@ -6,6 +11,7 @@ A resident may pin the exact point on a map: it is stored to 5 decimals (about 1
 region's map, and is shown to moderators only; public views place the report at its project.
 """
 
+import hmac
 from datetime import UTC, date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -26,7 +32,7 @@ moderator = require_role("moderator")
 REACH_DEG = 2.0  # same reach as the base map around the region centre
 
 
-def report_out(db: Session, r: Report, reviewer: bool = False) -> dict:
+def report_out(db: Session, r: Report, reviewer: bool = False, holder: bool = False) -> dict:
     p = db.get(Project, r.project_id) if r.project_id else None
     out = {
         "code": r.code,
@@ -63,6 +69,8 @@ def report_out(db: Session, r: Report, reviewer: bool = False) -> dict:
     if reviewer:
         out["reporter"] = {"name": r.reporter_name, "contact": r.reporter_contact}
         out["exact"] = {"lon": r.lon, "lat": r.lat}
+    if holder:
+        out["lookup_code"] = f"{r.code}-{r.check_key}"
     return out
 
 
@@ -80,11 +88,33 @@ def timeline(db: Session, r: Report) -> list[dict]:
     ]
 
 
-def get_report(db: Session, code: str) -> Report:
-    r = db.get(Report, code.upper())
-    if not r:
+def find(db: Session, code: str) -> tuple[Report, bool]:
+    """The report, and whether the caller gave its key: EL-026 (staff) or EL-026-H7QK (the resident)."""
+    parts = code.strip().upper().split("-")
+    r = db.get(Report, "-".join(parts[:2])) if len(parts) in (2, 3) else None
+    key = parts[2] if len(parts) == 3 else None
+    if not r or (key is not None and not hmac.compare_digest(key.encode(), r.check_key.encode())):
         raise HTTPException(404, "report_not_found")
+    return r, key is not None
+
+
+def find_as_holder(db: Session, code: str) -> Report:
+    r, holder = find(db, code)
+    if not holder:
+        raise HTTPException(404, "report_not_found")  # same answer as a missing report
     return r
+
+
+def may_open(db: Session, person: Person | None, r: Report) -> bool:
+    if person is None:
+        return False
+    if person.role in ("moderator", "administrator"):
+        return True
+    return person.site == "corp" and sees_project(db, person, r.project_id)
+
+
+def as_resident(person: Person | None) -> bool:
+    return person is None or person.role == "resident"
 
 
 class ReportIn(BaseModel):
@@ -154,13 +184,16 @@ def create(body: ReportIn, db: Session = Depends(get_db)):
     db.flush()
     audit.append(db, "resident", "report.received", "report", code, {"category": body.category}, public=False)
     db.commit()
-    return report_out(db, r)
+    return report_out(db, r, holder=True)
 
 
 @router.get("/{code}")
-def read_public(code: str, db: Session = Depends(get_db)):
-    """What the resident and the public see: status and answers, never the reporter's identity."""
-    return report_out(db, get_report(db, code))
+def read(code: str, db: Session = Depends(get_db), person: Person | None = Depends(current_person)):
+    """What the resident sees with the key: status and answers, never the reporter's identity."""
+    r, holder = find(db, code)
+    if not holder and not may_open(db, person, r):
+        raise HTTPException(404, "report_not_found")
+    return report_out(db, r, holder=holder)
 
 
 @router.get("")
@@ -175,7 +208,7 @@ def list_reports(
 
 @router.get("/{code}/review")
 def read_review(code: str, db: Session = Depends(get_db), person: Person = Depends(moderator)):
-    r = get_report(db, code)
+    r, _ = find(db, code)
     audit.append(db, person.id, "report.identity_viewed", "report", r.code)
     db.commit()
     return report_out(db, r, reviewer=True)
@@ -190,8 +223,9 @@ class MessageIn(BaseModel):
 def message(
     code: str, body: MessageIn, db: Session = Depends(get_db), person: Person | None = Depends(current_person)
 ):
-    r = get_report(db, code)
-    if person is None or person.role == "resident":
+    resident = as_resident(person)
+    r = find_as_holder(db, code) if resident else find(db, code)[0]
+    if resident:
         kind, org = "resident", None
     elif person.role == "moderator":
         kind, org = "moderator", None
@@ -215,7 +249,7 @@ def message(
         public=kind == "developer",
     )
     db.commit()
-    return report_out(db, r)
+    return report_out(db, r, holder=resident)
 
 
 def _owner_name(db: Session, r: Report) -> str | None:
@@ -242,16 +276,20 @@ MODERATOR_ACTIONS = {"accept": "accepted", "reject": "rejected", "close": "close
 def act(
     code: str, body: ActionIn, db: Session = Depends(get_db), person: Person | None = Depends(current_person)
 ):
-    r = get_report(db, code)
+    resident = as_resident(person)
+    holder = resident and body.action in ("reopen", "fixed_confirmed")
+    r = find_as_holder(db, code) if holder else find(db, code)[0]
     if body.action == "reopen":
-        # the resident (no account, holds the code) or a moderator can reopen a closed report
+        # the resident (no account, holds the lookup code) or a moderator can reopen a closed report
         if r.status != "closed":
             raise HTTPException(409, "only_closed_reports_reopen")
-        if person and person.role not in ("resident", "moderator"):
+        if not resident and person.role != "moderator":
             raise HTTPException(403, "role_not_allowed")
         r.status = "reopened"
         r.reply_due = date.today() + timedelta(days=3)
     elif body.action == "fixed_confirmed":
+        if not resident:
+            raise HTTPException(403, "role_not_allowed")  # only the resident confirms a fix
         if r.status not in ("being_fixed", "closed"):
             raise HTTPException(409, "not_being_fixed")
     elif body.action in MODERATOR_ACTIONS:
@@ -278,4 +316,4 @@ def act(
         public=body.action in ("close", "reopen"),
     )
     db.commit()
-    return report_out(db, r)
+    return report_out(db, r, holder=holder)

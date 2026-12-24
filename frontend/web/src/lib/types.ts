@@ -136,6 +136,8 @@ export type ReportMessage = { author_kind: string; author_org: string | null; te
 
 export type Report = {
   code: string;
+  /** EL-036-K7Q3: returned only to the resident who sent the report or gave the key */
+  lookup_code?: string;
   region: string;
   project_id: string | null;
   project_name: string | null;

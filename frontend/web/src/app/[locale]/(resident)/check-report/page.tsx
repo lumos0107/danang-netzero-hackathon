@@ -23,11 +23,8 @@ import { useRouter } from "@/i18n/navigation";
 import { ApiError, postJson, useApi } from "@/lib/api";
 import { clearPersona, useMe } from "@/lib/persona";
 import { useFmt } from "@/lib/time";
+import { isLookupCode, normaliseCode, SAMPLE_LOOKUP_CODES } from "@/lib/reportCode";
 import type { Report } from "@/lib/types";
-
-/** Codes of sample reports, offered so the demo can be tried without sending one first. */
-const SAMPLE_CODES = ["EL-026", "EL-019"];
-const CODE = /^EL-\d{3,}$/;
 
 export default function CheckReportPage() {
   return (
@@ -37,19 +34,19 @@ export default function CheckReportPage() {
   );
 }
 
-/** No accounts on the resident site: a report is found only by its code, and no list is kept. */
+/** No accounts on the resident site: a report is found only by its lookup code, and no list is kept. */
 function CheckReport() {
   const t = useTranslations("checkReport");
   const search = useSearchParams();
   const router = useRouter();
-  const code = search.get("code")?.trim().toUpperCase() ?? "";
+  const code = normaliseCode(search.get("code") ?? "");
   const [q, setQ] = useState(code);
-  const [bad, setBad] = useState(false);
+  const [bad, setBad] = useState(!!code && !isLookupCode(code)); // e.g. an old link with EL-026 only
   const find = (e: FormEvent) => {
     e.preventDefault();
-    const c = q.trim().toUpperCase();
-    setBad(!CODE.test(c));
-    if (CODE.test(c)) router.push(`/check-report?code=${c}`);
+    const c = normaliseCode(q);
+    setBad(!isLookupCode(c));
+    if (isLookupCode(c)) router.push(`/check-report?code=${c}`);
   };
   return (
     <ResidentPage>
@@ -71,7 +68,7 @@ function CheckReport() {
             id="code"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="EL-026"
+            placeholder="EL-036-K7Q3"
             autoComplete="off"
             spellCheck={false}
             aria-invalid={bad}
@@ -85,11 +82,11 @@ function CheckReport() {
         <p id="code-hint" className={cx("text-caption", bad ? "text-red-ink" : "text-ink-3")}>
           {bad ? t("badCode") : t("codeHint")}
         </p>
-        {!code ? (
+        {!isLookupCode(code) ? (
           <p className="flex flex-wrap items-center gap-2 text-caption text-ink-3">
             <SampleBadge />
             {t("samples")}
-            {SAMPLE_CODES.map((c) => (
+            {SAMPLE_LOOKUP_CODES.map((c) => (
               <button
                 key={c}
                 type="button"
@@ -105,7 +102,7 @@ function CheckReport() {
           </p>
         ) : null}
       </form>
-      {code ? (
+      {isLookupCode(code) ? (
         <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
           <ReportDetail key={code} code={code} />
         </div>
@@ -143,7 +140,7 @@ function ReportDetail({ code }: { code: string }) {
     <>
       <Card
         title={r.title}
-        subtitle={`${r.code} · ${cat(r.category)} · ${r.project_name ?? r.place}`}
+        subtitle={`${r.lookup_code ?? r.code} · ${cat(r.category)} · ${r.project_name ?? r.place}`}
         action={
           <>
             {r.is_sample ? <SampleBadge /> : null}
@@ -216,7 +213,7 @@ function ReportDetail({ code }: { code: string }) {
               className="mt-3 grid gap-2"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (reply.trim()) act(`/api/reports/${r.code}/messages`, { text: reply }, "reply");
+                if (reply.trim()) act(`/api/reports/${code}/messages`, { text: reply }, "reply");
               }}
             >
               <label className="sr-only" htmlFor="reply">
@@ -233,12 +230,12 @@ function ReportDetail({ code }: { code: string }) {
           <Card title={t("still.title")}>
             <div className="grid gap-2">
               {r.status === "being_fixed" ? (
-                <Button variant="soft" busy={busy === "fixed"} onClick={() => act(`/api/reports/${r.code}/actions`, { action: "fixed_confirmed" }, "fixed")}>
+                <Button variant="soft" busy={busy === "fixed"} onClick={() => act(`/api/reports/${code}/actions`, { action: "fixed_confirmed" }, "fixed")}>
                   <Check className="size-4" /> {t("still.fixed")}
                 </Button>
               ) : null}
               {r.status === "closed" ? (
-                <Button variant="secondary" busy={busy === "reopen"} onClick={() => act(`/api/reports/${r.code}/actions`, { action: "reopen" }, "reopen")}>
+                <Button variant="secondary" busy={busy === "reopen"} onClick={() => act(`/api/reports/${code}/actions`, { action: "reopen" }, "reopen")}>
                   <History className="size-4" /> {t("still.reopen")}
                 </Button>
               ) : null}
