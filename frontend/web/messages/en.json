@@ -54,7 +54,9 @@
     "chunk_too_large": "The sound chunk is too large.",
     "mic_denied": "The browser did not allow the microphone. Allow it in the address bar and try again.",
     "ingest_failed": "A sound chunk could not be sent to the API.",
-    "basemap_key_missing": "The base map key is not set."
+    "basemap_key_missing": "The base map key is not set.",
+    "static_demo": "This online demo is read-only: run the full app in Docker to try this action.",
+    "static_demo_missing": "The online demo snapshot has no data for this page."
   },
   "nav": {
     "resident": {
@@ -427,7 +429,8 @@
     "who": "Only moderators and rangers can listen. Recordings never appear on public pages.",
     "none": "No sound was kept for this event.",
     "denied": "Only moderators and rangers can listen to recordings. Sign in as one of them to play this clip.",
-    "failed": "The recording could not be loaded."
+    "failed": "The recording could not be loaded.",
+    "demo": "Recordings are not published with the online demo. Run the full app to listen."
   },
   "detector": {
     "simulated": "Simulated sample: these values are part of the demo data. No forest audio was recorded.",
@@ -1504,7 +1507,7 @@
     "privacy": "Personal details are never copied to the public log."
   },
   "landing": {
-    "eyebrow": "Da Nang · Jeju · phase 0 demo",
+    "eyebrow": "Da Nang, Viet Nam · Jeju, Korea",
     "nav": {
       "features": "Features",
       "process": "Process",
@@ -1518,11 +1521,10 @@
       "map": "Open the map",
       "report": "Report an issue",
       "signIn": "Sign in: companies and staff",
-      "card": {
-        "badge": "Illustration · simulated data",
-        "title": "Loud sound near A Vương 5",
-        "meta": "Recorder B-02 · 12 s kept for review",
-        "note": "Nothing reaches the rangers until a moderator has listened and confirmed."
+      "mini": {
+        "title": "Live map · Da Nang",
+        "meta": "{n} plants and candidate sites on the public map",
+        "open": "Open the full map"
       }
     },
     "features": {
@@ -1693,5 +1695,10 @@
       "comment": "# first run: load the sample data"
     },
     "footer": "EcoListen · a team project for energy projects in forests · demo with sample data"
+  },
+  "demo": {
+    "banner": "Online demo: a read-only snapshot of the sample data taken on {date, date, long}. Confirming an alert, sending a report or listening with the microphone needs the full app in Docker; recordings are not published here.",
+    "bannerNoDate": "Online demo: a read-only snapshot of the sample data. Confirming an alert, sending a report or listening with the microphone needs the full app in Docker; recordings are not published here.",
+    "run": "Run the full app ↗"
   }
 }

@@ -155,7 +155,7 @@ export default function OperationsPage() {
         <div className="flex flex-col gap-5">
           <Card title={t("map")} pad={false}>
             <div className="relative mx-5 mb-5 h-[260px] overflow-hidden rounded-tile">
-              <MapView className="absolute inset-0" center={[107.9, 15.55]} zoom={8.2} pins={pins} interactive={false} fit />
+              <MapView region="da-nang" className="absolute inset-0" center={[107.9, 15.55]} zoom={8.2} pins={pins} interactive={false} fit />
             </div>
           </Card>
           <Card title={t("health")}>

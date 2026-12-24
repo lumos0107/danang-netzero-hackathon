@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { asset } from "@/lib/demo";
 import { Badge, cx, type Tone } from "./ui";
 
 /** Translate an API code; unknown codes fall back to a readable form instead of a raw key. */
@@ -166,7 +167,7 @@ export function Logo({ light }: { light?: boolean }) {
     <span className="inline-flex items-center gap-3">
       <span className="inline-flex size-[38px] items-center justify-center rounded-[10px] bg-white ring-1 ring-line">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/ecolisten-mark.svg" alt="" width={28} height={28} className="size-7" />
+        <img src={asset("/ecolisten-mark.svg")} alt="" width={28} height={28} className="size-7" />
       </span>
       <span className={cx("text-h2 font-bold", light ? "text-white" : "text-ink")}>EcoListen</span>
     </span>

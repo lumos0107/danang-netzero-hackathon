@@ -44,6 +44,23 @@ describe("landing page", () => {
     for (const s of sentences) expect(s).toMatch(/\b(never|not|no)\b/i);
   });
 
+  it("opens with the valley banner and a live mini map, not an illustration (P0-45)", () => {
+    const page = readFileSync(PAGE, "utf8");
+    expect(existsSync(join(__dirname, "..", "public", "valley.svg"))).toBe(true);
+    expect(page).toContain("/valley.svg");
+    const map = page.match(/<MapView\b[\s\S]*?\/>/)?.[0] ?? "";
+    expect(map).toMatch(/region="da-nang"/);
+    expect(map).toMatch(/interactive=\{false\}/);
+    expect(page).not.toMatch(/EventCard/);
+  });
+
+  it("does not call itself a phase-0 demo (P0-45)", () => {
+    for (const locale of ["vi", "en", "ko"]) {
+      const msgs = JSON.parse(readFileSync(join(__dirname, "..", "messages", `${locale}.json`), "utf8"));
+      expect(msgs.landing.eyebrow).not.toMatch(/phase 0|giai đoạn 0|0단계|demo|데모/i);
+    }
+  });
+
   it("links only to pages that exist", () => {
     const hrefs = [...readFileSync(PAGE, "utf8").matchAll(/href=["{`]+([^"`}]+)/g)].map((m) => m[1]);
     const ok = new Set(["/", "/report", "/check-report", "/documents", "/signin"]);

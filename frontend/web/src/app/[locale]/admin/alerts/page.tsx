@@ -23,7 +23,7 @@ import {
   type Tone,
 } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
-import { postJson, useApi } from "@/lib/api";
+import { ApiError, postJson, useApi } from "@/lib/api";
 import { toDate, useFmt } from "@/lib/time";
 import type { EventOut, Project } from "@/lib/types";
 
@@ -46,16 +46,20 @@ function Alerts() {
   const { data, error, reload } = useApi<EventOut[]>("/api/admin/alerts", { refreshMs: 5000 });
   const { data: projects } = useApi<Project[]>("/api/projects");
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState<string>();
   const pname = (id: string | null) => projects?.find((p) => p.id === id)?.name ?? id ?? "";
   const list = (data ?? []).filter((e) => e.step === 4);
   const later = (data ?? []).filter((e) => e.step > 4);
   const code = search.get("code") ?? list[0]?.code ?? later[0]?.code;
   const sample = async () => {
     setBusy(true);
+    setFailed(undefined);
     try {
       const ev = await postJson<EventOut>("/api/events/sample", { region: "da-nang", station_id: "MIC-LAPTOP" });
       reload();
       router.push(`/admin/alerts?code=${ev.code}`);
+    } catch (e) {
+      setFailed(e instanceof ApiError ? e.code : "generic");
     } finally {
       setBusy(false);
     }
@@ -100,6 +104,11 @@ function Alerts() {
           </>
         }
       />
+      {failed ? (
+        <div className="mb-4">
+          <ErrorBox code={failed} />
+        </div>
+      ) : null}
       <div className="grid gap-5 xl:grid-cols-[290px_1fr_300px]">
         <div className="flex flex-col gap-3">
           {list.length ? list.map(tile) : <Empty>{t("empty")}</Empty>}

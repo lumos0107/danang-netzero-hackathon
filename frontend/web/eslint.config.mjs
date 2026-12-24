@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // static GitHub Pages build (scripts/build-pages.mjs)
+    ".next-pages/**",
+    "out-pages/**",
     // vendored MapLibre worker, copied by scripts/copy-maplibre-worker.mjs
     "public/maplibre/**",
   ]),

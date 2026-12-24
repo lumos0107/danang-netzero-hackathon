@@ -125,6 +125,7 @@ function Detail() {
         <div className="flex min-w-0 flex-col gap-5">
           <Card title={t("site.title")} subtitle={t("site.subtitle")}>
             <MapView
+              region={p.region}
               className="h-[300px] overflow-hidden rounded-control"
               center={[p.zone.lon, p.zone.lat]}
               zoom={10}

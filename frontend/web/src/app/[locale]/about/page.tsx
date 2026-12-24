@@ -25,8 +25,12 @@ import {
 import { useTranslations } from "next-intl";
 import { Suspense, type ReactNode } from "react";
 import { LangSwitch, Logo } from "@/components/domain";
+import { MapView, type Pin } from "@/components/map/MapView";
 import { buttonClass, cx } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
+import { useApi } from "@/lib/api";
+import { asset } from "@/lib/demo";
+import type { MapData } from "@/lib/types";
 
 /**
  * Public landing page (P0-27), laid out like the SynapseOne home page: hero, numbered features,
@@ -65,7 +69,6 @@ const SOURCES = [
   "Chư Mom Ray gunshots, Đakrông gibbons · CC BY 4.0",
 ];
 const STANDARDS = ["GeoJSON", "ISO 8601", "OpenAPI 3.1", "ONNX + model card", "GUANO", "Darwin Core", "CAP 1.2", "Croissant"];
-const STEPS = ["record", "listen", "merge", "review", "alert", "field_check", "close"] as const;
 
 const H2 = "text-[28px] leading-tight font-bold tracking-tight text-balance text-ink";
 const LEAD = "mt-3 max-w-2xl text-body leading-relaxed text-ink-2";
@@ -286,67 +289,65 @@ function Header() {
 function Hero() {
   const t = useTranslations("landing");
   return (
-    <section id="top" className="grid scroll-mt-24 items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-      <div className="min-w-0">
-        <p className="font-mono text-caption text-ink-3">{t("eyebrow")}</p>
-        <h1 className="mt-4 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
-          {t.rich("hero.title", { hl: (c) => <span className="text-brand">{c}</span> })}
-        </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">{t("hero.lead")}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Link href="/" className={buttonClass("primary", "lg")}>
-            <MapIcon className="size-4" aria-hidden /> {t("hero.map")}
-          </Link>
-          <Link href="/report" className={buttonClass("secondary", "lg")}>
-            <MessageSquareWarning className="size-4" aria-hidden /> {t("hero.report")}
+    <section id="top" className="scroll-mt-24">
+      <div className="relative overflow-hidden rounded-[22px] bg-brand-dark px-6 pt-9 pb-[150px] text-white sm:px-10 sm:pt-12 lg:pb-12">
+        {/* valley and sound wave, the same art as the GitHub Pages demo */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-0 bottom-0 aspect-[620/260] w-full max-w-[420px] bg-contain bg-right-bottom bg-no-repeat lg:w-[46%] lg:max-w-[580px]"
+          style={{ backgroundImage: `url(${asset("/valley.svg")})` }}
+        />
+        <div className="relative lg:max-w-[54%]">
+          <p className="text-caption font-bold tracking-[0.09em] text-leaf uppercase">{t("eyebrow")}</p>
+          <h1 className="mt-4 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
+            {t.rich("hero.title", { hl: (c) => <span className="text-leaf-strong">{c}</span> })}
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{t("hero.lead")}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/" className={cx(buttonClass("secondary", "lg"), "border-white bg-white text-brand-dark hover:bg-brand-faint")}>
+              <MapIcon className="size-4" aria-hidden /> {t("hero.map")}
+            </Link>
+            <Link href="/report" className={cx(buttonClass("secondary", "lg"), "border-white/50 bg-transparent text-white hover:bg-white/10")}>
+              <MessageSquareWarning className="size-4" aria-hidden /> {t("hero.report")}
+            </Link>
+          </div>
+          <Link href="/signin" className="mt-4 inline-flex items-center gap-1 text-small font-semibold text-leaf hover:underline">
+            <Lock className="size-3.5" aria-hidden /> {t("hero.signIn")}
           </Link>
         </div>
-        <Link href="/signin" className="mt-4 inline-flex items-center gap-1 text-small font-semibold text-brand hover:underline">
-          <Lock className="size-3.5" aria-hidden /> {t("hero.signIn")}
-        </Link>
       </div>
-      <EventCard />
+      <MiniMap />
     </section>
   );
 }
 
-/** Illustration of one event waiting at step 4, labelled as simulated. */
-function EventCard() {
-  const t = useTranslations("landing.hero.card");
-  const te = useTranslations("event");
-  // a fixed, made-up spectrogram: quiet background, one loud broadband burst
-  const bars = Array.from({ length: 64 }, (_, i) => (i === 25 || i === 26 ? 1 : i === 27 ? 0.7 : i === 33 ? 0.35 : 0.12 + 0.08 * Math.abs(Math.sin(i * 1.7))));
+/** The real resident map in small: Da Nang plants from the API on the Vietmap base map. */
+function MiniMap() {
+  const t = useTranslations("landing.hero.mini");
+  const { data } = useApi<MapData>("/api/map?region=da-nang");
+  const projects = data?.projects ?? [];
+  const pins: Pin[] = projects.map((p) => ({
+    id: p.id,
+    lon: p.lon,
+    lat: p.lat,
+    kind: p.kind,
+    precision: p.location_precision,
+    title: p.name,
+  }));
   return (
-    <div className="min-w-0 rounded-2xl border border-line bg-surface p-5 shadow-float">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-purple-soft px-2.5 py-0.5 text-caption font-semibold text-purple">{t("badge")}</span>
-        <span className="rounded-full bg-amber-soft px-2.5 py-0.5 text-caption font-semibold text-amber-ink">
-          {te("stepOf", { n: 4, name: te("steps.review") })}
-        </span>
+    <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-surface shadow-float">
+      <div className="relative h-[320px] sm:h-[400px]">
+        <MapView region="da-nang" className="absolute inset-0" center={[107.95, 15.45]} zoom={7.8} pins={pins} interactive={false} fit />
       </div>
-      <p className="mt-3 font-semibold">{t("title")}</p>
-      <p className="text-caption text-ink-3">{t("meta")}</p>
-      <div className="mt-3 flex h-24 items-end gap-[3px] overflow-hidden rounded-tile bg-[#142e2b] p-2" aria-hidden>
-        {bars.map((v, i) => (
-          <span key={i} className="flex-1 rounded-sm bg-gradient-to-t from-brand to-[#f4f2c4]" style={{ height: `${Math.round(v * 100)}%`, opacity: 0.35 + v * 0.65 }} />
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4">
+        <div className="min-w-0">
+          <p className="font-semibold">{t("title")}</p>
+          <p className="text-caption text-ink-3">{t("meta", { n: projects.length })}</p>
+        </div>
+        <Link href="/" className={buttonClass("primary", "md")}>
+          {t("open")} <ArrowRight className="size-4" aria-hidden />
+        </Link>
       </div>
-      <ol className="mt-4 grid grid-cols-7 gap-1.5">
-        {STEPS.map((k, i) => (
-          <li key={k} className="min-w-0 text-center">
-            <span
-              className={cx(
-                "mx-auto flex size-7 items-center justify-center rounded-full text-caption font-semibold",
-                i < 3 ? "bg-brand text-white" : i === 3 ? "bg-amber text-white" : "bg-moss text-ink-3",
-              )}
-            >
-              {i < 3 ? <Check className="size-3.5" aria-hidden /> : i + 1}
-            </span>
-            <span className="mt-1 block text-[10px] leading-tight text-ink-3">{te(`steps.${k}`)}</span>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-4 rounded-control bg-brand-faint px-3 py-2 text-caption text-brand">{t("note")}</p>
     </div>
   );
 }

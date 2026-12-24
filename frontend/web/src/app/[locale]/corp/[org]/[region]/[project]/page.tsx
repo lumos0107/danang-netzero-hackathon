@@ -111,6 +111,7 @@ export default function PortfolioPage() {
               className="overflow-hidden"
             >
               <MapView
+                region={r.code}
                 className="h-[240px] overflow-hidden rounded-control"
                 center={r.center}
                 zoom={r.zoom}

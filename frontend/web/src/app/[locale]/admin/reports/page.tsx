@@ -228,6 +228,7 @@ function Reports() {
                     <div className="relative mt-3 h-44 overflow-hidden rounded-tile border border-line">
                       <MapView
                         className="absolute inset-0"
+                        region={r.region}
                         center={identity[r.code].point!}
                         zoom={14}
                         pins={[

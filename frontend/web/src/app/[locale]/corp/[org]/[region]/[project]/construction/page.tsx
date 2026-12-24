@@ -88,6 +88,7 @@ function Construction() {
         <div className="flex min-w-0 flex-col gap-5">
           <Card title={t("zone.title")} subtitle={marine ? t("zone.marine", { m: MARINE.zoneM }) : t("zone.land")}>
             <MapView
+              region={p.region}
               className="h-[300px] overflow-hidden rounded-control"
               center={[p.lon, p.lat]}
               zoom={marine ? 12 : 10}

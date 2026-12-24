@@ -5,12 +5,13 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Button, Loading, Notice } from "@/components/ui";
 import { clipNote } from "@/lib/clipNote";
+import { STATIC_DEMO } from "@/lib/demo";
 import { type Spectrogram, spectrogram } from "@/lib/spectrogram";
 import type { EventOut } from "@/lib/types";
 import { decodeWav } from "@/lib/wav";
 
 type Loaded = { url: string; spec: Spectrogram; seconds: number };
-type Problem = "denied" | "none" | "failed";
+type Problem = "denied" | "none" | "failed" | "demo";
 
 // dark teal (design "Spectrogram" fill) -> brand green -> pale leaf
 const STOPS: [number, [number, number, number]][] = [
@@ -52,6 +53,13 @@ export function ClipPlayer({ ev }: { ev: EventOut }) {
     if (!has) return;
     let alive = true;
     let url = "";
+    // recordings are not published with the static GitHub Pages copy (P0-48)
+    if (STATIC_DEMO) {
+      queueMicrotask(() => alive && setState({ key, problem: "demo" }));
+      return () => {
+        alive = false;
+      };
+    }
     fetch(`/api/events/${ev.code}/clip`, { credentials: "same-origin", cache: "no-store" })
       .then(async (res) => {
         if (res.status === 401 || res.status === 403) throw new Error("denied");
@@ -115,6 +123,7 @@ export function ClipPlayer({ ev }: { ev: EventOut }) {
         {t("denied")}
       </Notice>
     );
+  if (problem === "demo") return <Notice tone="amber">{t("demo")}</Notice>;
   if (problem) return <Notice tone="red">{t("failed")}</Notice>;
   if (!clip) return <Loading />;
 

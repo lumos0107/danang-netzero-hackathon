@@ -56,6 +56,7 @@ export default function SensitivityPage() {
         <div className="relative min-h-[560px] overflow-hidden rounded-card border border-line shadow-card">
           {dn ? (
             <MapView
+              region={dn.code}
               className="absolute inset-0"
               center={dn.center}
               zoom={dn.zoom}

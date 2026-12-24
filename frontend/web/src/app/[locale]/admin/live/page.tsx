@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { DetectorNotice } from "@/components/events/Detector";
 import { Badge, Button, ButtonLink, Card, cx, ErrorBox, KV, Notice, PageHeader, SimulatedBadge } from "@/components/ui";
-import { postJson } from "@/lib/api";
+import { ApiError, postJson } from "@/lib/api";
+import { STATIC_DEMO } from "@/lib/demo";
 import type { EventOut } from "@/lib/types";
 import { encodeWav, peakDbfs } from "@/lib/wav";
 
@@ -62,6 +63,11 @@ export default function LiveDemoPage() {
 
   const start = async () => {
     setErr(undefined);
+    // no API behind the static GitHub Pages copy: say so before asking for the microphone (P0-48)
+    if (STATIC_DEMO) {
+      setErr("static_demo");
+      return;
+    }
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -149,8 +155,8 @@ export default function LiveDemoPage() {
     try {
       const ev = await postJson<EventOut>("/api/events/sample", { region: "da-nang", station_id: STATION });
       setEvents((list) => [ev, ...list].slice(0, 6));
-    } catch {
-      setErr("generic");
+    } catch (e) {
+      setErr(e instanceof ApiError ? e.code : "generic");
     } finally {
       setBusySample(false);
     }

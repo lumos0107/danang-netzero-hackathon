@@ -54,7 +54,9 @@
     "chunk_too_large": "Đoạn âm thanh quá lớn.",
     "mic_denied": "Trình duyệt chưa cho dùng micro. Hãy cho phép ở thanh địa chỉ rồi thử lại.",
     "ingest_failed": "Không gửi được đoạn âm thanh tới API.",
-    "basemap_key_missing": "Chưa đặt khóa bản đồ nền."
+    "basemap_key_missing": "Chưa đặt khóa bản đồ nền.",
+    "static_demo": "Bản demo trực tuyến chỉ để xem: hãy chạy app đầy đủ bằng Docker để thử thao tác này.",
+    "static_demo_missing": "Ảnh chụp dữ liệu của bản demo trực tuyến không có dữ liệu cho trang này."
   },
   "nav": {
     "resident": {
@@ -427,7 +429,8 @@
     "who": "Chỉ người kiểm duyệt và kiểm lâm được nghe. Bản ghi không bao giờ xuất hiện trên trang công khai.",
     "none": "Sự kiện này không có âm thanh được lưu.",
     "denied": "Chỉ người kiểm duyệt và kiểm lâm được nghe bản ghi. Hãy đăng nhập bằng một trong hai vai trò này để nghe.",
-    "failed": "Không tải được bản ghi."
+    "failed": "Không tải được bản ghi.",
+    "demo": "Bản demo trực tuyến không công bố bản ghi âm. Hãy chạy app đầy đủ để nghe."
   },
   "detector": {
     "simulated": "Mẫu mô phỏng: các giá trị này thuộc dữ liệu demo. Không có âm thanh rừng thật.",
@@ -1504,7 +1507,7 @@
     "privacy": "Thông tin cá nhân không bao giờ được chép sang nhật ký công khai."
   },
   "landing": {
-    "eyebrow": "Đà Nẵng · Jeju · bản demo giai đoạn 0",
+    "eyebrow": "Đà Nẵng, Việt Nam · Jeju, Hàn Quốc",
     "nav": {
       "features": "Chức năng",
       "process": "Quy trình",
@@ -1518,11 +1521,10 @@
       "map": "Mở bản đồ",
       "report": "Báo sự cố",
       "signIn": "Đăng nhập: doanh nghiệp và cán bộ",
-      "card": {
-        "badge": "Minh hoạ · dữ liệu mô phỏng",
-        "title": "Tiếng động lớn gần A Vương 5",
-        "meta": "Máy thu B-02 · giữ 12 giây để duyệt",
-        "note": "Không có gì được gửi cho kiểm lâm cho đến khi người kiểm duyệt đã nghe và xác nhận."
+      "mini": {
+        "title": "Bản đồ trực tiếp · Đà Nẵng",
+        "meta": "{n} nhà máy và dự án tiềm năng trên bản đồ công khai",
+        "open": "Mở bản đồ đầy đủ"
       }
     },
     "features": {
@@ -1693,5 +1695,10 @@
       "comment": "# lần đầu: nạp dữ liệu mẫu"
     },
     "footer": "EcoListen · dự án nhóm về năng lượng trong rừng · bản demo dùng dữ liệu mẫu"
+  },
+  "demo": {
+    "banner": "Bản demo trực tuyến: ảnh chụp dữ liệu mẫu ngày {date, date, long}, chỉ để xem. Xác nhận cảnh báo, gửi phản ánh hay nghe micro cần chạy app đầy đủ bằng Docker; bản ghi âm không được công bố ở đây.",
+    "bannerNoDate": "Bản demo trực tuyến: ảnh chụp dữ liệu mẫu, chỉ để xem. Xác nhận cảnh báo, gửi phản ánh hay nghe micro cần chạy app đầy đủ bằng Docker; bản ghi âm không được công bố ở đây.",
+    "run": "Cách chạy app đầy đủ ↗"
   }
 }
