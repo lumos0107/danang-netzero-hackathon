@@ -7,13 +7,14 @@
  *
  * Next exports every page (one per sample project, event and corp scope in demo/params.json) under the
  * base path; demo/snapshot.json answers the /api reads in the browser (src/lib/demo.ts). The locale
- * redirect (src/proxy.ts) cannot run on a static host, so it is set aside during the build and the
- * site root sends visitors to /vi/.
+ * redirect (src/proxy.ts) cannot run on a static host, so it is set aside during the build; the site
+ * root and 404.html add the locale in the browser instead (scripts/pages-entry.mjs).
  */
 import { spawnSync } from "node:child_process";
 import { copyFileSync, cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeEntry } from "./pages-entry.mjs";
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -86,11 +87,6 @@ function flatten(dir) {
 }
 flatten(OUT);
 writeFileSync(join(OUT, ".nojekyll"), "");
-const home = `${BASE}/vi/`;
-writeFileSync(
-  join(OUT, "index.html"),
-  `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>EcoListen</title>
-<meta http-equiv="refresh" content="0; url=${home}"><link rel="canonical" href="${home}"></head>
-<body><a href="${home}">EcoListen</a></body></html>\n`,
-);
+// the root opens the product page; addresses without a locale get one (P0-55)
+writeEntry(OUT, BASE);
 console.log(`Static site in out-pages/ for ${BASE}/ (snapshot taken ${taken}); ${flattened} prefetch files copied to their dotted names.`);
