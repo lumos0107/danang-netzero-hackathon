@@ -62,7 +62,7 @@ export default function AdminDocumentsPage() {
   return (
     <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} badges={<SampleBadge />} />
-      <div className="grid gap-5 xl:grid-cols-[300px_1fr_340px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[300px_1fr_340px]">
         <ul className="flex flex-col gap-3">
           {docs.map((x) => (
             <li key={x.id}>
@@ -103,7 +103,7 @@ export default function AdminDocumentsPage() {
             </div>
             <p className="text-small text-ink-3">{d.url ? t("realFile") : t("noFile")}</p>
           </div>
-          <dl className="mt-4 grid gap-3 text-small sm:grid-cols-3">
+          <dl className="mt-4 grid grid-cols-1 gap-3 text-small sm:grid-cols-3">
             <div>
               <dt className="text-ink-3">{t("updated")}</dt>
               <dd className="font-semibold">{fmt.date(d.updated)}</dd>

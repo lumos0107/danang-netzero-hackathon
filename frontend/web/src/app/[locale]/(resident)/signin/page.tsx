@@ -47,7 +47,7 @@ export default function SignInPage() {
         <h1 className="text-display font-bold">{t("title")}</h1>
         <p className="mt-2 text-body text-ink-3">{t("subtitle")}</p>
       </div>
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <Card>
           <UserRound className="size-8 text-brand" aria-hidden />
           <h2 className="mt-3 text-h2 font-bold">{t("resident.title")}</h2>

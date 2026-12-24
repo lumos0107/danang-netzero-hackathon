@@ -109,7 +109,7 @@ function Alerts() {
           <ErrorBox code={failed} />
         </div>
       ) : null}
-      <div className="grid gap-5 xl:grid-cols-[290px_1fr_300px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[290px_1fr_300px]">
         <div className="flex flex-col gap-3">
           {list.length ? list.map(tile) : <Empty>{t("empty")}</Empty>}
           {later.length ? <p className="mt-2 text-caption font-semibold text-ink-3">{t("later")}</p> : null}

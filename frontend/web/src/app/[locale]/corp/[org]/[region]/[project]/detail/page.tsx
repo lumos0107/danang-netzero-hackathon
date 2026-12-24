@@ -92,7 +92,7 @@ function Detail() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
           label={t("stats.progress")}
           value={p.progress_pct != null ? `${p.progress_pct}%` : "—"}
@@ -121,7 +121,7 @@ function Detail() {
         />
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-[1fr_380px]">
+      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_380px]">
         <div className="flex min-w-0 flex-col gap-5">
           <Card title={t("site.title")} subtitle={t("site.subtitle")}>
             <MapView
@@ -132,7 +132,7 @@ function Detail() {
               zones={[{ id: "zone", lon: p.zone.lon, lat: p.zone.lat, radiusKm: p.zone.radius_km, tone: "green" }]}
               pins={[{ id: p.id, lon: p.lon, lat: p.lat, kind: p.kind, precision: p.location_precision, title: p.name }]}
             />
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {p.stations.map((s) => (
                 <li key={s.id} className="flex items-center justify-between rounded-control bg-brand-faint px-3 py-2 text-small">
                   <span>

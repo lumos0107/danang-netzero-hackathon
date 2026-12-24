@@ -48,7 +48,7 @@ export default function EventPage() {
           </ButtonLink>
         }
       />
-      <div className="grid gap-5 2xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[1fr_320px]">
         <div className="flex min-w-0 flex-col gap-5">
           <Card>
             <div className="flex flex-wrap items-start justify-between gap-3">

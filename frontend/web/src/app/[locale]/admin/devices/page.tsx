@@ -37,7 +37,7 @@ export default function DevicesPage() {
   return (
     <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} badges={<SampleBadge />} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
           label={t("stats.online")}
           value={`${online.length} / ${st.length}`}

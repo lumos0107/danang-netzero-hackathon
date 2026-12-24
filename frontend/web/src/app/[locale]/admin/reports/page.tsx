@@ -112,7 +112,7 @@ function Reports() {
       />
       {!r ? <Card>{t("none")}</Card> : null}
       {r ? (
-        <div className="grid gap-5 xl:grid-cols-[300px_1fr_320px]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[300px_1fr_320px]">
           <ul className="flex flex-col gap-3">
             {list.map((x) => (
               <li key={x.code}>
@@ -153,7 +153,7 @@ function Reports() {
                 </span>
               </div>
               <p className="mt-3 text-body text-ink">{r.text}</p>
-              <dl className="mt-4 grid gap-x-6 gap-y-2 text-small sm:grid-cols-2">
+              <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-small sm:grid-cols-2">
                 <div>
                   <dt className="text-ink-3">{t("project")}</dt>
                   <dd className="font-semibold">{r.project_name ?? t("noProject")}</dd>

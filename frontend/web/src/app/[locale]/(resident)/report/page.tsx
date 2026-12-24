@@ -135,8 +135,8 @@ function ReportForm() {
   return (
     <ResidentPage>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
-        <form onSubmit={submit} className="rounded-card border border-line bg-surface p-6 shadow-card md:p-7">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_380px]">
+        <form onSubmit={submit} className="clay rounded-card border border-white/80 p-6 md:p-7">
           <ol className="mb-6 flex flex-wrap gap-6">
             {steps.map((s, i) => (
               <li key={s} className="flex items-center gap-2 text-small font-semibold">
@@ -177,7 +177,7 @@ function ReportForm() {
               ))}
             </div>
           </fieldset>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             <Field label={t("project")}>
               <select value={projectId} onChange={(e) => chooseProject(e.target.value)} className={inputClass}>
                 <option value="">{t("noProject")}</option>
@@ -235,7 +235,7 @@ function ReportForm() {
             )}
             <p className="mt-1 text-caption text-ink-3">{t("fileNote")}</p>
           </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
             <Field label={t("name")} hint={t("optional")}>
               <input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} maxLength={80} autoComplete="name" />
             </Field>

@@ -52,6 +52,8 @@ type Props = {
   onBaseMap?: (provider: BaseMap) => void;
   /** one pin the reader places: tap the map to set it, drag it to adjust; `focus` changes fly to it */
   picker?: Picker;
+  /** P0-67: "dot" draws each pin as a small dot without its icon, for maps too small for 36 px pins */
+  pinStyle?: "pin" | "dot";
 };
 
 export type Picker = {
@@ -83,12 +85,26 @@ const ICONS: Record<string, string> = {
     '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
 };
 
-function pinElement(pin: Pin, label: string): HTMLButtonElement {
+function pinElement(pin: Pin, label: string, style: "pin" | "dot" = "pin"): HTMLButtonElement {
   const el = document.createElement("button");
   el.type = "button";
   el.setAttribute("aria-label", label);
   el.title = label;
   const exact = !pin.precision || pin.precision === "site";
+  if (style === "dot") {
+    el.style.cssText = [
+      "width:12px",
+      "height:12px",
+      "border-radius:9999px",
+      `background:${KIND_COLOR[pin.kind] ?? "#3B5048"}`,
+      // a dashed edge on a 12 px dot reads as a jagged shape; a paler dot marks an area instead
+      "border:2px solid #fff",
+      exact ? "" : "opacity:.7",
+      "box-shadow:0 2px 6px rgb(23 43 38 / .3)",
+      "padding:0",
+    ].join(";");
+    return el;
+  }
   const size = pin.selected ? 44 : 36;
   el.style.cssText = [
     `width:${size}px`,
@@ -203,6 +219,7 @@ export function MapView({
   interactive = true,
   onBaseMap,
   picker,
+  pinStyle = "pin",
 }: Props) {
   const t = useTranslations("map");
   const box = useRef<HTMLDivElement>(null);
@@ -339,7 +356,7 @@ export function MapView({
     markers.current.forEach((mk) => mk.remove());
     const offsets = spread(pins);
     markers.current = pins.map((p) => {
-      const el = pinElement(p, p.title);
+      const el = pinElement(p, p.title, pinStyle);
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         p.onClick?.();
@@ -348,7 +365,7 @@ export function MapView({
         .setLngLat([p.lon, p.lat])
         .addTo(m);
     });
-  }, [ready, pins]);
+  }, [ready, pins, pinStyle]);
 
   // picker: a tap places the pin; the pin itself is dragged to adjust
   const picking = !!picker;
@@ -418,7 +435,7 @@ export function MapView({
       {/* inline style: maplibre-gl.css (unlayered) sets .maplibregl-map{position:relative}, which beats Tailwind's layered "absolute" */}
       <div ref={box} style={{ position: "absolute", inset: 0 }} />
       {fallback ? (
-        <p className="absolute top-2 right-12 left-2 w-fit rounded-control bg-surface/90 px-3 py-1 text-caption text-ink-2 shadow-card">
+        <p className="glass absolute top-2 right-12 left-2 w-fit rounded-control border px-3 py-1 text-caption text-ink-2">
           {t("fallback")}
         </p>
       ) : null}

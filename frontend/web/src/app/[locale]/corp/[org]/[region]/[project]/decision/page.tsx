@@ -132,7 +132,7 @@ export default function DecisionPage() {
           </>
         }
       />
-      <div className="grid gap-5 xl:grid-cols-[1fr_400px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_400px]">
         <div className="flex min-w-0 flex-col gap-5">
           <section className={cx("rounded-card border p-6", SUGGESTION_BOX[c.advice])}>
             <p className="text-small font-semibold text-ink-2">{t("suggestion")}</p>

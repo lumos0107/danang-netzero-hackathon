@@ -60,7 +60,7 @@ function Documents() {
       {!docs && !error ? <Loading /> : null}
       {docs ? (
         <>
-          <div className="mb-5 grid gap-5 lg:grid-cols-[1fr_380px]">
+          <div className="mb-5 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_380px]">
             {featured ? (
               <Card
                 title={<span className="text-h1">{title(featured)}</span>}
@@ -81,7 +81,7 @@ function Documents() {
                     <p className="mt-1 text-body text-ink-2">{t(`summary.${featured.summary}`)}</p>
                   </>
                 ) : null}
-                <div className="mt-5 grid gap-4 rounded-tile border border-line bg-page p-4 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-4 rounded-tile border border-line bg-page p-4 sm:grid-cols-2">
                   <div>
                     <p className="text-h2 font-bold">{fmt.dateLong(featured.comments_close)}</p>
                     <p className="text-small font-semibold">{t("lastDay")}</p>

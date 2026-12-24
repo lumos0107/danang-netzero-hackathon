@@ -17,7 +17,7 @@ export function PersonaCard({ dark }: { dark?: boolean }) {
     <div
       className={cx(
         "flex items-center gap-3 rounded-tile p-3",
-        dark ? "bg-brand text-white" : "bg-brand-faint text-ink",
+        dark ? "bg-brand text-white shadow-chip" : "bg-brand-faint text-ink shadow-chip",
       )}
     >
       <Avatar initials={me.initials} dark={dark} />

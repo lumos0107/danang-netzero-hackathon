@@ -191,7 +191,7 @@ export default function LiveDemoPage() {
           </>
         }
       />
-      <ol className="mb-5 grid gap-3 md:grid-cols-4">
+      <ol className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-4">
         {steps.map((s, i) => (
           <li
             key={s.title}
@@ -221,7 +221,7 @@ export default function LiveDemoPage() {
           <ErrorBox code={err} />
         </div>
       ) : null}
-      <div className="grid gap-5 xl:grid-cols-[1fr_400px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_400px]">
         <Card
           title={t("liveSound")}
           subtitle={t("liveHint", { s: elapsed })}

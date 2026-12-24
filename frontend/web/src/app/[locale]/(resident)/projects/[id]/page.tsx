@@ -63,7 +63,7 @@ export default function ProjectPage() {
           <MessageSquareWarning className="size-4" /> {t("reportHere")}
         </ButtonLink>
       </div>
-      <div className="grid gap-5 lg:grid-cols-[1fr_400px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_400px]">
         <div className="flex flex-col gap-5">
           <div className="relative h-[280px] overflow-hidden rounded-card border border-line shadow-card">
             <MapView
@@ -104,7 +104,7 @@ export default function ProjectPage() {
             <p className="mt-1 text-small text-ink-3">
               {t("location.data")}: {p.data_source}
             </p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {p.communes_detail.map((c) => (
                 <li key={c.pcode} className="rounded-control bg-brand-faint px-3 py-2 text-small">
                   <span className="font-semibold">{c.name}</span>
@@ -200,7 +200,7 @@ function StageTrack({ p, days }: { p: ProjectDetail; days: number | null }) {
           <Notice tone="amber">{t("onHold")}</Notice>
         </div>
       ) : null}
-      <ol className="grid gap-4 sm:grid-cols-4">
+      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         {steps.map((s, i) => (
           <li key={s.key}>
             <div

@@ -84,7 +84,7 @@ function Construction() {
         </section>
       )}
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_400px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_400px]">
         <div className="flex min-w-0 flex-col gap-5">
           <Card title={t("zone.title")} subtitle={marine ? t("zone.marine", { m: MARINE.zoneM }) : t("zone.land")}>
             <MapView
