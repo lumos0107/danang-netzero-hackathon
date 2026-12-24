@@ -1269,57 +1269,47 @@
       "period": "{days} ngày qua",
       "layers": {
         "title": "Ba lớp giá trị",
-        "lead": "Mỗi con số đều ghi rõ cách có được nó. Hiện nay chỉ hai lớp đầu dựa trên số đo thật.",
-        "evidence": "Bằng chứng: {text}",
         "ai": {
           "name": "Hiệu quả AI",
-          "value": "Giảm cảnh báo sai, giảm công việc rà soát",
-          "headline": "cảnh báo sai ít hơn",
-          "alerts": "Cảnh báo cần rà soát ít hơn {pct}",
-          "recall": "Số tiếng súng phát hiện được: {before} → {after}",
-          "evidence": "Kết quả thực nghiệm JNU",
-          "note": "Dựa trên thực nghiệm phát hiện tiếng súng có kiểm soát trên {n} mẫu: mô hình ResNet18 so với ngưỡng âm lượng mà ứng dụng đang dùng. Đo ngoại tuyến; mô hình chưa chạy trong ứng dụng.",
-          "dataset": "Bộ dữ liệu (Chư Mom Ray, Zenodo)"
+          "headline": "ít cảnh báo sai hơn",
+          "alerts": "{pct} ít cảnh báo phải rà soát",
+          "recall": "Tiếng súng tìm được: {before} → {after}",
+          "note": "Thực nghiệm JNU, {n} mẫu, đo ngoại tuyến. Mô hình chưa chạy trong ứng dụng.",
+          "dataset": "Dữ liệu trên Zenodo"
         },
         "digital": {
           "name": "Bền vững số",
-          "value": "Giảm dữ liệu truyền tải, lưu trữ và điện xử lý",
-          "headline": "âm thanh gửi đi ít hơn trên mỗi máy ghi",
-          "sizes": "{raw} âm thanh thô mỗi ngày → {clips} đoạn ghi",
-          "cpu": "Một nhân CPU cho {n} máy ghi, không cần GPU",
-          "evidence": "Sự kiện JSON và benchmark phần mềm",
-          "note": "Trạm sẽ tự phát hiện tại chỗ và chỉ gửi sự kiện JSON kèm đoạn ghi ngắn; chương trình trạm chưa được xây dựng. Tốc độ đo ngày 24/12/2026: {rate} cửa sổ mỗi giây trên một nhân CPU (chỉ đo tốc độ)."
+          "headline": "ít âm thanh gửi đi mỗi máy ghi",
+          "sizes": "{raw} → {clips} mỗi ngày",
+          "cpu": "Một nhân CPU cho {n} máy ghi",
+          "note": "Theo thiết kế trạm, chưa xây. Đo tốc độ ngày 24/12/2026."
         },
         "operational": {
           "name": "Tác động vận hành",
-          "value": "Giảm khảo sát không cần thiết, hỗ trợ bảo vệ hệ sinh thái",
           "headline": "điện tiết kiệm ròng",
-          "conflicts": "{n} xung đột sinh thái đã giải quyết",
-          "evidence": "Nhật ký vận hành và mô phỏng GIS",
-          "note": "Là dữ liệu mô phỏng cho đến khi kết nối điện kế và nhật ký vận hành của công trường. Chi tiết ở bên dưới."
+          "note": "Mô phỏng cho đến khi nối điện kế và nhật ký công trường.",
+          "more": "Chi tiết"
         }
       },
-      "kpiTitle": "Chi tiết tác động vận hành",
-      "kpiLead": "Sáu chỉ số từ nhật ký vận hành, điện kế công trường và người phụ trách, mỗi chỉ số có nhãn riêng.",
+      "kpiTitle": "Chỉ số vận hành",
       "kpi": {
-        "runtime_avoided_min": "Thời gian chạy không cần thiết đã tránh",
+        "runtime_avoided_min": "Thời gian chạy đã tránh",
         "electricity_saved_wh": "Điện tiết kiệm",
-        "monitoring_wh": "Điện EcoListen tiêu thụ",
+        "monitoring_wh": "Điện EcoListen dùng",
         "net_saved_wh": "Điện tiết kiệm ròng",
-        "avoided_co2_g": "Phát thải tránh được (ước tính)",
-        "conflicts_resolved": "Xung đột sinh thái đã giải quyết"
+        "avoided_co2_g": "Phát thải tránh được",
+        "conflicts_resolved": "Xung đột đã giải quyết"
       },
       "source": {
-        "operation_log": "Nhật ký vận hành",
-        "meter": "Điện kế, trước và sau",
-        "system_power": "Máy ghi âm và máy chủ",
-        "net_difference": "Điện tiết kiệm trừ điện EcoListen dùng",
-        "emission_factor": "Điện tiết kiệm ròng × hệ số phát thải lưới điện",
-        "person_in_charge": "Người phụ trách xác nhận"
+        "operation_log": "nhật ký vận hành",
+        "meter": "điện kế trước và sau",
+        "system_power": "máy ghi và máy chủ",
+        "net_difference": "tiết kiệm trừ điện EcoListen",
+        "emission_factor": "ròng × hệ số lưới điện",
+        "person_in_charge": "người phụ trách"
       },
       "sourceLine": "Nguồn: {source}",
-      "fieldLine": "Khi có thiết bị thực địa: {quality}",
-      "waiting": "{n} đang chờ xác nhận",
+      "waiting": "{n} chờ xác nhận",
       "unit": {
         "min": "phút",
         "event": "sự kiện",
@@ -1332,83 +1322,78 @@
         "none": "Chưa có dữ liệu"
       },
       "legend": {
-        "title": "Mỗi con số chắc chắn đến đâu?",
-        "measured": "Đọc từ điện kế, nhật ký hoặc thực nghiệm có kiểm soát",
-        "estimated": "Tính từ hệ số đã công bố hoặc công suất giả định",
-        "simulated": "Tạo ra cho bản demo: chưa có thiết bị thực địa",
-        "rule": "Một con số chỉ chắc chắn bằng đầu vào kém chắc chắn nhất của nó. CO₂ tối đa chỉ là Ước tính, vì hệ số lưới điện là giá trị trung bình năm.",
-        "score": "Bộ phát hiện không bao giờ cho điểm đa dạng sinh học. Một xung đột chỉ được tính khi người phụ trách xác nhận đã giải quyết."
+        "title": "Mỗi số chắc chắn đến đâu?",
+        "measured": "Điện kế, nhật ký hoặc thực nghiệm có kiểm soát",
+        "estimated": "Hệ số đã công bố hoặc công suất giả định",
+        "simulated": "Tạo cho bản demo",
+        "rule": "Mỗi số chỉ chắc bằng đầu vào yếu nhất của nó.",
+        "field": "Khi có điện kế thật, {n} chỉ số thành Đo thực tế; CO₂ vẫn là Ước tính.",
+        "score": "Bộ phát hiện không chấm điểm đa dạng sinh học. Mỗi xung đột cần người xác nhận."
       },
       "flow": {
-        "title": "Từ âm thanh đến tác động được kiểm chứng",
-        "lead": "Chúng tôi lắng nghe thiên nhiên, nhận diện xung đột trong vận hành, đề xuất hành động và đo lường tác động môi trường của chúng.",
+        "title": "Từ âm thanh đến tác động",
+        "lead": "Lắng nghe thiên nhiên, nhận ra xung đột vận hành, đề xuất hành động và đo tác động môi trường.",
         "listen": {
           "name": "Lắng nghe",
-          "steps": "Giám sát âm thanh · phân loại âm thanh",
-          "a": "{n} máy ghi âm",
+          "steps": "Giám sát · phân loại âm thanh",
+          "a": "{n} máy ghi",
           "b": "{h} giờ ghi âm",
           "c": "{n} âm thanh được đánh dấu",
-          "detector": "Hiện dùng ngưỡng âm lượng: chưa có mô hình AI nào chạy trong ứng dụng."
+          "detector": "Hiện dùng ngưỡng âm lượng, chưa có mô hình AI."
         },
         "identify": {
           "name": "Nhận diện xung đột",
-          "steps": "Phát hiện động vật hoang dã và máy móc · GIS và lịch thi công · đánh giá rủi ro",
-          "a": "{n} máy chạy ngoài khung giờ thi công",
-          "b": "{n} lần phát hiện động vật hoang dã",
+          "steps": "Động vật, máy móc · GIS, lịch thi công · rủi ro",
+          "a": "{n} máy chạy ngoài giờ",
+          "b": "{n} lần nghe thấy động vật",
           "c": "{n} lần vào giờ hoặc nơi nhạy cảm",
-          "machine": "Bộ phát hiện chỉ nghe thấy tiếng động lớn; nhật ký vận hành của công trường cho biết đó là máy nào. Chưa huấn luyện mô hình nhận diện máy móc."
+          "machine": "Nhật ký vận hành cho biết máy nào; chưa huấn luyện mô hình máy móc."
         },
         "recommend": {
           "name": "Đề xuất hành động",
-          "steps": "Con người phê duyệt · hành động vận hành",
-          "a": "{n} được con người phê duyệt",
-          "b": "{n} đang chờ con người"
+          "steps": "Người duyệt · hành động vận hành",
+          "a": "{n} đã duyệt",
+          "b": "{n} chờ duyệt"
         },
         "measure": {
-          "name": "Đo lường tác động",
-          "steps": "Điện kế trước và sau · năng lượng · CO₂ · tác động sinh thái",
-          "a": "{n} đã kiểm tra trên điện kế",
-          "b": "Ròng {value}",
-          "c": "{n} xung đột đã giải quyết"
+          "name": "Đo tác động",
+          "steps": "Điện kế trước, sau · năng lượng · CO₂ · sinh thái",
+          "a": "{n} đã đối chiếu điện kế"
         }
       },
       "formula": {
-        "title": "Các con số được tính thế nào",
-        "monitoringCalc": "{stations} máy ghi × {w} W + {projects} phần máy chủ × {s} W, trong {h} giờ",
-        "baseline": "E nền: số điện kế cùng khung giờ, trước hành động",
-        "after": "E sau: số điện kế cùng khung giờ, sau hành động",
-        "monitoring": "E giám sát: điện EcoListen dùng thêm mà hai số đo trên chưa tính",
-        "conservative": "Mọi máy ghi đều được tính suốt cả kỳ với công suất giả định, nên điện tiết kiệm ròng không bị phóng đại.",
-        "negative": "Chưa có khoản tiết kiệm nào được kiểm chứng ở đây: điện của chính EcoListen làm số ròng bị âm."
+        "title": "Cách tính",
+        "monitoringCalc": "{stations} máy ghi × {w} W + {projects} phần máy chủ × {s} W, {h} giờ",
+        "terms": "E nền, E sau: điện kế cùng khung giờ, trước và sau hành động.",
+        "monitoring": "E giám sát: điện EcoListen dùng, tính đủ cả kỳ.",
+        "negative": "Chưa có khoản tiết kiệm nào được kiểm chứng nên số ròng âm."
       },
       "factor": {
         "title": "Hệ số phát thải lưới điện",
-        "lead": "Mỗi vùng dùng hệ số đã công bố của riêng mình.",
         "grid": {
-          "vietnam_national": "Lưới điện quốc gia Việt Nam, năm {year}",
-          "korea_national": "Lưới điện quốc gia Hàn Quốc, năm {year} (gồm Jeju)"
+          "vietnam_national": "Lưới điện Việt Nam, năm {year}",
+          "korea_national": "Lưới điện Hàn Quốc, năm {year}"
         },
         "issuer": {
           "vn_mae": "Bộ Nông nghiệp và Môi trường, Công văn {document}",
-          "kr_mcee": "Bộ Khí hậu, Năng lượng và Môi trường Hàn Quốc, Ủy ban quản lý thống kê khí nhà kính quốc gia"
+          "kr_mcee": "Bộ Khí hậu, Năng lượng và Môi trường Hàn Quốc"
         },
-        "issued": "Công bố ngày {date}",
+        "issued": "Công bố {date}",
         "note": {
-          "vietnam_national": "Một hệ số cho toàn bộ lưới điện Việt Nam, kể cả Đà Nẵng.",
-          "korea_national": "Jeju không có hệ số riêng nên dùng hệ số quốc gia. Hàn Quốc công bố hệ số mới vào tháng 12 hằng năm: thay bằng hệ số năm 2024 khi được công bố."
+          "vietnam_national": "Một hệ số cho cả nước, gồm Đà Nẵng.",
+          "korea_national": "Jeju chưa có hệ số riêng. Thay bằng hệ số năm 2024 khi công bố."
         },
         "source": "Nguồn"
       },
       "actions": {
-        "title": "Hành động vận hành",
-        "subtitle": "Máy móc chạy ngoài khung giờ thi công, hành động được con người phê duyệt và kiểm tra trên điện kế",
-        "none": "Không có hành động nào trong kỳ này.",
+        "title": "Nhật ký hành động",
+        "none": "Không có hành động nào trong kỳ.",
         "line": "{equipment} {trigger}",
         "meta": "{project} · máy ghi {station} · {code}",
         "trigger": {
           "outside_work_hours": "ngoài giờ thi công",
           "quiet_hours": "trong giờ yên tĩnh",
-          "idle_during_pause": "vẫn chạy khi tạm dừng vì động vật hoang dã"
+          "idle_during_pause": "vẫn chạy khi tạm dừng vì động vật"
         },
         "equipment": {
           "air_compressor": "Máy nén khí",
@@ -1419,18 +1404,18 @@
         },
         "action": {
           "switch_off": "Đã tắt",
-          "standby": "Chuyển sang chế độ chờ"
+          "standby": "Chuyển chế độ chờ"
         },
-        "approved": "{action}, {name} phê duyệt",
-        "waitingApproval": "Đang chờ con người phê duyệt",
-        "waitingMeter": "{name} đã phê duyệt; đang chờ số điện kế",
+        "approved": "{action} · {name} duyệt",
+        "waitingApproval": "Chờ duyệt",
+        "waitingMeter": "{name} đã duyệt · chờ điện kế",
         "saved": "Tiết kiệm {value}",
         "meter": "Điện kế {before} → {after}",
         "runtime": "Tránh {n} phút chạy máy",
-        "co2": "≈ {value} CO₂, chưa trừ điện EcoListen dùng",
+        "co2": "≈ {value} CO₂, chưa trừ điện EcoListen",
         "conflict": {
-          "resolved": "Xung đột đã giải quyết, {name} xác nhận",
-          "waiting": "Xung đột đang chờ xác nhận"
+          "resolved": "Xung đột đã giải quyết · {name}",
+          "waiting": "Xung đột chờ xác nhận"
         }
       }
     }

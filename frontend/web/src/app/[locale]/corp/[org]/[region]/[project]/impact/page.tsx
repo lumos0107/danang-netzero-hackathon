@@ -53,8 +53,7 @@ export default function ImpactPage() {
         <h2 id="kpi-title" className="text-h1 font-bold text-ink">
           {t("kpiTitle")}
         </h2>
-        <p className="mt-1 mb-4 max-w-3xl text-body text-ink-3">{t("kpiLead")}</p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {KPI_ORDER.map((k) => (
             <KpiTile key={k} k={k} kpi={data.kpis[k]} />
           ))}
@@ -106,19 +105,16 @@ function Layers({ data }: { data: Impact }) {
   const { threshold, model } = AI_EXPERIMENT;
   const pct = (n: number, digits: number) => `${fmt.number(n, digits)}%`;
   const net = data.kpis.net_saved_wh;
-  const conflicts = data.kpis.conflicts_resolved;
 
   return (
     <section aria-labelledby="layers-title">
       <h2 id="layers-title" className="text-h1 font-bold text-ink">
         {t("title")}
       </h2>
-      <p className="mt-1 mb-4 max-w-3xl text-body text-ink-3">{t("lead")}</p>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <LayerTile
           n={1}
           name={t("ai.name")}
-          value={t("ai.value")}
           quality="measured"
           headline={pct(pctFewer(falseAlarms(threshold), falseAlarms(model)), 2)}
           headlineText={t("ai.headline")}
@@ -129,14 +125,12 @@ function Layers({ data }: { data: Impact }) {
               after: `${model.found}/${AI_EXPERIMENT.gunshots}`,
             }),
           ]}
-          evidence={t("ai.evidence")}
           note={t("ai.note", { n: AI_EXPERIMENT.samples })}
           link={{ href: AI_EXPERIMENT.dataset, label: t("ai.dataset") }}
         />
         <LayerTile
           n={2}
           name={t("digital.name")}
-          value={t("digital.value")}
           quality="estimated"
           headline={pct(pctFewer(DIGITAL.rawBytesPerDay, DIGITAL.clipBytesPerDay), 1)}
           headlineText={t("digital.headline")}
@@ -146,21 +140,17 @@ function Layers({ data }: { data: Impact }) {
               {t("digital.cpu", { n: recordersPerCore() })} <QualityBadge q="measured" className="ml-1 align-middle" />
             </span>,
           ]}
-          evidence={t("digital.evidence")}
-          note={t("digital.note", { rate: DIGITAL.windowsPerSecond })}
+          note={t("digital.note")}
         />
         <LayerTile
           n={3}
           name={t("operational.name")}
-          value={t("operational.value")}
           quality={net.quality}
           headline={scaled(energy(net.value))}
           headlineText={t("operational.headline")}
           tone={net.value < 0 ? "red" : "ink"}
-          lines={[t("operational.conflicts", { n: conflicts.value })]}
-          evidence={t("operational.evidence")}
           note={t("operational.note")}
-          link={{ href: "#operational", label: t("operational.name"), local: true }}
+          link={{ href: "#operational", label: t("operational.more"), local: true }}
         />
       </div>
     </section>
@@ -170,29 +160,24 @@ function Layers({ data }: { data: Impact }) {
 function LayerTile({
   n,
   name,
-  value,
   quality,
   headline,
   headlineText,
-  lines,
-  evidence,
+  lines = [],
   note,
   link,
   tone = "ink",
 }: {
   n: number;
   name: string;
-  value: string;
   quality: Quality | null;
   headline: string;
   headlineText: string;
-  lines: ReactNode[];
-  evidence: string;
+  lines?: ReactNode[];
   note: string;
   link?: { href: string; label: string; local?: boolean };
   tone?: "ink" | "red";
 }) {
-  const t = useTranslations("corp.impact.layers");
   return (
     <Card pad={false} className="flex min-w-0 flex-col p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -201,7 +186,6 @@ function LayerTile({
         </p>
         <QualityBadge q={quality} />
       </div>
-      <p className="mt-1 text-small text-ink-2">{value}</p>
       <p
         className={cx(
           "mt-5 text-[2.75rem] leading-none font-bold tracking-[-0.02em] tabular-nums",
@@ -211,14 +195,15 @@ function LayerTile({
         {headline}
       </p>
       <p className="mt-1.5 text-body font-semibold text-ink-2">{headlineText}</p>
-      <ul className="mt-4 flex flex-col gap-1.5 text-small font-semibold text-ink">
-        {lines.map((l, i) => (
-          <li key={i}>{l}</li>
-        ))}
-      </ul>
-      <div className="mt-auto border-t border-line pt-4">
-        <p className="text-caption font-semibold text-ink-2">{t("evidence", { text: evidence })}</p>
-        <p className="mt-1 text-caption text-ink-3">{note}</p>
+      {lines.length ? (
+        <ul className="mt-4 flex flex-col gap-1.5 text-small font-semibold text-ink">
+          {lines.map((l, i) => (
+            <li key={i}>{l}</li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="mt-auto pt-4">
+        <p className="border-t border-line pt-4 text-caption text-ink-2">{note}</p>
         {link ? (
           <a
             href={link.href}
@@ -268,7 +253,6 @@ function KpiTile({ k, kpi }: { k: ImpactKey; kpi: ImpactKpi }) {
       ) : null}
       <div className="mt-auto pt-4 text-caption text-ink-3">
         <p>{t("sourceLine", { source: t(`source.${kpi.source}`) })}</p>
-        <p>{t("fieldLine", { quality: t(`quality.${FIELD_QUALITY[k]}`) })}</p>
       </div>
     </Card>
   );
@@ -279,7 +263,6 @@ function KpiTile({ k, kpi }: { k: ImpactKey; kpi: ImpactKpi }) {
 function Flow({ data }: { data: Impact }) {
   const t = useTranslations("corp.impact.flow");
   const fmt = useFmt();
-  const scaled = useScaled();
   const f = data.flow;
   const stages = [
     {
@@ -302,11 +285,7 @@ function Flow({ data }: { data: Impact }) {
     {
       key: "measure",
       icon: Gauge,
-      lines: [
-        t("measure.a", { n: f.verified }),
-        t("measure.b", { value: scaled(energy(data.kpis.net_saved_wh.value)) }),
-        t("measure.c", { n: data.kpis.conflicts_resolved.value }),
-      ],
+      lines: [t("measure.a", { n: f.verified })],
     },
   ] as const;
 
@@ -391,10 +370,8 @@ function Formula({ regions }: { regions: ImpactRegion[] }) {
         })}
       </div>
       <ul className="mt-4 flex flex-col gap-1 border-t border-line pt-3 text-caption text-ink-2">
-        <li>{t("baseline")}</li>
-        <li>{t("after")}</li>
+        <li>{t("terms")}</li>
         <li>{t("monitoring")}</li>
-        <li className="text-ink-3">{t("conservative")}</li>
       </ul>
     </Card>
   );
@@ -408,7 +385,7 @@ function Actions({ actions }: { actions: ImpactAction[] }) {
   const scaled = useScaled();
 
   return (
-    <Card title={t("title")} subtitle={t("subtitle")}>
+    <Card title={t("title")}>
       {actions.length === 0 ? <Empty>{t("none")}</Empty> : null}
       <ol className="divide-y divide-line">
         {actions.map((a) => (
@@ -470,7 +447,7 @@ function Factors({ regions }: { regions: ImpactRegion[] }) {
   const fmt = useFmt();
 
   return (
-    <Card title={t("title")} subtitle={t("lead")}>
+    <Card title={t("title")}>
       {regions.length === 0 ? <Empty>—</Empty> : null}
       <div className="flex flex-col divide-y divide-line">
         {regions.map(({ code, factor: f }) => (
@@ -512,6 +489,9 @@ function Legend() {
         ))}
       </ul>
       <p className="mt-4 text-small text-ink-2">{t("rule")}</p>
+      <p className="mt-1 text-small text-ink-2">
+        {t("field", { n: Object.values(FIELD_QUALITY).filter((q) => q === "measured").length })}
+      </p>
       <Notice className="mt-3">{t("score")}</Notice>
     </Card>
   );
