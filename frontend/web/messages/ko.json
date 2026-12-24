@@ -1269,56 +1269,46 @@
       "period": "최근 {days}일",
       "layers": {
         "title": "세 가지 가치",
-        "lead": "모든 수치에 산출 방법을 표시합니다. 현재 실측에 근거한 것은 앞의 두 가지뿐입니다.",
-        "evidence": "근거: {text}",
         "ai": {
           "name": "AI 효율",
-          "value": "오경보 감소, 검토 업무 감소",
           "headline": "오경보 감소",
           "alerts": "검토할 경보 {pct} 감소",
           "recall": "찾아낸 총소리: {before} → {after}",
-          "evidence": "JNU 실험 결과",
-          "note": "통제된 {n}개 샘플 총소리 탐지 실험 기준: ResNet18 모델을 앱이 현재 사용하는 음량 임계값과 비교했습니다. 오프라인 측정이며, 모델은 아직 앱에서 실행되지 않습니다.",
-          "dataset": "데이터셋 (Chu Mom Ray, Zenodo)"
+          "note": "JNU 실험, 샘플 {n}개, 오프라인 측정. 모델은 아직 앱에 없음.",
+          "dataset": "Zenodo 데이터셋"
         },
         "digital": {
           "name": "디지털 지속가능성",
-          "value": "전송·저장 데이터와 처리 전력 감소",
           "headline": "녹음기당 전송 음성 감소",
-          "sizes": "하루 원본 음성 {raw} → 클립 {clips}",
-          "cpu": "CPU 코어 1개로 녹음기 {n}대, GPU 불필요",
-          "evidence": "JSON 이벤트와 소프트웨어 벤치마크",
-          "note": "스테이션이 현장에서 탐지해 JSON 이벤트와 짧은 클립만 보냅니다. 스테이션 프로그램은 아직 개발 전입니다. 2026년 12월 24일 측정 속도: CPU 코어 1개에서 초당 {rate}개 윈도 (속도만 측정)."
+          "sizes": "하루 {raw} → {clips}",
+          "cpu": "CPU 코어 1개로 녹음기 {n}대",
+          "note": "스테이션 미개발. 속도는 2026.12.24 측정."
         },
         "operational": {
           "name": "운영 효과",
-          "value": "불필요한 조사 감소, 생태계 보호 지원",
           "headline": "순 절감 전력량",
-          "conflicts": "해결된 생태 갈등 {n}건",
-          "evidence": "운전 일지와 GIS 시뮬레이션",
-          "note": "현장 전력량계와 운전 일지를 연결하기 전까지는 모의 데이터입니다. 자세한 내용은 아래에 있습니다."
+          "note": "계량기·일지 연결 전까지 모의 데이터.",
+          "more": "자세히"
         }
       },
-      "kpiTitle": "운영 효과 상세",
-      "kpiLead": "운전 일지, 현장 전력량계, 담당자 확인에서 나온 여섯 가지 수치이며 각각 표시가 붙어 있습니다.",
+      "kpiTitle": "운영 수치",
       "kpi": {
-        "runtime_avoided_min": "불필요한 가동 시간 절감",
+        "runtime_avoided_min": "절감한 가동 시간",
         "electricity_saved_wh": "절감 전력량",
-        "monitoring_wh": "EcoListen 사용 전력량",
+        "monitoring_wh": "EcoListen 사용 전력",
         "net_saved_wh": "순 절감 전력량",
-        "avoided_co2_g": "추정 배출 회피량",
-        "conflicts_resolved": "해결된 생태 갈등"
+        "avoided_co2_g": "배출 회피량",
+        "conflicts_resolved": "해결된 갈등"
       },
       "source": {
         "operation_log": "운전 일지",
-        "meter": "현장 전력량계 (전후 비교)",
+        "meter": "전력량계 전후",
         "system_power": "녹음기와 서버",
-        "net_difference": "절감량에서 EcoListen 사용량을 뺀 값",
-        "emission_factor": "순 절감량 × 전력 배출계수",
+        "net_difference": "절감량 − 자체 사용량",
+        "emission_factor": "순 절감량 × 배출계수",
         "person_in_charge": "담당자 확인"
       },
       "sourceLine": "출처: {source}",
-      "fieldLine": "현장 장비 연결 시: {quality}",
       "waiting": "확인 대기 {n}건",
       "unit": {
         "min": "분",
@@ -1332,31 +1322,32 @@
         "none": "데이터 없음"
       },
       "legend": {
-        "title": "각 수치는 얼마나 확실한가요?",
-        "measured": "전력량계, 일지 또는 통제된 실험에서 읽은 값",
-        "estimated": "공표된 계수나 가정한 소비 전력으로 계산한 값",
-        "simulated": "데모용으로 만든 값: 아직 현장 장비 없음",
-        "rule": "수치의 확실성은 가장 불확실한 입력값을 따릅니다. 전력 배출계수는 연평균이므로 CO₂는 최대 '추정'입니다.",
-        "score": "탐지기는 생물다양성 점수를 내지 않습니다. 갈등은 담당자가 해결을 확인해야만 집계됩니다."
+        "title": "수치의 확실성",
+        "measured": "계량기, 일지, 통제 실험",
+        "estimated": "공표 계수 또는 가정 전력",
+        "simulated": "데모용 값",
+        "rule": "수치는 가장 약한 입력값만큼만 확실함.",
+        "field": "실제 계량 시 {n}개 수치는 실측, CO₂는 추정.",
+        "score": "탐지기는 생물다양성 점수를 내지 않음. 갈등은 담당자가 확인."
       },
       "flow": {
         "title": "소리에서 검증된 효과까지",
-        "lead": "우리는 자연의 소리를 듣고, 운영상의 갈등을 찾아내고, 조치를 권고하며, 그 환경 효과를 측정합니다.",
+        "lead": "자연을 듣고, 운영 갈등을 찾고, 조치를 권고하고, 환경 효과를 측정합니다.",
         "listen": {
           "name": "듣기",
           "steps": "음향 모니터링 · 소리 분류",
           "a": "녹음기 {n}대",
           "b": "녹음 {h}시간",
           "c": "표시된 소리 {n}건",
-          "detector": "현재는 음량 임계값을 사용합니다. 앱에서 실행되는 AI 모델은 아직 없습니다."
+          "detector": "현재 음량 임계값 사용, AI 모델 없음."
         },
         "identify": {
           "name": "갈등 찾기",
-          "steps": "야생동물·장비 탐지 · GIS와 작업 일정 · 위험 평가",
+          "steps": "야생동물·장비 · GIS·작업 일정 · 위험",
           "a": "작업 시간 외 가동 장비 {n}건",
           "b": "야생동물 탐지 {n}건",
           "c": "민감한 시간·장소 {n}건",
-          "machine": "탐지기는 큰 소리만 듣고, 어떤 장비인지는 현장 운전 일지로 확인합니다. 장비 인식 모델은 학습하지 않았습니다."
+          "machine": "장비는 운전 일지로 확인. 장비 인식 모델은 학습하지 않음."
         },
         "recommend": {
           "name": "조치 권고",
@@ -1366,49 +1357,43 @@
         },
         "measure": {
           "name": "효과 측정",
-          "steps": "전후 전력량계 · 에너지 · CO₂ · 생태 효과",
-          "a": "전력량계 확인 {n}건",
-          "b": "순 {value}",
-          "c": "해결된 갈등 {n}건"
+          "steps": "전후 전력량계 · 에너지 · CO₂ · 생태",
+          "a": "전력량계 확인 {n}건"
         }
       },
       "formula": {
-        "title": "수치 계산 방법",
+        "title": "계산 방법",
         "monitoringCalc": "녹음기 {stations}대 × {w} W + 서버 몫 {projects}개 × {s} W, {h}시간",
-        "baseline": "E 기준: 조치 전 같은 시간대의 전력량계 값",
-        "after": "E 이후: 조치 후 같은 시간대의 전력량계 값",
-        "monitoring": "E 모니터링: 두 측정값에 포함되지 않은 EcoListen 추가 전력",
-        "conservative": "모든 녹음기를 기간 전체 동안 가정 전력으로 계산하므로 순 절감량이 과대평가되지 않습니다.",
-        "negative": "아직 검증된 절감이 없어 EcoListen 자체 전력 때문에 순 값이 음수입니다."
+        "terms": "E 기준·이후: 같은 시간대 조치 전후 계량값.",
+        "monitoring": "E 모니터링: 기간 전체의 EcoListen 자체 전력.",
+        "negative": "검증된 절감이 없어 순 값이 음수."
       },
       "factor": {
         "title": "전력 배출계수",
-        "lead": "지역마다 공표된 자체 계수를 사용합니다.",
         "grid": {
           "vietnam_national": "베트남 국가 전력망, {year}년",
-          "korea_national": "한국 국가 전력망, {year}년 (제주 포함)"
+          "korea_national": "한국 국가 전력망, {year}년"
         },
         "issuer": {
           "vn_mae": "베트남 농업환경부, 공문 {document}",
-          "kr_mcee": "기후에너지환경부, 국가 온실가스 통계 관리위원회"
+          "kr_mcee": "기후에너지환경부"
         },
         "issued": "{date} 공표",
         "note": {
-          "vietnam_national": "다낭을 포함한 베트남 전력망 전체에 하나의 계수가 적용됩니다.",
-          "korea_national": "제주는 별도 계수가 없어 국가 계수를 적용합니다. 매년 12월 새 계수가 공표되므로 2024년 계수가 나오면 교체하세요."
+          "vietnam_national": "다낭 포함 베트남 전체 단일 계수.",
+          "korea_national": "제주 별도 계수 없음. 2024년 계수 공표 시 교체."
         },
         "source": "출처"
       },
       "actions": {
-        "title": "운영 조치",
-        "subtitle": "작업 시간 외에 감지된 장비, 담당자가 승인한 조치, 전력량계 확인",
-        "none": "이 기간에는 조치가 없습니다.",
+        "title": "운전 일지",
+        "none": "이 기간 조치 없음.",
         "line": "{equipment} · {trigger}",
         "meta": "{project} · 녹음기 {station} · {code}",
         "trigger": {
           "outside_work_hours": "작업 시간 외",
           "quiet_hours": "정숙 시간",
-          "idle_during_pause": "야생동물로 인한 작업 중지 중 가동"
+          "idle_during_pause": "야생동물 중지 중 가동"
         },
         "equipment": {
           "air_compressor": "공기 압축기",
@@ -1421,15 +1406,15 @@
           "switch_off": "전원 차단",
           "standby": "대기 모드 전환"
         },
-        "approved": "{action}, {name} 승인",
-        "waitingApproval": "담당자 승인 대기",
-        "waitingMeter": "{name} 승인, 전력량계 값 대기",
+        "approved": "{action} · {name} 승인",
+        "waitingApproval": "승인 대기",
+        "waitingMeter": "{name} 승인 · 계량 대기",
         "saved": "{value} 절감",
         "meter": "전력량계 {before} → {after}",
         "runtime": "가동 {n}분 절감",
-        "co2": "≈ {value} CO₂ (EcoListen 사용량 차감 전)",
+        "co2": "≈ {value} CO₂ (자체 사용 차감 전)",
         "conflict": {
-          "resolved": "갈등 해결, {name} 확인",
+          "resolved": "갈등 해결 · {name}",
           "waiting": "갈등 확인 대기"
         }
       }

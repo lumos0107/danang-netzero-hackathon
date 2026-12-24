@@ -119,6 +119,31 @@ describe("texts", () => {
     }
   });
 
+  it("is at least 40% shorter than the first version, one short line per idea", () => {
+    // first version (24/12/2026): 802 English words, 4886 Vietnamese and 2335 Korean characters, longest 35 words
+    const strings = (o: object): string[] => Object.values(o).flatMap((v) => (typeof v === "object" ? strings(v) : [v]));
+    const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+    const en = strings(msgs.en.corp.impact);
+    expect(en.reduce((n, s) => n + words(s), 0)).toBeLessThanOrEqual(480);
+    expect(Math.max(...en.map(words))).toBeLessThanOrEqual(15);
+    expect(strings(msgs.vi.corp.impact).join("").length).toBeLessThanOrEqual(2930);
+    expect(strings(msgs.ko.corp.impact).join("").length).toBeLessThanOrEqual(1400);
+  });
+
+  it.each(["vi", "en", "ko"])("%s has every literal key the page reads", (l) => {
+    const paths = (o: object, p = ""): string[] =>
+      Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? paths(v, `${p}${k}.`) : [`${p}${k}`]));
+    const keys = new Set(paths(msgs[l].corp.impact));
+    // each component opens useTranslations("corp.impact[.<ns>]") and then calls t("<key>", ...)
+    const used: string[] = [];
+    for (const block of page.split(/useTranslations\("corp\.impact/).slice(1)) {
+      const ns = block.match(/^\.?([\w.]*)"\)/)![1];
+      for (const [, k] of block.split(/useTranslations\(/)[0].matchAll(/\bt\("([\w.]+)"/g)) used.push(ns ? `${ns}.${k}` : k);
+    }
+    expect(used.length).toBeGreaterThan(30);
+    expect(used.filter((k) => !keys.has(k))).toEqual([]);
+  });
+
   it("says the detector never scores biodiversity, the model is not in the app, and no machine model is trained", () => {
     const t = msgs.en.corp.impact;
     expect(t.legend.score).toMatch(/never gives a biodiversity score/);
