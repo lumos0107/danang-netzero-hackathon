@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { localeTarget, writeEntry } from "../scripts/pages-entry.mjs";
 import { answer, personaFromCookie, type Snapshot } from "../src/lib/demo";
 
 /**
@@ -154,5 +156,39 @@ describe("static wiring", () => {
     expect(cfg).toMatch(/PAGES_EXPORT/);
     expect(cfg).toMatch(/output: "export"/);
     expect(cfg).toMatch(/basePath/);
+  });
+});
+
+/** P0-55: the Pages site opens at the product page; an address without a locale gets one, like src/proxy.ts. */
+describe("site entry", () => {
+  it("opens the product page in the visitor's language, Vietnamese by default", () => {
+    expect(localeTarget("/ecolisten/", "/ecolisten", ["ko-KR", "en"])).toBe("/ecolisten/ko/about/");
+    expect(localeTarget("/ecolisten", "/ecolisten", ["en-GB"])).toBe("/ecolisten/en/about/");
+    expect(localeTarget("/ecolisten/", "/ecolisten", ["fr-FR"])).toBe("/ecolisten/vi/about/");
+  });
+
+  it("adds the locale to an address without one", () => {
+    expect(localeTarget("/ecolisten/about", "/ecolisten", ["vi-VN"])).toBe("/ecolisten/vi/about/");
+    expect(localeTarget("/ecolisten/about/", "/ecolisten", [])).toBe("/ecolisten/vi/about/");
+    expect(localeTarget("/ecolisten/admin/events/AL-0144", "/ecolisten", ["en"])).toBe("/ecolisten/en/admin/events/AL-0144/");
+  });
+
+  it("leaves a page that is really missing alone", () => {
+    expect(localeTarget("/ecolisten/vi/nothing/", "/ecolisten", ["vi"])).toBeNull();
+    expect(localeTarget("/elsewhere/", "/ecolisten", ["vi"])).toBeNull();
+  });
+
+  it("writes the entry page and adds the redirect to 404.html once", () => {
+    const dir = mkdtempSync(join(tmpdir(), "pages-entry-"));
+    writeFileSync(join(dir, "404.html"), "<!DOCTYPE html><html><head><title>404</title></head><body>404</body></html>");
+    writeEntry(dir, "/ecolisten");
+    writeEntry(dir, "/ecolisten");
+    const index = readFileSync(join(dir, "index.html"), "utf8");
+    const missing = readFileSync(join(dir, "404.html"), "utf8");
+    expect(index).toContain("localeTarget");
+    expect(index).toMatch(/<noscript><meta http-equiv="refresh" content="0; url=\/ecolisten\/vi\/about\/">/);
+    expect(missing.match(/data-entry="P0-55"/g)).toHaveLength(1);
+    expect(missing.indexOf("data-entry")).toBeLessThan(missing.indexOf("<title>"));
+    expect(missing).toContain("<body>404</body>");
   });
 });
