@@ -1683,7 +1683,9 @@
         "title": "Bản đồ trực tiếp · Đà Nẵng",
         "meta": "{n} nhà máy và dự án tiềm năng",
         "open": "Bản đồ đầy đủ"
-      }
+      },
+      "switchOff": "tiết kiệm sau một lần tắt máy",
+      "count": "Cách chúng tôi tính"
     },
     "features": {
       "title": "EcoListen làm gì",

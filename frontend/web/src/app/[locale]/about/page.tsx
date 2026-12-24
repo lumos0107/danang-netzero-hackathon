@@ -27,11 +27,14 @@ import { Children, Suspense, useState, type ReactNode } from "react";
 import { LangSwitch, Logo } from "@/components/domain";
 import { MapView, type Pin } from "@/components/map/MapView";
 import { Species3D } from "@/components/species/Species3D";
-import { buttonClass, cx } from "@/components/ui";
+import { Badge, buttonClass, cx } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { useApi } from "@/lib/api";
 import { asset } from "@/lib/demo";
-import type { MapData } from "@/lib/types";
+import { AI_EXPERIMENT, DIGITAL, falseAlarms, pctFewer, QUALITY_TONE } from "@/lib/impact";
+import { EVENT } from "@/lib/netzero";
+import { useFmt } from "@/lib/time";
+import type { MapData, Quality } from "@/lib/types";
 
 /**
  * Public landing page (P0-27), laid out like the SynapseOne home and about pages: hero, numbered
@@ -407,7 +410,47 @@ function Hero() {
         </div>
         <MiniMap />
       </div>
+      <NetZeroRow />
     </section>
+  );
+}
+
+/**
+ * P0-70: the pitch in one quiet line under the hero: the tagline, then one figure per layer of value,
+ * each saying how sure it is, and a link to the page that shows the working. Small text, not cards.
+ */
+function NetZeroRow() {
+  const t = useTranslations("landing.hero");
+  const ti = useTranslations("corp.impact");
+  const fmt = useFmt();
+  const { threshold, model } = AI_EXPERIMENT;
+  const figures: [string, string, Quality][] = [
+    [`${fmt.number(pctFewer(falseAlarms(threshold), falseAlarms(model)), 2)}%`, ti("layers.ai.headline"), "measured"],
+    [`${fmt.number(pctFewer(DIGITAL.rawBytesPerDay, DIGITAL.clipBytesPerDay), 1)}%`, ti("layers.digital.headline"), "estimated"],
+    [`${fmt.number((EVENT.baselineWh - EVENT.afterWh) / 1000, 1)} kWh`, t("switchOff"), "simulated"],
+  ];
+  return (
+    <div className="relative mx-auto max-w-6xl px-4 pb-6 lg:pb-10">
+      <div className="border-t border-line pt-5">
+        <p className="text-small font-semibold text-ink">{ti("tagline")}</p>
+        <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <ul className="flex flex-col gap-2 text-small text-ink-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+            {figures.map(([value, text, q]) => (
+              <li key={q} className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                <b className="font-semibold text-ink tabular-nums">{value}</b>
+                {text}
+                <Badge tone={QUALITY_TONE[q]} className="ml-0.5">
+                  {ti(`quality.${q}`)}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+          <Link href="/net-zero" className="inline-flex shrink-0 items-center gap-1 text-small font-semibold text-brand hover:underline">
+            {t("count")} <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
 

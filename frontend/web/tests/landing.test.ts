@@ -81,7 +81,7 @@ describe("landing page", () => {
 
   it("links only to pages that exist", () => {
     const page = readFileSync(PAGE, "utf8");
-    const ok = new Set(["/", "/report", "/check-report", "/documents", "/signin"]);
+    const ok = new Set(["/", "/report", "/check-report", "/documents", "/signin", "/net-zero"]);
     // pages of the app go through <Link>
     const internal = [...page.matchAll(/<Link\b[^>]*?href=["{`]+([^"`}]+)/g)].map((m) => m[1]);
     expect(internal.length).toBeGreaterThan(0);

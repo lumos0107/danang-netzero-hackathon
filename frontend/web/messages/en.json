@@ -1683,7 +1683,9 @@
         "title": "Live map · Da Nang",
         "meta": "{n} plants and candidate sites",
         "open": "Full map"
-      }
+      },
+      "switchOff": "saved by one switch-off",
+      "count": "How we count it"
     },
     "features": {
       "title": "What EcoListen does",

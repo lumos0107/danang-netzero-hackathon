@@ -156,7 +156,18 @@ describe("the /net-zero page (P0-71, P0-72, P0-73)", () => {
 
 describe("/about tells the same story in a line (P0-70, P0-74, P0-75)", () => {
   const about = read(ABOUT);
+  const hero = about.slice(about.indexOf("function Hero("), about.indexOf("function MiniMap("));
 
+  it("opens with the tagline and three labelled figures in one quiet row, linking to /net-zero (P0-70)", () => {
+    expect(hero).toMatch(/corp\.impact\.tagline|t\w*\("tagline"\)/);
+    expect(hero).toMatch(/<NetZeroRow\b/);
+    const row = about.slice(about.indexOf("function NetZeroRow("), about.indexOf("function NetZeroRow(") + 2500);
+    expect(row).not.toBe("");
+    for (const q of ["measured", "estimated", "simulated"]) expect(row).toContain(`"${q}"`);
+    expect(row).toMatch(/href="\/net-zero"/);
+    // small text, not cards
+    expect(row).not.toMatch(/\bclay\b|rounded-card/);
+  });
 
 
   it("keeps status and data short: three and three, no standards chips (P0-75)", () => {

@@ -1683,7 +1683,9 @@
         "title": "실시간 지도 · 다낭",
         "meta": "발전소·후보지 {n}곳",
         "open": "전체 지도"
-      }
+      },
+      "switchOff": "한 번 끄기로 절약",
+      "count": "계산 방법"
     },
     "features": {
       "title": "EcoListen이 하는 일",
