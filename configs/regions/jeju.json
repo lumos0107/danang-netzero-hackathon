@@ -22,5 +22,21 @@
     "wait_after_last_sound_min": 20,
     "source": "UK JNCC 2010; Korean rule still to be confirmed"
   },
+  "grid_emission_factor": {
+    "kg_co2_per_kwh": 0.4173,
+    "gas": "CO2eq",
+    "year": 2023,
+    "grid": "korea_national",
+    "issuer": "kr_mcee",
+    "document": null,
+    "issued": "2025-12-17",
+    "url": "https://www.newstree.kr/newsView/ntr202512180012",
+    "_note": "Jeju is on the Korean national grid and no separate Jeju factor is published, so the national factor applies. Korea has published a one-year factor every December since December 2025: replace this with the 2024 factor once it is out."
+  },
+  "monitoring": {
+    "station_w": 4.0,
+    "server_share_w": 5.0,
+    "_note": "Same assumption as Da Nang until the hydrophone station reports its own power."
+  },
   "ruleset": "jeju-0.1"
 }

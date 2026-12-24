@@ -282,6 +282,30 @@ point at sea), today's timeline (no work, quiet, work), what was heard and at wh
 pause starts from an alert a person confirms, never from the detector alone. For the Jeju wind farm, piling starts only
 after a watch with no dolphin sound.
 
+### Net-zero impact
+
+`/{locale}/corp/{org}/{region}/{project}/impact` · works for one project or a whole portfolio.
+
+What EcoListen changed over the last 30 days, and how sure each number is. Every figure carries a label:
+**Measured** (read from a meter, a log or a controlled experiment), **Estimated** (calculated from a published factor or
+an assumed power draw) or **Simulated** (made up for the demo). A figure takes the weakest label of its inputs.
+
+- **Three layers of value.** AI efficiency: 96.55 % fewer false alarms and 54.76 % fewer alerts to review, from the
+  controlled 167-sample gunshot experiment (ResNet18 against the loudness threshold the app runs today; the model is not
+  in the app yet). Digital sustainability: about 99.6 % less audio sent when a station sends only clips, and one CPU core
+  for 31 recorders (speed benchmark of 24 December 2026). Operational impact: the net electricity saved, below.
+- **Six operational figures.** Avoided unnecessary runtime (operation log), electricity saved (site meter, before and
+  after), EcoListen's own energy use (recorders and the server's share), net electricity saved, estimated avoided
+  emissions and ecological conflicts resolved (only when the person in charge confirms it).
+- **How the numbers add up.** E_net = E_baseline − E_after − E_monitoring, then CO₂ = E_net (kWh) × the region's grid
+  factor: 0.6187 kg CO₂/kWh for Vietnam (2024, official letter 11232/BNNMT-BĐKH) and 0.4173 kg CO₂e/kWh for Korea, Jeju
+  included (2023 national factor; Jeju has no factor of its own). Where no saving is verified yet, as at Jeju, EcoListen's
+  own power makes the net negative, and the page says so.
+- **Operational actions.** Each machine heard outside its work window, what a person approved, and the meter check. The
+  detector only hears a loud sound; the operation log names the machine (no machine model is trained).
+
+All actions and meter readings are sample data, labelled Simulated, until a site meter and operation log are connected.
+
 ### Community reports (corp)
 
 `/{locale}/corp/{org}/{region}/{project}/reports`

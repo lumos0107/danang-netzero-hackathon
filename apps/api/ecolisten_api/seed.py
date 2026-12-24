@@ -11,7 +11,7 @@ import argparse
 import csv
 import re
 import unicodedata
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta, timezone
 
 from sqlalchemy.orm import Session
 
@@ -24,6 +24,7 @@ from .models import (
     Commune,
     DecisionScore,
     Document,
+    ImpactAction,
     Membership,
     Organisation,
     Participation,
@@ -801,6 +802,73 @@ def seed_sample(db: Session) -> None:
             ],
         )
     )
+    seed_impact(db, now)
+
+
+def seed_impact(db: Session, now: datetime) -> None:
+    """P0-65 sample: equipment heard outside its work window at A Vương 5, switched off after a person
+    approved it, then read on the site meter. Invented operation log and meter readings (simulated); the
+    draw matches the machine (37 kW compressor, 75 kW crusher, 22 kW pumps, 45 kW tunnel fan)."""
+    local = timezone(timedelta(hours=7))
+    day = now.astimezone(local).date()
+
+    def at(days_ago: int, hhmm: str) -> datetime:
+        h, m = map(int, hhmm.split(":"))
+        return datetime.combine(day - timedelta(days=days_ago), time(h, m), local).astimezone(UTC)
+
+    rows = [
+        # (code, days ago, heard at, station, equipment, trigger, action),
+        # (approved after min, runtime avoided min, baseline Wh, after Wh, conflict, resolved after min)
+        (
+            ("OP-0001", 26, "17:35", "B-02", "crusher", "outside_work_hours", "switch_off"),
+            (8, 85, 106_250, 1_100, False, None),
+        ),
+        (
+            ("OP-0002", 19, "05:12", "B-02", "air_compressor", "quiet_hours", "switch_off"),
+            (6, 100, 61_700, 600, True, 113),
+        ),
+        (
+            ("OP-0003", 12, "22:10", "B-04", "dewatering_pump", "outside_work_hours", "standby"),
+            (15, 420, 154_000, 18_500, False, None),
+        ),
+        (
+            ("OP-0004", 6, "09:40", "B-02", "tunnel_fan", "idle_during_pause", "standby"),
+            (5, 120, 90_000, 2_000, True, 180),
+        ),
+        (
+            ("OP-0005", 2, "05:25", "B-02", "air_compressor", "quiet_hours", "switch_off"),
+            (7, 95, 58_600, 500, True, None),
+        ),
+        (  # heard yesterday evening, still waiting for a person
+            ("OP-0006", 1, "18:20", "B-02", "batching_plant", "outside_work_hours", "switch_off"),
+            (None, None, None, None, False, None),
+        ),
+    ]
+    for (code, ago, hhmm, sid, equip, trigger, action), (appr, runtime, base, after, conflict, res) in rows:
+        heard = at(ago, hhmm)
+        db.add(
+            ImpactAction(
+                code=code,
+                region="da-nang",
+                project_id="a-vuong-5",
+                station_id=sid,
+                equipment=equip,
+                trigger=trigger,
+                action=action,
+                heard_at=heard,
+                approved_by="lan-nguyen" if appr is not None else None,
+                approved_at=heard + timedelta(minutes=appr) if appr is not None else None,
+                runtime_avoided_min=runtime,
+                baseline_wh=base,
+                after_wh=after,
+                log_quality="simulated",
+                meter_quality="simulated",
+                conflict=conflict,
+                resolved_by="ha-le" if res is not None else None,
+                resolved_at=heard + timedelta(minutes=res) if res is not None else None,
+                is_sample=True,
+            )
+        )
 
 
 def run(reset: bool) -> None:

@@ -25,7 +25,7 @@ const arg = (name, fallback) => {
 const API = arg("api", process.env.API_URL ?? "http://localhost:8000");
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "demo");
 const SAMPLE_LOOKUP_CODES = ["EL-026-H7QK", "EL-019-W3CX"]; // src/lib/reportCode.ts
-const CORP_PARTS = ["portfolio", "detail", "decisions", "reports", "commitments", "team"];
+const CORP_PARTS = ["portfolio", "detail", "decisions", "reports", "commitments", "team", "impact"];
 
 const routes = {};
 const bodies = {};
