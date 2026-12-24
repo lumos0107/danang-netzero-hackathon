@@ -1504,7 +1504,7 @@
     "privacy": "Personal details are never copied to the public log."
   },
   "landing": {
-    "eyebrow": "Da Nang · Jeju · phase 0 demo",
+    "eyebrow": "Da Nang, Viet Nam · Jeju, Korea",
     "nav": {
       "features": "Features",
       "process": "Process",
@@ -1518,11 +1518,10 @@
       "map": "Open the map",
       "report": "Report an issue",
       "signIn": "Sign in: companies and staff",
-      "card": {
-        "badge": "Illustration · simulated data",
-        "title": "Loud sound near A Vương 5",
-        "meta": "Recorder B-02 · 12 s kept for review",
-        "note": "Nothing reaches the rangers until a moderator has listened and confirmed."
+      "mini": {
+        "title": "Live map · Da Nang",
+        "meta": "{n} plants and candidate sites on the public map",
+        "open": "Open the full map"
       }
     },
     "features": {

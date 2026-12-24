@@ -1504,7 +1504,7 @@
     "privacy": "Thông tin cá nhân không bao giờ được chép sang nhật ký công khai."
   },
   "landing": {
-    "eyebrow": "Đà Nẵng · Jeju · bản demo giai đoạn 0",
+    "eyebrow": "Đà Nẵng, Việt Nam · Jeju, Hàn Quốc",
     "nav": {
       "features": "Chức năng",
       "process": "Quy trình",
@@ -1518,11 +1518,10 @@
       "map": "Mở bản đồ",
       "report": "Báo sự cố",
       "signIn": "Đăng nhập: doanh nghiệp và cán bộ",
-      "card": {
-        "badge": "Minh hoạ · dữ liệu mô phỏng",
-        "title": "Tiếng động lớn gần A Vương 5",
-        "meta": "Máy thu B-02 · giữ 12 giây để duyệt",
-        "note": "Không có gì được gửi cho kiểm lâm cho đến khi người kiểm duyệt đã nghe và xác nhận."
+      "mini": {
+        "title": "Bản đồ trực tiếp · Đà Nẵng",
+        "meta": "{n} nhà máy và dự án tiềm năng trên bản đồ công khai",
+        "open": "Mở bản đồ đầy đủ"
       }
     },
     "features": {
