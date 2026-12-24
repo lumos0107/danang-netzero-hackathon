@@ -69,7 +69,8 @@ Nobody can change a nature score: it comes from public rules. The full matrix is
 
 The public introduction: a banner with the title and, on its right, a live mini map of the Da Nang plants; under it
 the tagline and one figure per layer of value, each marked Measured, Estimated or Simulated, with a link to the
-net-zero page; what EcoListen does (six features); the rare animals the models listen for (the gibbon of Đakrông and the Jeju dolphin, with
+net-zero page; what EcoListen does (six features, each naming the role it serves and opening where that role
+starts); the rare animals the models listen for (the gibbon of Đakrông and the Jeju dolphin, with
 credited pictures and the measured model figures, not yet running in the app); an energy project today versus with
 EcoListen, one card per stage; the roadmap; what runs in the demo versus what is still design; the data sources and
 licences; and the team with their universities. Buttons lead to the map, the report form and sign-in.

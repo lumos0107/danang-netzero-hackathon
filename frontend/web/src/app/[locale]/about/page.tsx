@@ -42,13 +42,15 @@ import type { MapData, Quality } from "@/lib/types";
  * the team, run. Every figure comes from docs/ECOLISTEN_SYSTEM_ARCHITECTURE.md and is marked measured
  * or planned.
  */
-const FEATURES: [string, LucideIcon][] = [
-  ["map", MapIcon],
-  ["report", MessageSquareWarning],
-  ["listen", AudioLines],
-  ["confirm", UserCheck],
-  ["decide", Scale],
-  ["protect", ShieldCheck],
+// P0-74: each feature names the role it serves (the role.* labels) and opens where that role starts.
+type Role = "resident" | "ranger" | "developer";
+const FEATURES: [string, LucideIcon, Role, string][] = [
+  ["map", MapIcon, "resident", "/"],
+  ["report", MessageSquareWarning, "resident", "/report"],
+  ["listen", AudioLines, "ranger", "/signin"],
+  ["confirm", UserCheck, "ranger", "/signin"],
+  ["decide", Scale, "developer", "/signin"],
+  ["protect", ShieldCheck, "resident", "/"],
 ];
 // P0-52: one card per project stage, with the icon of what EcoListen adds there.
 const STAGES: [string, LucideIcon][] = [
@@ -223,6 +225,7 @@ const TILE = "inline-flex size-11 shrink-0 items-center justify-center rounded-t
 
 export default function LandingPage() {
   const t = useTranslations("landing");
+  const tr = useTranslations("role");
   return (
     <div className="min-h-screen text-ink">
       <Header />
@@ -231,10 +234,10 @@ export default function LandingPage() {
 
         <Section id="features" eyebrow={t("nav.features")} title={t("features.title")}>
           <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(([k, Icon], i) => (
+            {FEATURES.map(([k, Icon, role, href], i) => (
               <li
                 key={k}
-                className="clay group relative min-w-0 overflow-hidden rounded-card border border-white/80 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-float"
+                className="clay group relative flex min-w-0 flex-col overflow-hidden rounded-card border border-white/80 p-7 transition duration-200 hover:-translate-y-1 hover:shadow-float has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand"
               >
                 <span
                   aria-hidden
@@ -245,8 +248,20 @@ export default function LandingPage() {
                 <span className={cx(TILE, "relative size-12")}>
                   <Icon className="size-6" strokeWidth={1.75} aria-hidden />
                 </span>
-                <h3 className="relative mt-6 text-lg font-semibold text-balance">{t(`features.items.${k}.title`)}</h3>
+                {/* the whole card opens the page: the title link stretches over the card (the li is the
+                    positioned box, so the h3 stays static), and its name is the title */}
+                <h3 className="mt-6 text-lg font-semibold text-balance">
+                  <Link href={href} className="outline-none after:absolute after:inset-0 after:z-10 after:content-['']">
+                    {t(`features.items.${k}.title`)}
+                  </Link>
+                </h3>
                 <p className="relative mt-2 text-small leading-relaxed text-ink-2">{t(`features.items.${k}.text`)}</p>
+                <div className="relative mt-auto flex items-center justify-between gap-3 pt-5">
+                  <span className="rounded-full border border-line bg-white/70 px-2.5 py-0.5 text-caption font-semibold text-ink-2">
+                    {tr(role)}
+                  </span>
+                  <ArrowRight className="size-4 text-brand transition group-hover:translate-x-0.5" aria-hidden />
+                </div>
               </li>
             ))}
           </ul>

@@ -169,6 +169,19 @@ describe("/about tells the same story in a line (P0-70, P0-74, P0-75)", () => {
     expect(row).not.toMatch(/\bclay\b|rounded-card/);
   });
 
+  it("gives each feature the role it serves and a way to open it (P0-74)", () => {
+    const features = about.match(/const FEATURES\b[^=]*=\s*\[([\s\S]*?)\];/)?.[1] ?? "";
+    const entries = [...features.matchAll(/\["(\w+)", \w+, "(resident|ranger|developer)", "([^"]+)"\]/g)];
+    expect(entries.map((m) => m[1])).toEqual(["map", "report", "listen", "confirm", "decide", "protect"]);
+    expect(new Set(entries.map((m) => m[2]))).toEqual(new Set(["resident", "ranger", "developer"]));
+    for (const [, , , href] of entries) expect(["/", "/report", "/signin"]).toContain(href);
+    expect(about).toMatch(/useTranslations\("role"\)/);
+    // the whole card is the link: the title link stretches over the li, so no positioned box sits between
+    const from = about.indexOf("FEATURES.map(");
+    const card = about.slice(from, about.indexOf("</ul>", from));
+    expect(card).toMatch(/<Link href=\{href\}[^>]*after:absolute after:inset-0 after:z-10/);
+    expect(card).not.toMatch(/<h3 className="[^"]*\brelative\b/);
+  });
 
   it("keeps status and data short: three and three, no standards chips (P0-75)", () => {
     expect(about).not.toMatch(/const STANDARDS\b/);

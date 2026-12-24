@@ -83,7 +83,10 @@ describe("landing page", () => {
     const page = readFileSync(PAGE, "utf8");
     const ok = new Set(["/", "/report", "/check-report", "/documents", "/signin", "/net-zero"]);
     // pages of the app go through <Link>
-    const internal = [...page.matchAll(/<Link\b[^>]*?href=["{`]+([^"`}]+)/g)].map((m) => m[1]);
+    // P0-74: the feature cards link to href={href}, read from the FEATURES table; check its values instead
+    const features = [...page.matchAll(/\["\w+", \w+, "\w+", "([^"]+)"\]/g)].map((m) => m[1]);
+    const internal = [...page.matchAll(/<Link\b[^>]*?href=["{`]+([^"`}]+)/g)].flatMap((m) => (m[1] === "href" ? features : [m[1]]));
+    if (page.includes("href={href}")) expect(features).toHaveLength(6);
     expect(internal.length).toBeGreaterThan(0);
     expect(internal.filter((h) => !ok.has(h))).toEqual([]);
     // a plain <a> is an in-page anchor, or the one outside-source link (P0-53), whose targets are https
