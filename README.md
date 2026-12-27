@@ -148,15 +148,12 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["WAV file"] --> B["Read, mix to mono,<br/>resample to 16 kHz"]
-    B --> C["Overlapping windows<br/>step = half a window"]
-    C --> D["Spectrogram features"]
-    D --> E["ONNX model on CPU"]
-    E --> F["Score = sigmoid of output"]
-    F --> G{"Score at or above<br/>threshold?"}
-    G -->|yes| H["Detection window"]
-    G -->|no| I["Not reported"]
-    H --> J["report.json"]
+    A["WAV file"] --> B["Mono,<br/>16 kHz"]
+    B --> C["Windows and<br/>spectrograms"]
+    C --> D["ONNX model<br/>score per window"]
+    D --> E{"Score at or above<br/>threshold?"}
+    E -->|yes| F["Detection in<br/>report.json"]
+    E -->|no| G["Not reported"]
 ```
 
 1. **Read.** `wave_read.py` reads a PCM WAV file, mixes the channels to mono and resamples to 16 kHz.
