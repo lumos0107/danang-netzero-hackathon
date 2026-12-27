@@ -123,14 +123,13 @@ point people to the short parts of a recording that deserve their attention.
 Solid lines work today with the code in this repository. Dashed lines are planned.
 
 ```mermaid
-flowchart LR
-    REC["Acoustic recorders<br/>(planned)"] -.-> WAV["PCM WAV recording"]
-    WAV --> AN["analyze.py<br/>six ONNX models on CPU"]
-    API["Local FastAPI example<br/>POST /analyze, optional"] --> AN
+flowchart TB
+    REC["Acoustic recorders (planned)"] -.-> WAV["PCM WAV recording"]
+    WAV --> AN["analyze.py: six ONNX models on CPU"]
+    API["Local FastAPI example (optional)<br/>POST /analyze"] --> AN
     AN --> REP["report.json<br/>detections, status, birds"]
     REP --> VIEW["React report viewer<br/>(integration example)"]
-    REP -.-> UI["EcoListen web frontend<br/>(mockup, connection planned)"]
-    UI -.-> REV["Human review of<br/>real detections"]
+    REP -.-> UI["EcoListen web frontend (mockup)<br/>human review, connection planned"]
 ```
 
 - **Inference package** ([ecolisten-demo](danang-forest-acoustics/ecolisten-demo/)): Python modules and
@@ -147,12 +146,12 @@ flowchart LR
 ## How the AI analysis works
 
 ```mermaid
-flowchart LR
-    A["WAV file"] --> B["Mono,<br/>16 kHz"]
-    B --> C["Windows and<br/>spectrograms"]
-    C --> D["ONNX model<br/>score per window"]
-    D --> E{"Score at or above<br/>threshold?"}
-    E -->|yes| F["Detection in<br/>report.json"]
+flowchart TB
+    A["WAV file"] --> B["Mix to mono, resample to 16 kHz"]
+    B --> C["Overlapping windows and spectrogram features"]
+    C --> D["ONNX model gives a score per window"]
+    D --> E{"Score at or above threshold?"}
+    E -->|yes| F["Detection in report.json"]
     E -->|no| G["Not reported"]
 ```
 
