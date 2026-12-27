@@ -1,0 +1,51 @@
+{
+ "gunshot_resnet18": {
+  "label": "gunshot",
+  "sample_rate": 16000,
+  "window_s": 1.0,
+  "freq_range_hz": [
+   0,
+   8000
+  ],
+  "threshold": 0.9,
+  "test": {
+   "n_pos": 19,
+   "n_neg": 148,
+   "accuracy": 0.9880239520958084,
+   "precision": 0.9473684210526315,
+   "recall": 0.9473684210526315,
+   "f1": 0.9473684210526315,
+   "tp": 18,
+   "fp": 1,
+   "fn": 1,
+   "tn": 147
+  },
+  "cv_f1": 0.92,
+  "data": "Chu Mom Ray National Park gunshots (Vu et al. 2024)"
+ },
+ "gibbon_resnet18": {
+  "label": "gibbon",
+  "sample_rate": 8000,
+  "window_s": 12.0,
+  "freq_range_hz": [
+   0,
+   4000
+  ],
+  "threshold": 0.3,
+  "heldout_fold": {
+   "n_pos": 17,
+   "n_neg": 47,
+   "accuracy": 0.984375,
+   "precision": 0.9444444444444444,
+   "recall": 1.0,
+   "f1": 0.9714285714285714,
+   "tp": 17,
+   "fp": 1,
+   "fn": 0,
+   "tn": 46,
+   "note": "threshold was chosen on this fold, so this score is optimistic"
+  },
+  "cv_f1": 0.906,
+  "data": "Dakrong Nature Reserve gibbon clips (Clink et al. 2024)"
+ }
+}

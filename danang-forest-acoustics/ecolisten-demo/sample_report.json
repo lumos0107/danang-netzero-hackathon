@@ -1,0 +1,190 @@
+{
+  "file": "example.wav",
+  "duration_s": 60.0,
+  "mode": "noncommercial_research_demo",
+  "detections": [
+    {
+      "start": 2.5,
+      "end": 7.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99883
+    },
+    {
+      "start": 5.0,
+      "end": 10.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99935
+    },
+    {
+      "start": 7.5,
+      "end": 12.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99992
+    },
+    {
+      "start": 10.0,
+      "end": 15.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99995
+    },
+    {
+      "start": 12.5,
+      "end": 17.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99821
+    },
+    {
+      "start": 15.0,
+      "end": 20.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99755
+    },
+    {
+      "start": 17.5,
+      "end": 22.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99953
+    },
+    {
+      "start": 20.0,
+      "end": 25.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.9998
+    },
+    {
+      "start": 22.5,
+      "end": 27.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99966
+    },
+    {
+      "start": 25.0,
+      "end": 30.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99962
+    },
+    {
+      "start": 27.5,
+      "end": 32.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99952
+    },
+    {
+      "start": 30.0,
+      "end": 35.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99961
+    },
+    {
+      "start": 32.5,
+      "end": 37.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99954
+    },
+    {
+      "start": 35.0,
+      "end": 40.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99997
+    },
+    {
+      "start": 37.5,
+      "end": 42.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.9999
+    },
+    {
+      "start": 40.0,
+      "end": 45.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99996
+    },
+    {
+      "start": 42.5,
+      "end": 47.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99998
+    },
+    {
+      "start": 45.0,
+      "end": 50.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99991
+    },
+    {
+      "start": 47.5,
+      "end": 52.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.9993
+    },
+    {
+      "start": 50.0,
+      "end": 55.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99836
+    },
+    {
+      "start": 52.5,
+      "end": 57.5,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.98473
+    },
+    {
+      "start": 55.0,
+      "end": 60.0,
+      "label": "chainsaw",
+      "detected": true,
+      "confidence": 0.99994
+    }
+  ],
+  "status": {
+    "chainsaw": {
+      "state": "ok",
+      "threshold": 0.6,
+      "window_s": 5
+    },
+    "engine_generator": {
+      "state": "ok",
+      "threshold": 0.87,
+      "window_s": 5
+    },
+    "gunshot": {
+      "state": "disabled"
+    },
+    "gibbon": {
+      "state": "disabled"
+    },
+    "birds": {
+      "state": "disabled"
+    }
+  },
+  "birds": [],
+  "models": {
+    "chainsaw": "FP_mixed",
+    "engine_generator": "v04",
+    "gunshot": "resnet18",
+    "gibbon": "resnet18",
+    "birds": "Dong Nai pilot"
+  }
+}
