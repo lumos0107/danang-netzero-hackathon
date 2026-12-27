@@ -1,5 +1,8 @@
 # AI-based Criteria for Coexistence of Offshore Wind and Indo-Pacific Bottlenose Dolphins in Jeju
 
+> **Previous research for EcoListen.** This study is the starting point of [EcoListen](../README.md), the
+> team's hackathon project, which applies the same acoustic approach to Da Nang's forests.
+
 Team Gaeseon ("Improvement"), Seunghyun Ko, Department of Computer Education, Jeju National University
 AI Convergence Colloquium Capstone Design, Fall 2026. English translation of the Korean original.
 
